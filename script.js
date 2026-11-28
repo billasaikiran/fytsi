@@ -71,6 +71,10 @@ const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]
    Each feature = [icon, title, text]. img = Pexels photo id (free licence). */
 const ROLES = {
     owner: {
+        eco: { img: 8933584, pos: 'center 55%', alt: 'Clean, modern gym floor run with the Fytsi owner app',
+            quote: 'See your entire business in real time.',
+            desc: 'Track revenue, pending dues, live attendance and upcoming renewals — from anywhere, the moment they happen.',
+            feats: [['chart', 'Real-time revenue'], ['bell', 'Dues & auto reminders'], ['users', 'Live attendance'], ['calendar', 'Renewal forecasts']] },
         c: ['#FF6A00', '#FF9A3D'], tag: 'Gym owner app', label: 'Gym Owner App · 6 tools', short: 'Owner app',
         title: 'Your whole gym, on one screen.',
         quote: '“Fytsi is more than an app. It’s the digital heart of your gym.”',
@@ -86,6 +90,10 @@ const ROLES = {
         ]
     },
     trainer: {
+        eco: { img: 3912468, pos: 'center 30%', alt: 'Personal trainer showing clients their workout stats on a phone',
+            quote: 'Coach every client, not paperwork.',
+            desc: 'Build workout plans in minutes, share diet targets and track every client’s progress straight from your phone.',
+            feats: [['list', 'Custom workout plans'], ['trend', 'Client progress tracking'], ['leaf', 'Diet & nutrition targets'], ['bell', 'Missed-session alerts']] },
         c: ['#E11D48', '#FF5A6E'], tag: 'Personal trainer app', label: 'Trainer App · 6 tools', short: 'Trainer app',
         title: 'Coach more. Write less.',
         quote: '“Spend less time on paper charts and more time coaching on the floor.”',
@@ -101,6 +109,10 @@ const ROLES = {
         ]
     },
     reception: {
+        eco: { img: 8555324, pos: 'center 25%', alt: 'Gym front desk staff member helping a member check in on his phone',
+            quote: 'A front desk that runs in seconds.',
+            desc: 'Check members in with one QR scan, register walk-ins and collect fees with instant digital receipts — no PC needed.',
+            feats: [['qr', 'One-scan QR check-in'], ['userplus', '2-minute onboarding'], ['receipt', 'Instant fee receipts'], ['clock', 'Daily collection summary']] },
         c: ['#F59E0B', '#FFC24D'], tag: 'Gym reception software', label: 'Reception App · 6 tools', short: 'Reception app',
         title: 'A front desk that runs itself.',
         quote: '“Run the entire front desk from one smartphone, with zero desktop clutter.”',
@@ -116,6 +128,10 @@ const ROLES = {
         ]
     },
     member: {
+        eco: { img: 3930996, pos: 'center 30%', alt: 'Gym member checking her workout in the Fytsi member app between sets',
+            quote: 'Your training, always in your pocket.',
+            desc: 'Today’s workout, progress, attendance streaks and membership status — everything members need to stay on track.',
+            feats: [['dumbbell', 'Today’s workout'], ['qr', 'QR gym entry'], ['trend', 'Progress & streaks'], ['calendar', 'Membership & renewals']] },
         c: ['#84CC16', '#A3E635'], tag: 'Gym member app', label: 'Member App · 6 tools', short: 'Member app',
         title: 'Every workout. Every win. In their pocket.',
         quote: '“Every drop of sweat recorded. Every milestone visible in your pocket.”',
@@ -505,7 +521,7 @@ function initWhySection() {
 
     // Cards are visible right away and the row moves on its own;
     // visitors can drag it, swipe it, use the scrollbar or the arrow buttons.
-    makeRail(document.getElementById('fxRail'), { speed: 32 });
+    makeRail(document.getElementById('fxRail'), { speed: 48, snapBelow: 640 });
 
     const cards = [...grid.querySelectorAll('.fx-card')];
     cards.forEach((c, i) => { c.style.animationDelay = (i % 8) * 0.06 + 's'; });
@@ -535,7 +551,7 @@ function initRolesAndPlatform() {
     if (!roles || !root || !cards.length) return;
 
     const $ = id => document.getElementById(id);
-    const el = { label: $('pfLabel'), title: $('pfTitle'), quote: $('pfQuote'), desc: $('pfDesc'), feats: $('pfFeats'), img: $('pfImg'), tag: $('pfTag'), chips: $('pfChips'), demo: $('pfDemo'), next: $('pfNext') };
+    const el = { label: $('pfLabel'), title: $('pfTitle'), quote: $('pfQuote'), desc: $('pfDesc'), feats: $('pfFeats'), img: $('pfImg'), tag: $('pfTag'), chips: $('pfChips'), demo: $('pfDemo'), next: $('pfNext'), more: $('pfMore'), nodes: $('pfNodes'), fill: $('pfNodesFill') };
     let current = null;
     const smooth = REDUCED ? 'auto' : 'smooth';
 
@@ -543,8 +559,32 @@ function initRolesAndPlatform() {
     cards.forEach((c, i) => c.style.setProperty('--i', i));
     onceVisible(roles, r => r.classList.add('is-in'), 0.12);
 
+    /* Role switcher nodes above the photo + text */
+    const NODE_ICON = { owner: 'chart', trainer: 'dumbbell', reception: 'qr', member: 'trend' };
+    const NODE_NAME = { owner: 'Owner', trainer: 'Trainer', reception: 'Reception', member: 'Member' };
+    if (el.nodes) {
+        ROLE_ORDER.forEach((k, i) => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'pf-node'; b.dataset.role = k; b.setAttribute('role', 'tab');
+            b.style.setProperty('--nc', ROLES[k].c[0]); b.style.setProperty('--nc2', ROLES[k].c[1]); b.style.setProperty('--i', i);
+            b.innerHTML = `<span class="pf-node-dot">${ico(NODE_ICON[k])}</span><span class="pf-node-txt">${NODE_NAME[k]}</span>`;
+            b.addEventListener('click', () => { if (k !== current) { current = k; render(k); reveal(cardOf(k)); } });
+            el.nodes.appendChild(b);
+        });
+    }
+
     function render(key) {
         const r = ROLES[key];
+        if (el.nodes) {
+            const idx = ROLE_ORDER.indexOf(key);
+            el.nodes.querySelectorAll('.pf-node').forEach((n, i) => {
+                const on = n.dataset.role === key;
+                n.classList.toggle('is-on', on);
+                n.classList.toggle('is-past', i < idx);
+                n.setAttribute('aria-selected', String(on));
+            });
+            el.fill.style.width = `${(idx / (ROLE_ORDER.length - 1)) * 100}%`;
+        }
         root.style.setProperty('--p1', r.c[0]);
         root.style.setProperty('--p2', r.c[1]);
         el.label.textContent = r.label;
@@ -555,6 +595,9 @@ function initRolesAndPlatform() {
         el.img.src = pexels(r.img, 1100);
         el.img.alt = r.alt;
         el.feats.innerHTML = r.feats.map(f => `<li class="pf-feat"><span class="fi">${ico(f[0])}</span><div><h4>${f[1]}</h4><p>${f[2]}</p></div></li>`).join('');
+        root.classList.remove('feats-open');
+        el.more?.setAttribute('aria-expanded', 'false');
+        if (el.more) el.more.querySelector('span').textContent = `Show ${Math.max(r.feats.length - 3, 0)} more features`;
         el.chips.innerHTML = r.feats.slice(0, 3).map(f => `<span class="pf-chip"><i>${ico(f[0])}</i>${f[1]}</span>`).join('');
         el.demo.href = waLink(`Hi Fytsi! I'd like a free demo of the ${r.tag.toLowerCase()} for my gym.`);
         const next = ROLE_ORDER[(ROLE_ORDER.indexOf(key) + 1) % ROLE_ORDER.length];
@@ -563,7 +606,7 @@ function initRolesAndPlatform() {
         cards.forEach(c => {
             const on = c.dataset.role === key;
             c.classList.toggle('is-active', on);
-            c.querySelector('.rl-cta').setAttribute('aria-expanded', String(on));
+            c.querySelector('.rl-cta')?.setAttribute('aria-expanded', String(on));
         });
         if (window.gsap && !REDUCED) {
             const clear = 'transform,opacity';
@@ -578,6 +621,7 @@ function initRolesAndPlatform() {
         if (!ROLES[key]) return;
         const wasOpen = root.classList.contains('is-open');
         if (key !== current || !wasOpen) { current = key; render(key); }
+        reveal(cardOf(key));
         root.classList.add('is-open');
         root.removeAttribute('inert');
         root.setAttribute('aria-hidden', 'false');
@@ -589,12 +633,53 @@ function initRolesAndPlatform() {
         root.classList.remove('is-open');
         root.setAttribute('inert', '');
         root.setAttribute('aria-hidden', 'true');
-        cards.forEach(c => { c.classList.remove('is-active'); c.querySelector('.rl-cta').setAttribute('aria-expanded', 'false'); });
+        cards.forEach(c => c.classList.remove('is-active'));
         current = null;
-        if (card) { card.scrollIntoView({ behavior: smooth, block: 'center' }); card.querySelector('.rl-cta').focus({ preventScroll: true }); }
+        reveal(null);
+        if (card) card.scrollIntoView({ behavior: smooth, block: 'center' });
     }
 
-    cards.forEach(card => card.addEventListener('click', () => open(card.dataset.role)));
+    /* Photo cards: the glass details panel slides up on hover (laptop),
+       automatically when the card is on screen (phones), or on tap.
+       Cards no longer jump down the page. */
+    /* Only ONE card shows its glass panel at a time. At rest that is the card
+       whose app is open below (or none); hovering / tapping / scrolling to a
+       card shows that one instead and closes all the others. */
+    const touch = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const cardOf = key => cards.find(c => c.dataset.role === key) || null;
+    const reveal = card => cards.forEach(c => c.classList.toggle('is-reveal', c === card));
+    const rest = () => reveal(cardOf(current));
+
+    if (touch && 'IntersectionObserver' in window) {
+        const seen = new Map();
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => seen.set(e.target, e.intersectionRatio));
+            if (root.classList.contains('is-open')) return;      // the opened role stays shown
+            let best = null, top = 0.6;
+            seen.forEach((r, c) => { if (r >= top) { top = r; best = c; } });
+            reveal(best);
+        }, { threshold: [0, 0.25, 0.6, 0.8, 1] });
+        cards.forEach(c => io.observe(c));
+    }
+    cards.forEach(card => {
+        card.tabIndex = 0;
+        card.querySelector('.rl-cta')?.addEventListener('click', e => { e.stopPropagation(); open(card.dataset.role); });
+        if (!touch) {
+            card.addEventListener('mouseenter', () => reveal(card));
+            card.addEventListener('mouseleave', rest);
+        } else {
+            card.addEventListener('click', () => reveal(card));
+        }
+        card.addEventListener('focus', () => reveal(card));
+        card.addEventListener('blur', () => { if (!touch) rest(); });
+    });
+    el.more?.addEventListener('click', () => {
+        const on = root.classList.toggle('feats-open');
+        el.more.setAttribute('aria-expanded', String(on));
+        el.more.querySelector('span').textContent = on ? 'Show less' : `Show ${Math.max(ROLES[current].feats.length - 3, 0)} more features`;
+        if (on && window.gsap && !REDUCED) gsap.fromTo('#pfFeats .pf-feat:nth-child(n+4)', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .5, stagger: .07, ease: 'power3.out', clearProps: 'transform,opacity' });
+        if (!on) el.feats.scrollIntoView({ behavior: smooth, block: 'nearest' });
+    });
     $('pfClose').addEventListener('click', close);
     el.next.addEventListener('click', () => open(el.next.dataset.role));
     root.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -650,7 +735,7 @@ function initEcosystem() {
     const featsEl = document.getElementById('ecoFeats');
     let current = null, timer = 0, userPicked = false, inView = false;
 
-    const engine = orbitEngine(box, planets, {
+    const engine = orbitEngine(box, [...planets, ...box.querySelectorAll('.sx-moon')], {
         radii: [0.78, 0.5, 0.98],
         tilt: (w) => (w < 560 ? 0.85 : 0.66),
         ellipses: [...box.querySelectorAll('.sx-orbit')]
@@ -659,13 +744,15 @@ function initEcosystem() {
     splitWords(root.querySelector('.sx-title'));
 
     function fill(r) {
+        const e = r.eco;
         tagEl.textContent = r.tag;
-        quoteEl.textContent = r.quote;
-        descEl.textContent = r.desc;
-        imgEl.src = pexels(r.img, 900);
-        imgEl.alt = r.alt;
-        featsEl.innerHTML = r.feats.slice(0, 4).map(f =>
-            `<li><span class="fi">${ico(f[0])}</span><div><h4>${f[1]}</h4><p>${f[2]}</p></div></li>`).join('');
+        quoteEl.textContent = e.quote;
+        descEl.textContent = e.desc;
+        imgEl.src = pexels(e.img, 1100);
+        imgEl.alt = e.alt;
+        imgEl.style.objectPosition = e.pos || 'center 30%';
+        featsEl.innerHTML = e.feats.map((f, i) =>
+            `<li style="--i:${i}"><span class="fi">${ico(f[0])}</span><h4>${f[1]}</h4></li>`).join('');
     }
 
     function set(key, byUser) {
@@ -676,6 +763,7 @@ function initEcosystem() {
 
         const planet = planets.find(p => p.dataset.role === key);
         root.style.setProperty('--eco-c', planet.style.getPropertyValue('--c').trim());
+        root.dataset.role = key;
         planets.forEach(p => { const on = p === planet; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', String(on)); });
 
         if (current === null || REDUCED) fill(r);
@@ -704,7 +792,7 @@ function initEcosystem() {
     // warm the cache so switching roles never shows an empty photo
     onceVisible(root, el => {
         el.classList.add('is-in');
-        ORDER.forEach(k => { new Image().src = pexels(ROLES[k].img, 900); });
+        ORDER.forEach(k => { new Image().src = pexels(ROLES[k].eco.img, 1100); });
     }, 0.15);
     whileVisible(root, v => { inView = v; schedule(); }, '0px');
     set('owner', false);
@@ -866,7 +954,27 @@ function initCompare() {
     splitWords(root.querySelector('.vs-title'));
     onceVisible(root, el => el.classList.add('is-in'), 0.12);
     // each row strikes out the old way and lights up the Fytsi way as it scrolls in
-    root.querySelectorAll('.vs-cols, .vs-row, .vs-cta').forEach(row => onceVisible(row, el => el.classList.add('is-in'), 0.35));
+    root.querySelectorAll('.vs-cta').forEach(row => onceVisible(row, el => el.classList.add('is-in'), 0.35));
+
+    /* Face-off board: both panels enter, then each row pair plays in turn
+       (old line struck out, a spark crosses the seam, the Fytsi line lights up).
+       Hovering or tapping either side highlights the matching pair. */
+    const board = root.querySelector('.fo');
+    if (!board) return;
+    onceVisible(board, el => { el.classList.add('is-in'); setTimeout(() => el.classList.add('is-done'), 3600); }, 0.2);
+    const pairs = r => board.querySelectorAll(`[data-r="${r}"]`);
+    let hot = null;
+    const setHot = r => {
+        if (hot !== null) pairs(hot).forEach(n => n.classList.remove('is-hot'));
+        hot = r;
+        board.classList.toggle('has-hot', r !== null);
+        if (r !== null) pairs(r).forEach(n => n.classList.add('is-hot'));
+    };
+    board.querySelectorAll('.fo-cell').forEach(c => {
+        c.addEventListener('mouseenter', () => setHot(c.dataset.r));
+        c.addEventListener('click', () => setHot(hot === c.dataset.r ? null : c.dataset.r));
+    });
+    board.addEventListener('mouseleave', () => setHot(null));
 }
 
 /* ==========================================================================
@@ -895,7 +1003,7 @@ function whileVisible(el, fn, rootMargin = '100px 0px') {
 
 /* Draggable, self-moving row. rail = .rail element, track = .rail-track inside it.
    The cards are copied twice so the loop never shows a gap. */
-function makeRail(rail, { speed = 34 } = {}) {
+function makeRail(rail, { speed = 34, snapBelow = 0, stepMs = 3200 } = {}) {
     const track = rail && rail.querySelector('.rail-track');
     if (!track || rail.dataset.ready) return;
     rail.dataset.ready = '1';
@@ -926,7 +1034,7 @@ function makeRail(rail, { speed = 34 } = {}) {
         let sl = rail.scrollLeft;
         if (sl < period * 0.5) { sl += period; rail.scrollLeft = sl; }
         else if (sl > period * 1.5) { sl -= period; rail.scrollLeft = sl; }
-        if (Math.abs(sl - pos) > 2) pauseUntil = performance.now() + 2500; // visitor moved it
+        if (!rail.classList.contains('is-snap') && Math.abs(sl - pos) > 2) pauseUntil = performance.now() + 2500; // visitor moved it
         pos = sl;
     }, { passive: true });
 
@@ -958,7 +1066,7 @@ function makeRail(rail, { speed = 34 } = {}) {
     rail.addEventListener('focusin', () => { pauseUntil = performance.now() + 6000; });
 
     // arrow keys + arrow buttons move one card
-    const step = () => (originals[0].getBoundingClientRect().width + 20);
+    const step = () => (track.children[1].offsetLeft - track.children[0].offsetLeft);
     const nudge = dir => { pauseUntil = performance.now() + 4000; rail.scrollBy({ left: dir * step(), behavior: REDUCED ? 'auto' : 'smooth' }); };
     rail.addEventListener('keydown', e => {
         if (e.key === 'ArrowRight') { e.preventDefault(); nudge(1); }
@@ -967,13 +1075,72 @@ function makeRail(rail, { speed = 34 } = {}) {
     document.querySelectorAll(`[data-rail-prev="${rail.id}"]`).forEach(b => b.addEventListener('click', () => nudge(-1)));
     document.querySelectorAll(`[data-rail-next="${rail.id}"]`).forEach(b => b.addEventListener('click', () => nudge(1)));
 
+    /* Phones (snapBelow): a centred carousel instead of a drifting row.
+       One card in the middle, neighbours peek in, it moves one card every stepMs,
+       and dots show / pick the current card. */
+    const snapMQ = snapBelow ? window.matchMedia(`(max-width: ${snapBelow}px)`) : null;
+    let snap = false, nextStep = 0, centerIdx = -1, dots = [];
+    if (snapMQ) {
+        const bar = document.createElement('div');
+        bar.className = 'rail-dots';
+        bar.setAttribute('aria-hidden', 'true');
+        dots = originals.map((_, i) => {
+            const d = document.createElement('button');
+            d.type = 'button'; d.tabIndex = -1;
+            d.addEventListener('click', () => {
+                const curI = centerIdx % originals.length;
+                pauseUntil = performance.now() + 5000;
+                rail.scrollBy({ left: (i - curI) * step(), behavior: REDUCED ? 'auto' : 'smooth' });
+            });
+            bar.appendChild(d);
+            return d;
+        });
+        rail.after(bar);
+        const apply = () => {
+            snap = snapMQ.matches;
+            rail.classList.toggle('is-snap', snap);
+            bar.hidden = !snap;
+            requestAnimationFrame(() => { measure(); markCenter(); });
+        };
+        snapMQ.addEventListener('change', apply);
+        apply();
+    }
+    function markCenter() {
+        if (!snap) return;
+        const mid = rail.scrollLeft + rail.clientWidth / 2;
+        let best = 0, bestD = Infinity;
+        [...track.children].forEach((c, i) => {
+            const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+            if (d < bestD) { bestD = d; best = i; }
+        });
+        if (best === centerIdx) return;
+        if (track.children[centerIdx]) track.children[centerIdx].classList.remove('is-center');
+        track.children[best].classList.add('is-center');
+        centerIdx = best;
+        dots.forEach((d, i) => d.classList.toggle('on', i === best % originals.length));
+    }
+    let markQueued = false;
+    rail.addEventListener('scroll', () => {
+        if (!snap || markQueued) return;
+        markQueued = true;
+        requestAnimationFrame(() => { markQueued = false; markCenter(); });
+    }, { passive: true });
+
     // auto movement (only while on screen, not hovered / dragged / just touched)
     whileVisible(rail, v => { inView = v; if (v) { last = 0; requestAnimationFrame(tick); } });
     function tick(now) {
         if (!inView) return;
         const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
         last = now;
-        if (!REDUCED && !hover && !dragging && now > pauseUntil && period) {
+        const free = !REDUCED && !hover && !dragging && now > pauseUntil && period;
+        if (snap) {
+            if (!nextStep || !free) nextStep = Math.max(nextStep, now + stepMs);
+            else if (now > nextStep) {
+                nextStep = now + stepMs;
+                rail.scrollBy({ left: step(), behavior: 'smooth' });
+            }
+            pos = rail.scrollLeft;
+        } else if (free) {
             pos += speed * dt;
             rail.scrollLeft = pos;
         }
@@ -1122,6 +1289,7 @@ function initOrbitPhone() {
 function initFounder() {
     const root = document.getElementById('story');
     if (!root) return;
+    splitWords(root.querySelector('.fs-title'));
     if (!('IntersectionObserver' in window)) { root.classList.add('is-in'); return; }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { root.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.2 });
     io.observe(root);

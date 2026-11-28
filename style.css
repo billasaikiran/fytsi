@@ -166,7 +166,7 @@ nav { max-width: 1160px; margin: 0 auto; padding: 18px 40px; display: flex; just
 .mobile-menu a.mobile-highlight { color: var(--accent2); font-weight: 700; }
 
 /* ---------- 4. HERO (background gym video, prefix hx-) ---------- */
-.hx { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: 72px; color: #fff; background: #0E0A08; }
+.hx { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: 72px; padding-bottom: 0; color: #fff; background: #0E0A08; }
 
 /* Full-screen video behind the text; the dark overlay keeps the text readable */
 .hx-video, .hx-overlay { position: absolute; inset: 0; }
@@ -241,7 +241,7 @@ nav { max-width: 1160px; margin: 0 auto; padding: 18px 40px; display: flex; just
     .hx-proof { grid-template-columns: 1fr; gap: 12px; }
 }
 @media (max-width: 560px) {
-    .hx { padding-top: 62px; }
+    .hx { padding-top: 62px; padding-bottom: 0; }
     .hx-overlay { background: linear-gradient(180deg, rgba(10, 8, 6, .5), rgba(10, 8, 6, .4) 50%, rgba(10, 8, 6, .85)); }
     .hx-inner { padding-top: 40px; }
     .hx-eyebrow { font-size: 10.5px; letter-spacing: .12em; }
@@ -649,4 +649,11 @@ nav { max-width: 1160px; margin: 0 auto; padding: 18px 40px; display: flex; just
 @media (prefers-reduced-motion: reduce) {
     .vg-badge i, .vg-play-btn::after { animation: none; }
     .vg-list li, .vg-stage { opacity: 1; transform: none; transition: none; }
+}
+
+/* Phones & tablets: no video toggle, and the hero is only as tall as its content */
+@media (max-width: 1020px) {
+    .hx { min-height: 0; }
+    .hx-bottom { display: none; }
+    .hx-inner { flex: none; padding-top: 32px; padding-bottom: 28px; }
 }
