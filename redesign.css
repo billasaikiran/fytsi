@@ -1434,3 +1434,100 @@ nav { padding: 14px 40px; }
 .fo-cell.old.is-hot .fo-tag { color: #FECDD3; background: rgba(225, 29, 72, .18); border-color: rgba(251, 113, 133, .5); }
 .fo-cell.old.is-hot .fo-pic img, .fo-cell.old:hover .fo-pic img { filter: grayscale(.85) contrast(1.05) brightness(.85); }
 .fo-cell.old.is-hot { background: rgba(255, 255, 255, .035); }
+
+/* ---------- Ecosystem: softer glow behind the core, bigger orbits, more motion ---------- */
+/* 1. calmer background around "Fytsi one platform" */
+.sx-corona { inset: -26%; background: radial-gradient(circle, rgba(255, 176, 32, .26) 0%, rgba(255, 106, 0, .13) 34%, rgba(225, 29, 72, .05) 54%, transparent 70%); }
+.sx-core { box-shadow: 0 0 46px 8px rgba(255, 140, 30, .45), 0 0 110px 24px rgba(255, 106, 0, .16), inset -14px -18px 40px rgba(110, 28, 4, .6), inset 10px 12px 30px rgba(255, 210, 150, .4); animation-name: sxPulseSoft; }
+@keyframes sxPulseSoft { 50% { box-shadow: 0 0 64px 12px rgba(255, 150, 40, .55), 0 0 150px 34px rgba(255, 106, 0, .2), inset -14px -18px 40px rgba(110, 28, 4, .6), inset 10px 12px 30px rgba(255, 210, 150, .4); } }
+.sx-nebula.n1 { background: rgba(255, 106, 0, .09); }
+.sx-nebula.n2 { background: rgba(225, 29, 72, .07); }
+
+/* 2. bigger orbit system */
+.sx-wrap { max-width: 1440px; }
+.sx-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; }
+.sx-system { aspect-ratio: 1.08 / 1; min-height: 560px; }
+@media (max-width: 1020px) { .sx-grid { grid-template-columns: 1fr; } .sx-system { min-height: 520px; } }
+@media (max-width: 640px) { .sx-system { aspect-ratio: 1 / 1; min-height: 340px; } }
+
+/* 3. more animation */
+/* energy waves pulsing out of the core */
+.sx-wave { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255, 170, 80, .55); opacity: 0; animation: sxWave 4.2s cubic-bezier(.2, .6, .3, 1) infinite; pointer-events: none; }
+.sx-wave.w2 { animation-delay: 1.4s; border-color: rgba(255, 110, 140, .45); }
+.sx-wave.w3 { animation-delay: 2.8s; }
+@keyframes sxWave { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.6); opacity: 0; } }
+/* extra comets racing round the orbits */
+.sx-orbit.comet.c4 { stroke: #FFE3B0; stroke-width: 2; stroke-dasharray: 36 964; animation-duration: 5.5s; filter: drop-shadow(0 0 6px #FFB020); }
+.sx-orbit.comet.c5 { stroke: #C084FC; stroke-width: 2; stroke-dasharray: 44 956; animation-duration: 16s; filter: drop-shadow(0 0 6px #7C3AED); }
+/* main orbit gently shimmers */
+.sx-orbit.main { animation: sxShimmer 3.6s ease-in-out infinite; }
+@keyframes sxShimmer { 50% { stroke: rgba(255, 210, 150, .95); filter: drop-shadow(0 0 9px rgba(255, 130, 30, .95)); } }
+/* the logo inside the core floats */
+.sx-core-logo { animation: sxLogo 5s ease-in-out infinite; }
+@keyframes sxLogo { 50% { transform: translateY(-4px) rotate(-3deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .sx-wave, .sx-orbit.main, .sx-core-logo, .sx-orbit.comet.c4, .sx-orbit.comet.c5 { animation: none; }
+    .sx-wave { display: none; }
+}
+
+/* Ecosystem: smaller centre core, so the (now larger) orbits get the space */
+.sx-sun { width: clamp(92px, 18%, 160px); }
+.sx-core { gap: 4px; }
+.sx-core b { font-size: clamp(12px, 1.1vw, 16px); }
+.sx-core small { font-size: clamp(6px, .5vw, 8px); }
+
+/* Ecosystem (final sizing): bigger role planets, tighter orbits, compact system */
+.sx-system { aspect-ratio: 1.12 / 1; min-height: 480px; }
+@media (max-width: 1020px) { .sx-system { min-height: 440px; } }
+@media (max-width: 640px) { .sx-system { aspect-ratio: 1.02 / 1; min-height: 310px; } }
+
+.sx-planet { transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 48px)) scale(var(--s, 1)); }
+.sx-ball { width: 96px; height: 96px; }
+.sx-ball svg { width: 36px; height: 36px; animation: sxIcon 3.6s ease-in-out infinite; }
+.sx-name { font-size: 14px; }
+@media (max-width: 640px) {
+    .sx-planet { transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 32px)) scale(var(--s, 1)); }
+    .sx-ball { width: 64px; height: 64px; } .sx-ball svg { width: 25px; height: 25px; }
+    .sx-name { font-size: 11px; }
+}
+
+/* each planet has its own little spinning ring with a satellite dot */
+.sx-ball::before { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--c) 55%, transparent); background: radial-gradient(circle at 50% 0, var(--c) 0 3px, transparent 4px); animation: spinSlow 7s linear infinite; pointer-events: none; }
+.sx-planet:nth-of-type(2n) .sx-ball::before { animation-direction: reverse; animation-duration: 9s; }
+.sx-planet.is-active .sx-ball::before { border-style: solid; border-color: color-mix(in srgb, var(--c) 80%, transparent); animation-duration: 3s; }
+@keyframes sxIcon { 50% { transform: translateY(-3px) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .sx-ball::before, .sx-ball svg { animation: none; } }
+
+/* Ecosystem: trim the empty space above & below the orbits */
+.sx-system { aspect-ratio: 1.32 / 1; min-height: 440px; }
+.sx-grid { align-items: center; }
+@media (max-width: 1020px) { .sx-system { aspect-ratio: 1.2 / 1; min-height: 380px; } }
+@media (max-width: 640px) { .sx-system { aspect-ratio: 1.1 / 1; min-height: 290px; } }
+
+/* ---------- Features on phones: two compact cards side by side ---------- */
+@media (max-width: 640px) {
+    .fx-rail.is-snap .rail-track { padding: 12px 16px 18px; }
+    .fx-rail.is-snap { scroll-padding-left: 16px; }
+    .fx-rail.is-snap .fx-grid > .fx-card { flex: 0 0 calc((100vw - 42px) / 2); max-width: none; margin-right: 10px; scroll-snap-align: start; transform: none; opacity: 1; }
+    .fx-rail.is-snap .fx-grid > .fx-card.is-center { transform: none; }
+    .fx-tilt { border-radius: 18px; padding: 1.2px; }
+    .fx-face { border-radius: 17px; }
+    .fx-art { padding: 10px 10px 0; }
+    .fx-art svg { max-height: 92px; margin: 0 auto; }
+    .fx-body { padding: 2px 11px 13px; }
+    .fx-meta { margin-bottom: 6px; }
+    .fx-label { font-size: 8px; padding: 3px 7px; letter-spacing: .08em; }
+    .fx-body h3 { font-size: 14px; line-height: 1.2; margin-bottom: 5px; }
+    .fx-body p { font-size: 11px; line-height: 1.45; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .fx-tags { gap: 4px; }
+    .fx-tags li { font-size: 9px; padding: 3px 6px; border-radius: 6px; }
+    .fx-tags li:nth-child(n+2) { display: none; }
+    .fx-card::before { display: none; }
+}
+
+/* Phone: VS badge centred on top, exactly between the two panels */
+@media (max-width: 640px) {
+    .fo-vs { position: absolute; grid-column: 1 / -1; grid-row: 1; left: 50%; top: 0; right: auto; margin: 0; translate: -50% -55%; justify-self: auto; align-self: auto; z-index: 5; }
+    .fo-head.new { padding-top: 18px; }
+}

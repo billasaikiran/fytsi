@@ -537,7 +537,7 @@ function initWhySection() {
 
     // Cards are visible right away and the row moves on its own;
     // visitors can drag it, swipe it, use the scrollbar or the arrow buttons.
-    makeRail(document.getElementById('fxRail'), { speed: 48, snapBelow: 640 });
+    makeRail(document.getElementById('fxRail'), { speed: 96, snapBelow: 640 });
 
     const cards = [...grid.querySelectorAll('.fx-card')];
     cards.forEach((c, i) => { c.style.animationDelay = (i % 8) * 0.06 + 's'; });
@@ -752,8 +752,8 @@ function initEcosystem() {
     let current = null, timer = 0, userPicked = false, inView = false;
 
     const engine = orbitEngine(box, [...planets, ...box.querySelectorAll('.sx-moon')], {
-        radii: [0.78, 0.5, 0.98],
-        tilt: (w) => (w < 560 ? 0.85 : 0.66),
+        radii: [0.76, 0.48, 0.94],
+        tilt: (w) => (w < 560 ? 0.84 : 0.7),
         ellipses: [...box.querySelectorAll('.sx-orbit')]
     });
     initStarfield(document.getElementById('sxStars'));
@@ -1083,6 +1083,20 @@ function makeRail(rail, { speed = 34, snapBelow = 0, stepMs = 3200 } = {}) {
 
     // arrow keys + arrow buttons move one card
     const step = () => (track.children[1].offsetLeft - track.children[0].offsetLeft);
+    /* phones show several cards at once: move a whole "page" of them at a time */
+    const padL = () => parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0;
+    const perPage = () => (rail.classList.contains('is-snap') ? Math.max(1, Math.round(rail.clientWidth / step())) : 1);
+    const firstIdx = () => {
+        const x = rail.scrollLeft + padL();
+        let best = 0, bestD = Infinity;
+        [...track.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft - x); if (d < bestD) { bestD = d; best = i; } });
+        return best;
+    };
+    const goTo = (i, smooth = true) => {
+        const c = track.children[Math.max(0, Math.min(track.children.length - 1, i))];
+        if (c) rail.scrollTo({ left: c.offsetLeft - padL(), behavior: smooth && !REDUCED ? 'smooth' : 'auto' });
+    };
+    const nextPage = dir => { const pp = perPage(), f = firstIdx(); goTo((Math.round(f / pp) + dir) * pp); };
     const nudge = dir => { pauseUntil = performance.now() + 4000; rail.scrollBy({ left: dir * step(), behavior: REDUCED ? 'auto' : 'smooth' }); };
     rail.addEventListener('keydown', e => {
         if (e.key === 'ArrowRight') { e.preventDefault(); nudge(1); }
@@ -1104,9 +1118,9 @@ function makeRail(rail, { speed = 34, snapBelow = 0, stepMs = 3200 } = {}) {
             const d = document.createElement('button');
             d.type = 'button'; d.tabIndex = -1;
             d.addEventListener('click', () => {
-                const curI = centerIdx % originals.length;
                 pauseUntil = performance.now() + 5000;
-                rail.scrollBy({ left: (i - curI) * step(), behavior: REDUCED ? 'auto' : 'smooth' });
+                const f = firstIdx(), base = f - (f % originals.length);
+                goTo(base + i);
             });
             bar.appendChild(d);
             return d;
@@ -1123,17 +1137,15 @@ function makeRail(rail, { speed = 34, snapBelow = 0, stepMs = 3200 } = {}) {
     }
     function markCenter() {
         if (!snap) return;
-        const mid = rail.scrollLeft + rail.clientWidth / 2;
-        let best = 0, bestD = Infinity;
-        [...track.children].forEach((c, i) => {
-            const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
-            if (d < bestD) { bestD = d; best = i; }
+        const pp = perPage(), f = firstIdx();
+        if (f === centerIdx) return;
+        [...track.children].forEach((c, i) => c.classList.toggle('is-center', i >= f && i < f + pp));
+        centerIdx = f;
+        const page = Math.floor((f % originals.length) / pp);
+        dots.forEach((d, i) => {
+            d.hidden = i % pp !== 0;                       // one dot per page
+            d.classList.toggle('on', Math.floor(i / pp) === page);
         });
-        if (best === centerIdx) return;
-        if (track.children[centerIdx]) track.children[centerIdx].classList.remove('is-center');
-        track.children[best].classList.add('is-center');
-        centerIdx = best;
-        dots.forEach((d, i) => d.classList.toggle('on', i === best % originals.length));
     }
     let markQueued = false;
     rail.addEventListener('scroll', () => {
@@ -1153,7 +1165,7 @@ function makeRail(rail, { speed = 34, snapBelow = 0, stepMs = 3200 } = {}) {
             if (!nextStep || !free) nextStep = Math.max(nextStep, now + stepMs);
             else if (now > nextStep) {
                 nextStep = now + stepMs;
-                rail.scrollBy({ left: step(), behavior: 'smooth' });
+                nextPage(1);
             }
             pos = rail.scrollLeft;
         } else if (free) {
@@ -1177,7 +1189,7 @@ function orbitEngine(box, bodies, { radii, tilt = 0.45, ellipses = [], frontZ = 
         w = box.clientWidth; h = box.clientHeight;
         ellipses.forEach(el => {
             const o = +el.dataset.orbit || 0;
-            const rx = (radii[o] * w) / 2, ry = Math.min(rx * tiltNow(), h * 0.46);
+            const rx = (radii[o] * w) / 2, ry = Math.min(rx * tiltNow(), h * 0.48);
             el.setAttribute('rx', (rx / w * 1000).toFixed(1));
             el.setAttribute('ry', (ry / h * 1000).toFixed(1));
         });
@@ -1189,7 +1201,7 @@ function orbitEngine(box, bodies, { radii, tilt = 0.45, ellipses = [], frontZ = 
             const o = +b.dataset.orbit || 0;
             const period = +b.dataset.speed || 30;
             const a = ((+b.dataset.start || 0) * Math.PI) / 180 + (t / period) * Math.PI * 2;
-            const rx = (radii[o] * w) / 2, ry = Math.min(rx * k, h * 0.46);
+            const rx = (radii[o] * w) / 2, ry = Math.min(rx * k, h * 0.48);
             const x = w / 2 + rx * Math.cos(a), y = h / 2 + ry * Math.sin(a);
             const depth = Math.sin(a); // -1 = behind the centre, +1 = in front
             b.style.setProperty('--x', x.toFixed(1) + 'px');

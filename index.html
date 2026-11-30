@@ -113,8 +113,8 @@
             </a>
 
             <div class="nav-links" id="navLinks">
-                <a href="#why">Features</a>
                 <a href="#roles">Roles</a>
+                <a href="#why">Features</a>
                 <a href="#compare">Why Fytsi</a>
                 <a href="#shop">Shop</a>
                 <a href="#pricing">Pricing</a>
@@ -134,8 +134,8 @@
         </nav>
 
         <div class="mobile-menu" id="mobileMenu">
-            <a href="#why">Features</a>
             <a href="#roles">Roles</a>
+            <a href="#why">Features</a>
             <a href="#compare">Why Fytsi</a>
             <a href="#pricing">Pricing</a>
             <a href="#shop">Shop</a>
@@ -277,12 +277,15 @@
                             <ellipse class="sx-orbit comet" data-orbit="0" cx="500" cy="500" rx="0" ry="0" pathLength="1000" />
                             <ellipse class="sx-orbit comet c2" data-orbit="2" cx="500" cy="500" rx="0" ry="0" pathLength="1000" />
                             <ellipse class="sx-orbit comet c3" data-orbit="1" cx="500" cy="500" rx="0" ry="0" pathLength="1000" />
+                            <ellipse class="sx-orbit comet c4" data-orbit="0" cx="500" cy="500" rx="0" ry="0" pathLength="1000" />
+                            <ellipse class="sx-orbit comet c5" data-orbit="2" cx="500" cy="500" rx="0" ry="0" pathLength="1000" />
                         </svg>
 
                         <!-- the core -->
                         <div class="sx-sun" aria-hidden="true">
                             <span class="sx-corona"></span>
                             <span class="sx-flare"></span>
+                            <span class="sx-wave"></span><span class="sx-wave w2"></span><span class="sx-wave w3"></span>
                             <span class="sx-core">
                                 <svg class="sx-core-logo"><use href="#fy-logo" /></svg>
                                 <b>FYTSI</b>
@@ -339,43 +342,120 @@
             </div>
         </section>
         <!-- =====================================================
-             1c. VIDEO GALLERY  (right after the Ecosystem page, prefix vg-)
-             Big player + playlist. The video list lives in APP_VIDEOS at the
-             top of script.js — change it there to add your own app videos.
-             Driven by initVideoGallery() in script.js.
+             3. FOUR ROLES  (photo cards; "Explore" opens that role in #platform below)
              ===================================================== -->
-        <section class="vg" id="videos" aria-labelledby="vgTitle">
-            <div class="vg-wrap">
-                <div class="vg-head">
-                    <span class="vg-label">Watch Fytsi in Action</span>
-                    <h2 class="vg-title" id="vgTitle">See how a gym runs <em>on Fytsi.</em></h2>
-                    <p class="vg-sub">Short videos showing how owners, trainers, front desk and members use Fytsi every day.</p>
-                    <span class="vg-badge"><i aria-hidden="true"></i>Sample videos · Our own app walkthroughs are coming soon</span>
+        <section id="roles" class="rl" aria-labelledby="rolesTitle">
+            <div class="wrap rl-wide">
+                <div class="rl-head">
+                    <span class="rl-label"><i></i>Built for every role in your gym</span>
+                    <h2 class="rl-title" id="rolesTitle">One gym management app. <em>Four roles. Zero chaos.</em></h2>
+                    <p class="rl-sub">Fytsi gives your gym owner, personal trainers, reception team and members their own app, each designed around the job they do every day and all connected in real time. Choose a role to see exactly what it can do.</p>
                 </div>
 
-                <div class="vg-grid">
-                    <!-- Main player -->
-                    <div class="vg-stage">
-                        <div class="vg-player" id="vgPlayer">
-                            <video class="vg-video" id="vgVideo" playsinline preload="metadata" controls></video>
-                            <div class="vg-yt" id="vgYt" hidden></div>
-                            <button class="vg-play" id="vgPlay" type="button" aria-label="Play video">
-                                <span class="vg-play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
-                            </button>
-                            <span class="vg-now" id="vgNow">Now playing · 1 / 4</span>
+                <div class="rl-grid" id="rlGrid">
+                    <article class="rl-card" data-role="owner" style="--c:#FF6A00">
+                        <div class="rl-media">
+                            <img src="https://images.pexels.com/photos/36510744/pexels-photo-36510744.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Gym owner standing in his fitness centre, managing the business with the Fytsi gym owner app" width="800" height="620" loading="lazy">
+                            <span class="rl-num">01</span>
+                            <span class="rl-for">For gym owners</span>
                         </div>
-                        <div class="vg-info">
-                            <span class="vg-role" id="vgRole"></span>
-                            <h3 class="vg-now-title" id="vgNowTitle"></h3>
-                            <p class="vg-desc" id="vgDesc"></p>
+                        <div class="rl-body">
+                            <h3 class="rl-sr">Gym Owner App</h3>
+                            <div class="rl-more"><div>
+                            <p>Revenue, live attendance and upcoming renewals in one dashboard, wherever you are.</p>
+                            <ul class="rl-chips"><li>Revenue</li><li>Attendance</li><li>Renewals</li></ul>
+                            <button class="rl-cta" type="button" aria-controls="platform" aria-expanded="false">Explore owner app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>                            </div></div>
                         </div>
-                    </div>
-
-                    <!-- Playlist (built by script.js from APP_VIDEOS) -->
-                    <ol class="vg-list" id="vgList" aria-label="Fytsi videos"></ol>
+                    </article>
+                    <article class="rl-card" data-role="trainer" style="--c:#E11D48">
+                        <div class="rl-media">
+                            <img src="https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Personal trainer coaching a client through a dumbbell workout with the Fytsi trainer app" width="800" height="620" loading="lazy">
+                            <span class="rl-num">02</span>
+                            <span class="rl-for">For personal trainers</span>
+                        </div>
+                        <div class="rl-body">
+                            <h3 class="rl-sr">Personal Trainer App</h3>
+                            <div class="rl-more"><div>
+                            <p>Build plans in a minute and follow every set, metric and missed session from the floor.</p>
+                            <ul class="rl-chips"><li>Workout plans</li><li>Diet targets</li><li>Progress</li></ul>
+                            <button class="rl-cta" type="button" aria-controls="platform" aria-expanded="false">Explore trainer app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>                            </div></div>
+                        </div>
+                    </article>
+                    <article class="rl-card" data-role="reception" style="--c:#F59E0B">
+                        <div class="rl-media">
+                            <img src="https://images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Gym member at the reception desk, checked in with the Fytsi gym reception software" width="800" height="620" loading="lazy">
+                            <span class="rl-num">03</span>
+                            <span class="rl-for">For the front desk</span>
+                        </div>
+                        <div class="rl-body">
+                            <h3 class="rl-sr">Reception App</h3>
+                            <div class="rl-more"><div>
+                            <p>Onboard walk-ins in two minutes, verify with one QR scan and send instant digital receipts.</p>
+                            <ul class="rl-chips"><li>QR check-in</li><li>Memberships</li><li>Payments</li></ul>
+                            <button class="rl-cta" type="button" aria-controls="platform" aria-expanded="false">Explore reception app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>                            </div></div>
+                        </div>
+                    </article>
+                    <article class="rl-card" data-role="member" style="--c:#84CC16">
+                        <div class="rl-media">
+                            <img src="https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Gym member checking her workout plan on the Fytsi gym member app between sets" width="800" height="620" loading="lazy">
+                            <span class="rl-num">04</span>
+                            <span class="rl-for">For gym members</span>
+                        </div>
+                        <div class="rl-body">
+                            <h3 class="rl-sr">Gym Member App</h3>
+                            <div class="rl-more"><div>
+                            <p>Today’s workout, one-tap logging, QR entry and progress, all in the member’s pocket.</p>
+                            <ul class="rl-chips"><li>Workouts</li><li>Progress</li><li>Membership</li></ul>
+                            <button class="rl-cta" type="button" aria-controls="platform" aria-expanded="false">Explore member app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>                            </div></div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
+
+        <!-- =====================================================
+             4. ROLE DETAILS  (prefix pf-)
+             Closed until a visitor clicks "Explore … app" on a role card above.
+             Content comes from ROLES in script.js (initRolesAndPlatform).
+             ===================================================== -->
+        <section id="platform" class="pf" aria-labelledby="pfTitle" aria-hidden="true" inert>
+            <div class="pf-clip">
+                <div class="pf-inner">
+                    <div class="pf-glow" aria-hidden="true"></div>
+                    <div class="wrap pf-wide">
+                        <div class="pf-top">
+                            <span class="pf-label" id="pfLabel">Gym Owner App · 6 tools</span>
+                            <button class="pf-close" id="pfClose" type="button">Close <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+                        </div>
+                        <div class="pf-nodes" id="pfNodes" role="tablist" aria-label="Choose a role">
+                            <span class="pf-nodes-line" aria-hidden="true"><i id="pfNodesFill"></i></span>
+                        </div>
+                        <div class="pf-stage">
+                            <div class="pf-visual" id="pfVisual">
+                                <img class="pf-img" id="pfImg" src="https://images.pexels.com/photos/36510744/pexels-photo-36510744.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="" width="1100" height="1240" loading="lazy">
+                                <div class="pf-shade"></div>
+                                <span class="pf-tagpill" id="pfTag">Gym owner app</span>
+                                <div class="pf-chips" id="pfChips"></div>
+                            </div>
+                            <div class="pf-panel">
+                                <div class="pf-meta">
+                                    <h2 class="pf-title" id="pfTitle"></h2>
+                                    <p class="pf-quote" id="pfQuote"></p>
+                                    <p class="pf-desc" id="pfDesc"></p>
+                                </div>
+                                <ul class="pf-feats" id="pfFeats"></ul>
+                                <button type="button" class="pf-more" id="pfMore" aria-controls="pfFeats" aria-expanded="false"><span>Show 3 more features</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                                <div class="pf-actions">
+                                    <a class="pf-demo" id="pfDemo" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ic-wa" /></svg>Book a free demo</a>
+                                    <button class="pf-next" id="pfNext" type="button">Next role →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- =====================================================
              2. WHY GYMS CHOOSE FYTSI  (10 animated feature cards)
              Each card: .fx-card > .fx-tilt > .fx-face (illustration + text)
@@ -661,6 +741,90 @@
                         </div></div>
                     </article>
 
+                    <!-- 9 · Digital front desk -->
+                    <article class="fx-card" style="--c1:#F87171;--c2:#FECACA;--c3:#DC2626">
+                        <div class="fx-tilt"><div class="fx-face">
+                            <div class="fx-bg"></div>
+                            <div class="fx-art">
+                                <svg viewBox="0 0 260 150" fill="none" aria-hidden="true">
+                                    <defs><linearGradient id="fa8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)" /><stop offset="1" style="stop-color:var(--c3)" /></linearGradient></defs>
+                                    <rect x="34" y="116" width="192" height="10" rx="5" fill="rgba(255,255,255,.14)" />
+                                    <circle class="fx-a fx-ripple" style="--d:0s" cx="130" cy="64" r="30" stroke="var(--c2)" stroke-width="2" />
+                                    <circle class="fx-a fx-ripple" style="--d:1s" cx="130" cy="64" r="30" stroke="var(--c2)" stroke-width="2" />
+                                    <!-- service bell -->
+                                    <g class="fx-a fx-float" style="--d:.2s">
+                                        <path d="M94 110a36 36 0 0 1 72 0z" fill="url(#fa8)" />
+                                        <rect x="86" y="108" width="88" height="8" rx="4" fill="url(#fa8)" />
+                                        <rect x="123" y="66" width="14" height="6" rx="3" fill="#fff" opacity=".9" />
+                                        <path d="M106 96a24 24 0 0 1 13-17" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" />
+                                    </g>
+                                    <!-- phone with verified tick -->
+                                    <g class="fx-a fx-float" style="--d:.9s">
+                                        <rect x="186" y="30" width="40" height="64" rx="9" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.28)" stroke-width="1.5" />
+                                        <circle cx="206" cy="50" r="8" fill="#19B36B" />
+                                        <path d="M202 50l3 3 5-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <rect x="194" y="66" width="24" height="4" rx="2" fill="rgba(255,255,255,.35)" />
+                                        <rect x="194" y="75" width="16" height="3.5" rx="1.75" fill="rgba(255,255,255,.22)" />
+                                    </g>
+                                    <!-- new walk-in card -->
+                                    <g class="fx-a fx-float" style="--d:.5s">
+                                        <rect x="30" y="34" width="64" height="28" rx="10" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)" />
+                                        <circle cx="46" cy="48" r="7" fill="url(#fa8)" />
+                                        <rect x="58" y="43" width="28" height="4" rx="2" fill="rgba(255,255,255,.4)" />
+                                        <rect x="58" y="51" width="18" height="3.5" rx="1.75" fill="rgba(255,255,255,.22)" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="fx-body">
+                                <div class="fx-meta"><span class="fx-label">Reception</span></div>
+                                <h3>Digital Front Desk</h3>
+                                <p>Onboard walk-ins, verify members and close the day from one smartphone. No desktop needed.</p>
+                                <ul class="fx-tags"><li>Onboarding</li><li>Digital receipts</li></ul>
+                            </div>
+                        </div></div>
+                    </article>
+
+                    <!-- 10 · One connected platform -->
+                    <article class="fx-card" style="--c1:#FF6A00;--c2:#FB7185;--c3:#A78BFA">
+                        <div class="fx-tilt"><div class="fx-face">
+                            <div class="fx-bg"></div>
+                            <div class="fx-art">
+                                <svg viewBox="0 0 260 150" fill="none" aria-hidden="true">
+                                    <defs><linearGradient id="fa10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)" /><stop offset=".55" style="stop-color:var(--c2)" /><stop offset="1" style="stop-color:var(--c3)" /></linearGradient></defs>
+                                    <!-- links from each role to the Fytsi hub (role colours) -->
+                                    <g stroke-width="2" stroke-dasharray="4 6">
+                                        <path class="fx-march" stroke="#FF6A00" d="M130 76L46 40" />
+                                        <path class="fx-march" stroke="#E11D48" d="M130 76L214 40" />
+                                        <path class="fx-march" stroke="#F59E0B" d="M130 76L46 112" />
+                                        <path class="fx-march" stroke="#84CC16" d="M130 76L214 112" />
+                                    </g>
+                                    <g class="fx-a fx-spin"><circle cx="130" cy="76" r="44" stroke="url(#fa10)" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="2 8" /></g>
+                                    <circle class="fx-a fx-ripple" cx="130" cy="76" r="26" stroke="var(--c2)" stroke-width="2" />
+                                    <!-- owner: chart -->
+                                    <g transform="translate(46 40)"><g class="fx-a fx-float" style="--d:.1s"><circle r="17" fill="#FF6A00" /><path d="M-7 5V-5M-7 5H7M-4 1l3-3 3 2 4-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g></g>
+                                    <!-- trainer: dumbbell -->
+                                    <g transform="translate(214 40)"><g class="fx-a fx-float" style="--d:.6s"><circle r="17" fill="#E11D48" /><g fill="#fff"><rect x="-8" y="-1.5" width="16" height="3" rx="1.5" /><rect x="-10" y="-6" width="3.6" height="12" rx="1.5" /><rect x="6.4" y="-6" width="3.6" height="12" rx="1.5" /></g></g></g>
+                                    <!-- reception: QR -->
+                                    <g transform="translate(46 112)"><g class="fx-a fx-float" style="--d:1.1s"><circle r="17" fill="#F59E0B" /><g stroke="#fff" stroke-width="2" fill="none"><rect x="-8" y="-8" width="6" height="6" rx="1" /><rect x="2" y="-8" width="6" height="6" rx="1" /><rect x="-8" y="2" width="6" height="6" rx="1" /></g><rect x="3" y="3" width="4" height="4" fill="#fff" /></g></g>
+                                    <!-- member: person -->
+                                    <g transform="translate(214 112)"><g class="fx-a fx-float" style="--d:.4s"><circle r="17" fill="#84CC16" /><g fill="#fff"><circle cy="-4" r="3.8" /><path d="M-7 7a7 7 0 0 1 14 0z" /></g></g></g>
+                                    <!-- Fytsi hub -->
+                                    <g transform="translate(130 76)">
+                                        <rect x="-24" y="-24" width="48" height="48" rx="12" fill="#15100B" />
+                                        <rect x="-24" y="-24" width="48" height="48" rx="12" stroke="url(#fa10)" stroke-width="2" />
+                                        <use href="#fy-logo" x="-16" y="-16" width="32" height="32" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="fx-body">
+                                <div class="fx-meta"><span class="fx-label">All roles</span></div>
+                                <h3>One Connected Platform</h3>
+                                <p>Owner, trainer, reception and member all work in the same app, so everyone sees the same picture.</p>
+                                <ul class="fx-tags"><li>4 roles</li><li>One app</li></ul>
+                            </div>
+                        </div></div>
+                    </article>
+
                 </div>
                 </div><!-- /.rail -->
 
@@ -673,116 +837,40 @@
         </section>
 
         <!-- =====================================================
-             3. FOUR ROLES  (photo cards; "Explore" opens that role in #platform below)
+             1c. VIDEO GALLERY  (right after the Ecosystem page, prefix vg-)
+             Big player + playlist. The video list lives in APP_VIDEOS at the
+             top of script.js — change it there to add your own app videos.
+             Driven by initVideoGallery() in script.js.
              ===================================================== -->
-        <section id="roles" class="rl" aria-labelledby="rolesTitle">
-            <div class="wrap rl-wide">
-                <div class="rl-head">
-                    <span class="rl-label"><i></i>Built for every role in your gym</span>
-                    <h2 class="rl-title" id="rolesTitle">One gym management app. <em>Four roles. Zero chaos.</em></h2>
-                    <p class="rl-sub">Fytsi gives your gym owner, personal trainers, reception team and members their own app, each designed around the job they do every day and all connected in real time. Choose a role to see exactly what it can do.</p>
+        <section class="vg" id="videos" aria-labelledby="vgTitle">
+            <div class="vg-wrap">
+                <div class="vg-head">
+                    <span class="vg-label">Watch Fytsi in Action</span>
+                    <h2 class="vg-title" id="vgTitle">See how a gym runs <em>on Fytsi.</em></h2>
+                    <p class="vg-sub">Short videos showing how owners, trainers, front desk and members use Fytsi every day.</p>
+                    <span class="vg-badge"><i aria-hidden="true"></i>Sample videos · Our own app walkthroughs are coming soon</span>
                 </div>
 
-                <div class="rl-grid" id="rlGrid">
-                    <article class="rl-card" data-role="owner" style="--c:#FF6A00">
-                        <div class="rl-media">
-                            <img src="https://images.pexels.com/photos/36510744/pexels-photo-36510744.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Gym owner standing in his fitness centre, managing the business with the Fytsi gym owner app" width="800" height="620" loading="lazy">
-                            <span class="rl-num">01</span>
-                            <span class="rl-for">For gym owners</span>
+                <div class="vg-grid">
+                    <!-- Main player -->
+                    <div class="vg-stage">
+                        <div class="vg-player" id="vgPlayer">
+                            <video class="vg-video" id="vgVideo" playsinline preload="metadata" controls></video>
+                            <div class="vg-yt" id="vgYt" hidden></div>
+                            <button class="vg-play" id="vgPlay" type="button" aria-label="Play video">
+                                <span class="vg-play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
+                            </button>
+                            <span class="vg-now" id="vgNow">Now playing · 1 / 4</span>
                         </div>
-                        <div class="rl-body">
-                            <h3 class="rl-sr">Gym Owner App</h3>
-                            <div class="rl-more"><div>
-                            <p>Revenue, live attendance and upcoming renewals in one dashboard, wherever you are.</p>
-                            <ul class="rl-chips"><li>Revenue</li><li>Attendance</li><li>Renewals</li></ul>
-                            <button class="rl-cta" type="button" aria-controls="platform" aria-expanded="false">Explore owner app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>                            </div></div>
-                        </div>
-                    </article>
-                    <article class="rl-card" data-role="trainer" style="--c:#E11D48">
-                        <div class="rl-media">
-                            <img src="https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Personal trainer coaching a client through a dumbbell workout with the Fytsi trainer app" width="800" height="620" loading="lazy">
-                            <span class="rl-num">02</span>
-                            <span class="rl-for">For personal trainers</span>
-                        </div>
-                        <div class="rl-body">
-                            <h3 class="rl-sr">Personal Trainer App</h3>
-                            <div class="rl-more"><div>
-                            <p>Build plans in a minute and follow every set, metric and missed session from the floor.</p>
-                            <ul class="rl-chips"><li>Workout plans</li><li>Diet targets</li><li>Progress</li></ul>
-                            <button class="rl-cta" type="button" aria-controls="platform" aria-expanded="false">Explore trainer app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>                            </div></div>
-                        </div>
-                    </article>
-                    <article class="rl-card" data-role="reception" style="--c:#F59E0B">
-                        <div class="rl-media">
-                            <img src="https://images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Gym member at the reception desk, checked in with the Fytsi gym reception software" width="800" height="620" loading="lazy">
-                            <span class="rl-num">03</span>
-                            <span class="rl-for">For the front desk</span>
-                        </div>
-                        <div class="rl-body">
-                            <h3 class="rl-sr">Reception App</h3>
-                            <div class="rl-more"><div>
-                            <p>Onboard walk-ins in two minutes, verify with one QR scan and send instant digital receipts.</p>
-                            <ul class="rl-chips"><li>QR check-in</li><li>Memberships</li><li>Payments</li></ul>
-                            <button class="rl-cta" type="button" aria-controls="platform" aria-expanded="false">Explore reception app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>                            </div></div>
-                        </div>
-                    </article>
-                    <article class="rl-card" data-role="member" style="--c:#84CC16">
-                        <div class="rl-media">
-                            <img src="https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Gym member checking her workout plan on the Fytsi gym member app between sets" width="800" height="620" loading="lazy">
-                            <span class="rl-num">04</span>
-                            <span class="rl-for">For gym members</span>
-                        </div>
-                        <div class="rl-body">
-                            <h3 class="rl-sr">Gym Member App</h3>
-                            <div class="rl-more"><div>
-                            <p>Today’s workout, one-tap logging, QR entry and progress, all in the member’s pocket.</p>
-                            <ul class="rl-chips"><li>Workouts</li><li>Progress</li><li>Membership</li></ul>
-                            <button class="rl-cta" type="button" aria-controls="platform" aria-expanded="false">Explore member app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>                            </div></div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================
-             4. ROLE DETAILS  (prefix pf-)
-             Closed until a visitor clicks "Explore … app" on a role card above.
-             Content comes from ROLES in script.js (initRolesAndPlatform).
-             ===================================================== -->
-        <section id="platform" class="pf" aria-labelledby="pfTitle" aria-hidden="true" inert>
-            <div class="pf-clip">
-                <div class="pf-inner">
-                    <div class="pf-glow" aria-hidden="true"></div>
-                    <div class="wrap pf-wide">
-                        <div class="pf-top">
-                            <span class="pf-label" id="pfLabel">Gym Owner App · 6 tools</span>
-                            <button class="pf-close" id="pfClose" type="button">Close <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-                        </div>
-                        <div class="pf-nodes" id="pfNodes" role="tablist" aria-label="Choose a role">
-                            <span class="pf-nodes-line" aria-hidden="true"><i id="pfNodesFill"></i></span>
-                        </div>
-                        <div class="pf-stage">
-                            <div class="pf-visual" id="pfVisual">
-                                <img class="pf-img" id="pfImg" src="https://images.pexels.com/photos/36510744/pexels-photo-36510744.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="" width="1100" height="1240" loading="lazy">
-                                <div class="pf-shade"></div>
-                                <span class="pf-tagpill" id="pfTag">Gym owner app</span>
-                                <div class="pf-chips" id="pfChips"></div>
-                            </div>
-                            <div class="pf-panel">
-                                <div class="pf-meta">
-                                    <h2 class="pf-title" id="pfTitle"></h2>
-                                    <p class="pf-quote" id="pfQuote"></p>
-                                    <p class="pf-desc" id="pfDesc"></p>
-                                </div>
-                                <ul class="pf-feats" id="pfFeats"></ul>
-                                <button type="button" class="pf-more" id="pfMore" aria-controls="pfFeats" aria-expanded="false"><span>Show 3 more features</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-                                <div class="pf-actions">
-                                    <a class="pf-demo" id="pfDemo" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ic-wa" /></svg>Book a free demo</a>
-                                    <button class="pf-next" id="pfNext" type="button">Next role →</button>
-                                </div>
-                            </div>
+                        <div class="vg-info">
+                            <span class="vg-role" id="vgRole"></span>
+                            <h3 class="vg-now-title" id="vgNowTitle"></h3>
+                            <p class="vg-desc" id="vgDesc"></p>
                         </div>
                     </div>
+
+                    <!-- Playlist (built by script.js from APP_VIDEOS) -->
+                    <ol class="vg-list" id="vgList" aria-label="Fytsi videos"></ol>
                 </div>
             </div>
         </section>
