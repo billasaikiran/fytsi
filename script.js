@@ -327,6 +327,15 @@ function initHeroVideo() {
 
     let userPaused = REDUCED, inView = true;
 
+    /* The video file (4 MB) is only fetched after the page has finished loading,
+       so text and images appear first. Skipped on data-saver / very slow networks. */
+    const source = video.querySelector('source[data-src]');
+    const net = navigator.connection || {};
+    if (source && !net.saveData && !/2g/.test(net.effectiveType || '')) {
+        const start = () => setTimeout(() => { source.src = source.dataset.src; video.load(); update(); }, 400);
+        if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+    }
+
     function update() {
         const shouldPlay = !userPaused && inView && !document.hidden;
         if (shouldPlay) {
