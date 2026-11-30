@@ -74,12 +74,14 @@ const ROLES = {
         eco: { img: 8933584, pos: 'center 55%', alt: 'Clean, modern gym floor run with the Fytsi owner app',
             quote: 'See your entire business in real time.',
             desc: 'Track revenue, pending dues, live attendance and upcoming renewals — from anywhere, the moment they happen.',
-            feats: [['chart', 'Real-time revenue'], ['bell', 'Dues & auto reminders'], ['users', 'Live attendance'], ['calendar', 'Renewal forecasts']] },
+            sum: 'Revenue, dues and attendance, live on your phone.',
+            feats: [['chart', 'Real-time revenue', 'Live revenue'], ['bell', 'Dues & auto reminders', 'Auto reminders'], ['users', 'Live attendance', 'Attendance'], ['calendar', 'Renewal forecasts', 'Renewals']] },
         c: ['#FF6A00', '#FF9A3D'], tag: 'Gym owner app', label: 'Gym Owner App · 6 tools', short: 'Owner app',
         title: 'Your whole gym, on one screen.',
         quote: '“Fytsi is more than an app. It’s the digital heart of your gym.”',
         desc: 'Track revenue, pending dues, live attendance and membership renewals from one gym owner app, at the gym or anywhere else.',
-        img: 36510744, alt: 'Gym owner in his fitness centre, running the business with the Fytsi gym owner app',
+        sum: 'Revenue, dues, attendance and renewals, live on your phone.',
+        img: 29526382, pos: 'center 20%', alt: 'Smiling gym owner standing confidently on his gym floor',
         feats: [
             ['chart', 'Real-Time Revenue Tracking', 'Track collections, pending dues and monthly growth instantly.'],
             ['users', 'Live Floor Occupancy', 'Know exactly how many members are training right now.'],
@@ -93,11 +95,13 @@ const ROLES = {
         eco: { img: 3912468, pos: 'center 30%', alt: 'Personal trainer showing clients their workout stats on a phone',
             quote: 'Coach every client, not paperwork.',
             desc: 'Build workout plans in minutes, share diet targets and track every client’s progress straight from your phone.',
-            feats: [['list', 'Custom workout plans'], ['trend', 'Client progress tracking'], ['leaf', 'Diet & nutrition targets'], ['bell', 'Missed-session alerts']] },
+            sum: 'Plan workouts and track every client’s progress.',
+            feats: [['list', 'Custom workout plans', 'Workout plans'], ['trend', 'Client progress tracking', 'Client progress'], ['leaf', 'Diet & nutrition targets', 'Diet targets'], ['bell', 'Missed-session alerts', 'Missed sessions']] },
         c: ['#E11D48', '#FF5A6E'], tag: 'Personal trainer app', label: 'Trainer App · 6 tools', short: 'Trainer app',
         title: 'Coach more. Write less.',
         quote: '“Spend less time on paper charts and more time coaching on the floor.”',
         desc: 'Build structured workout plans, share diet targets and watch every client improve, all from your phone.',
+        sum: 'Build workout plans and track every client’s progress.',
         img: 33846716, alt: 'Personal trainer coaching a client through a dumbbell workout with the Fytsi trainer app',
         feats: [
             ['list', 'Custom Workout Plans', 'Create and assign tailored routines in under 60 seconds.'],
@@ -112,11 +116,13 @@ const ROLES = {
         eco: { img: 8555324, pos: 'center 25%', alt: 'Gym front desk staff member helping a member check in on his phone',
             quote: 'A front desk that runs in seconds.',
             desc: 'Check members in with one QR scan, register walk-ins and collect fees with instant digital receipts — no PC needed.',
-            feats: [['qr', 'One-scan QR check-in'], ['userplus', '2-minute onboarding'], ['receipt', 'Instant fee receipts'], ['clock', 'Daily collection summary']] },
+            sum: 'QR check-ins, walk-ins and fees in seconds.',
+            feats: [['qr', 'One-scan QR check-in', 'QR check-in'], ['userplus', '2-minute onboarding', 'Fast onboarding'], ['receipt', 'Instant fee receipts', 'Fee receipts'], ['clock', 'Daily collection summary', 'Daily summary']] },
         c: ['#F59E0B', '#FFC24D'], tag: 'Gym reception software', label: 'Reception App · 6 tools', short: 'Reception app',
         title: 'A front desk that runs itself.',
         quote: '“Run the entire front desk from one smartphone, with zero desktop clutter.”',
         desc: 'Fast member onboarding, instant QR code check-ins, digital receipts and a clean daily summary, with no paperwork and no computer.',
+        sum: 'QR check-ins, onboarding and receipts, all from one phone.',
         img: 3757941, alt: 'Gym member at the reception desk, checked in with the Fytsi gym reception software',
         feats: [
             ['userplus', '2-Minute Member Onboarding', 'Register walk-ins and activate plans right at the counter.'],
@@ -131,11 +137,13 @@ const ROLES = {
         eco: { img: 3930996, pos: 'center 30%', alt: 'Gym member checking her workout in the Fytsi member app between sets',
             quote: 'Your training, always in your pocket.',
             desc: 'Today’s workout, progress, attendance streaks and membership status — everything members need to stay on track.',
-            feats: [['dumbbell', 'Today’s workout'], ['qr', 'QR gym entry'], ['trend', 'Progress & streaks'], ['calendar', 'Membership & renewals']] },
+            sum: 'Workouts, progress and membership in one app.',
+            feats: [['dumbbell', 'Today’s workout', 'Workout'], ['qr', 'QR gym entry', 'QR entry'], ['trend', 'Progress & streaks', 'Progress'], ['calendar', 'Membership & renewals', 'Membership']] },
         c: ['#84CC16', '#A3E635'], tag: 'Gym member app', label: 'Member App · 6 tools', short: 'Member app',
         title: 'Every workout. Every win. In their pocket.',
         quote: '“Every drop of sweat recorded. Every milestone visible in your pocket.”',
         desc: 'Today’s workout, set logging, QR check-in, progress and membership status in one gym member app that keeps members coming back.',
+        sum: 'Today’s workout, progress and membership in one app.',
         img: 31913731, alt: 'Gym member checking her workout plan on the Fytsi gym member app between sets',
         feats: [
             ['dumbbell', 'Today’s Assigned Workout', 'Open the app and know your exact exercises immediately.'],
@@ -150,7 +158,8 @@ const ROLES = {
 const ROLE_ORDER = ['owner', 'trainer', 'reception', 'member'];
 
 /* Small helpers for links and photos */
-const pexels = (id, w) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+/* number = Pexels photo id; a string = any other image URL ending in "w=" (width is appended) */
+const pexels = (id, w) => (typeof id === 'string' ? id + w : `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`);
 const waLink = text => `https://wa.me/917794064866?text=${encodeURIComponent(text)}`;
 
 /* Videos for the "Watch Fytsi in Action" section (top to bottom = playlist order).
@@ -537,7 +546,15 @@ function initWhySection() {
 
     // Cards are visible right away and the row moves on its own;
     // visitors can drag it, swipe it, use the scrollbar or the arrow buttons.
-    makeRail(document.getElementById('fxRail'), { speed: 96, snapBelow: 640 });
+    makeRail(document.getElementById('fxRail'), { speed: 96 });
+    /* phones: 4 cards in a 2x2 grid, the arrow button shows the other 6 */
+    const fxRailEl = document.getElementById('fxRail'), fxMore = document.getElementById('fxMore');
+    fxMore?.addEventListener('click', () => {
+        const on = fxRailEl.classList.toggle('fx-open');
+        fxMore.setAttribute('aria-expanded', String(on));
+        fxMore.setAttribute('aria-label', on ? 'Show fewer features' : 'Show all features');
+        if (!on) winScroll(fxRailEl, 'start');
+    });
 
     const cards = [...grid.querySelectorAll('.fx-card')];
     cards.forEach((c, i) => { c.style.animationDelay = (i % 8) * 0.06 + 's'; });
@@ -589,8 +606,10 @@ function initRolesAndPlatform() {
         });
     }
 
+    const shownFeats = () => (window.matchMedia('(max-width: 600px)').matches ? 2 : 3);
     function render(key) {
         const r = ROLES[key];
+        if (window.fytsiSetEco) window.fytsiSetEco(key);      // orbit section follows the chosen role
         if (el.nodes) {
             const idx = ROLE_ORDER.indexOf(key);
             el.nodes.querySelectorAll('.pf-node').forEach((n, i) => {
@@ -606,14 +625,15 @@ function initRolesAndPlatform() {
         el.label.textContent = r.label;
         el.title.textContent = r.title;
         el.quote.textContent = r.quote;
-        el.desc.textContent = r.desc;
+        el.desc.innerHTML = `<span class="d-full">${r.desc}</span><span class="d-short">${r.sum || r.desc}</span>`;
         el.tag.textContent = r.tag;
         el.img.src = pexels(r.img, 1100);
         el.img.alt = r.alt;
+        el.img.style.objectPosition = r.pos || '';
         el.feats.innerHTML = r.feats.map(f => `<li class="pf-feat"><span class="fi">${ico(f[0])}</span><div><h4>${f[1]}</h4><p>${f[2]}</p></div></li>`).join('');
         root.classList.remove('feats-open');
         el.more?.setAttribute('aria-expanded', 'false');
-        if (el.more) el.more.querySelector('span').textContent = `Show ${Math.max(r.feats.length - 3, 0)} more features`;
+        if (el.more) el.more.querySelector('span').textContent = `Show ${Math.max(r.feats.length - shownFeats(), 0)} more features`;
         el.chips.innerHTML = r.feats.slice(0, 3).map(f => `<span class="pf-chip"><i>${ico(f[0])}</i>${f[1]}</span>`).join('');
         el.demo.href = waLink(`Hi Fytsi! I'd like a free demo of the ${r.tag.toLowerCase()} for my gym.`);
         const next = ROLE_ORDER[(ROLE_ORDER.indexOf(key) + 1) % ROLE_ORDER.length];
@@ -641,8 +661,14 @@ function initRolesAndPlatform() {
         root.classList.add('is-open');
         root.removeAttribute('inert');
         root.setAttribute('aria-hidden', 'false');
-        requestAnimationFrame(() => root.scrollIntoView({ behavior: smooth, block: 'start' }));
+        requestAnimationFrame(() => winScroll(root, 'start'));
     }
+
+    window.fytsiOpenRole = key => open(key);
+    window.fytsiPlatformSwitch = key => {
+        if (!root.classList.contains('is-open') || key === current || !ROLES[key]) return;
+        current = key; render(key); reveal(cardOf(key));
+    };
 
     function close() {
         const card = cards.find(c => c.dataset.role === current);
@@ -652,7 +678,7 @@ function initRolesAndPlatform() {
         cards.forEach(c => c.classList.remove('is-active'));
         current = null;
         reveal(null);
-        if (card) card.scrollIntoView({ behavior: smooth, block: 'center' });
+        if (card) winScroll(card, 'center');
     }
 
     /* Photo cards: the glass details panel slides up on hover (laptop),
@@ -666,6 +692,8 @@ function initRolesAndPlatform() {
     const reveal = card => cards.forEach(c => c.classList.toggle('is-reveal', c === card));
     const rest = () => reveal(cardOf(current));
 
+    /* phones: compact 2x2 photo tiles; a tap opens that role's full panel directly */
+    const compact = window.matchMedia('(max-width: 600px)');
     if (touch && 'IntersectionObserver' in window) {
         const seen = new Map();
         const io = new IntersectionObserver(entries => {
@@ -673,7 +701,7 @@ function initRolesAndPlatform() {
             if (root.classList.contains('is-open')) return;      // the opened role stays shown
             let best = null, top = 0.6;
             seen.forEach((r, c) => { if (r >= top) { top = r; best = c; } });
-            reveal(best);
+            if (!compact.matches) reveal(best);
         }, { threshold: [0, 0.25, 0.6, 0.8, 1] });
         cards.forEach(c => io.observe(c));
     }
@@ -684,7 +712,7 @@ function initRolesAndPlatform() {
             card.addEventListener('mouseenter', () => reveal(card));
             card.addEventListener('mouseleave', rest);
         } else {
-            card.addEventListener('click', () => reveal(card));
+            card.addEventListener('click', () => (compact.matches ? open(card.dataset.role) : reveal(card)));
         }
         card.addEventListener('focus', () => reveal(card));
         card.addEventListener('blur', () => { if (!touch) rest(); });
@@ -692,9 +720,9 @@ function initRolesAndPlatform() {
     el.more?.addEventListener('click', () => {
         const on = root.classList.toggle('feats-open');
         el.more.setAttribute('aria-expanded', String(on));
-        el.more.querySelector('span').textContent = on ? 'Show less' : `Show ${Math.max(ROLES[current].feats.length - 3, 0)} more features`;
-        if (on && window.gsap && !REDUCED) gsap.fromTo('#pfFeats .pf-feat:nth-child(n+4)', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .5, stagger: .07, ease: 'power3.out', clearProps: 'transform,opacity' });
-        if (!on) el.feats.scrollIntoView({ behavior: smooth, block: 'nearest' });
+        el.more.querySelector('span').textContent = on ? 'Show less' : `Show ${Math.max(ROLES[current].feats.length - shownFeats(), 0)} more features`;
+        if (on && window.gsap && !REDUCED) gsap.fromTo(`#pfFeats .pf-feat:nth-child(n+${shownFeats() + 1})`, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .5, stagger: .07, ease: 'power3.out', clearProps: 'transform,opacity' });
+        if (!on) winScroll(el.feats, 'nearest');
     });
     $('pfClose').addEventListener('click', close);
     el.next.addEventListener('click', () => open(el.next.dataset.role));
@@ -763,13 +791,27 @@ function initEcosystem() {
         const e = r.eco;
         tagEl.textContent = r.tag;
         quoteEl.textContent = e.quote;
-        descEl.textContent = e.desc;
+        descEl.innerHTML = `<span class="d-full">${e.desc}</span><span class="d-short">${e.sum || e.desc}</span>`;
         imgEl.src = pexels(e.img, 1100);
         imgEl.alt = e.alt;
         imgEl.style.objectPosition = e.pos || 'center 30%';
         featsEl.innerHTML = e.feats.map((f, i) =>
-            `<li style="--i:${i}"><span class="fi">${ico(f[0])}</span><h4>${f[1]}</h4></li>`).join('');
+            `<li style="--i:${i}"><span class="fi">${ico(f[0])}</span><h4><span class="d-full">${f[1]}</span><span class="d-short">${f[2] || f[1]}</span></h4></li>`).join('');
+        panel.classList.remove('feats-open');
+        if (moreBtn) { moreBtn.setAttribute('aria-expanded', 'false'); moreBtn.setAttribute('aria-label', 'Show more features'); }
     }
+
+    /* phones: 2 features first; the arrow button shows the other 2 */
+    const moreBtn = document.getElementById('ecoMore');
+    moreBtn?.addEventListener('click', () => {
+        const on = panel.classList.toggle('feats-open');
+        moreBtn.setAttribute('aria-expanded', String(on));
+        moreBtn.setAttribute('aria-label', on ? 'Show fewer features' : 'Show more features');
+    });
+
+    document.getElementById('ecoExplore')?.addEventListener('click', () => {
+        if (window.fytsiOpenRole) window.fytsiOpenRole(root.dataset.role || 'owner');
+    });
 
     function set(key, byUser) {
         const r = ROLES[key];
@@ -780,6 +822,8 @@ function initEcosystem() {
         const planet = planets.find(p => p.dataset.role === key);
         root.style.setProperty('--eco-c', planet.style.getPropertyValue('--c').trim());
         root.dataset.role = key;
+        const exp = document.getElementById('ecoExplore');
+        if (exp) exp.querySelector('.sx-explore-txt').textContent = `Explore ${r.short.toLowerCase()}`;
         planets.forEach(p => { const on = p === planet; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', String(on)); });
 
         if (current === null || REDUCED) fill(r);
@@ -789,7 +833,9 @@ function initEcosystem() {
         }
         current = key;
         schedule();
+        if (byUser && window.fytsiPlatformSwitch) window.fytsiPlatformSwitch(key);   // keep the open role panel in sync
     }
+    window.fytsiSetEco = k => set(k, true);
 
     function schedule() {
         clearTimeout(timer);
@@ -928,7 +974,7 @@ function initVideoGallery() {
 
     items.forEach(item => item.addEventListener('click', () => {
         show(+item.dataset.i, true);
-        if (window.innerWidth < 960) document.getElementById('vgPlayer').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' });
+        if (window.innerWidth < 960) winScroll(document.getElementById('vgPlayer'), 'start');
     }));
     playBtn.addEventListener('click', () => {
         if (APP_VIDEOS[current].youtube) { show(current, true); return; }
@@ -991,6 +1037,15 @@ function initCompare() {
         c.addEventListener('click', () => setHot(hot === c.dataset.r ? null : c.dataset.r));
     });
     board.addEventListener('mouseleave', () => setHot(null));
+
+    /* show 4 rows (3 on phones); "Show more" reveals the rest */
+    const more = document.getElementById('foMore');
+    more?.addEventListener('click', () => {
+        const on = board.classList.toggle('fo-open');
+        more.setAttribute('aria-expanded', String(on));
+        more.querySelector('span').textContent = on ? 'Show less' : 'Show more';
+        if (!on) winScroll(board, 'start');
+    });
 }
 
 /* ==========================================================================
@@ -1001,6 +1056,18 @@ function initCompare() {
    - orbitEngine: moves "planets" around a centre on tilted ellipses
    - countUp: numbers that count up when they appear
    ========================================================================== */
+
+
+/* Scroll the WINDOW to an element. Unlike el.scrollIntoView(), this never scrolls a parent that has
+   overflow:hidden (which would shift that section's content out of place). */
+function winScroll(el, block = 'start', smooth = !REDUCED) {
+    if (!el) return;
+    const r = el.getBoundingClientRect(), head = 84;
+    let top = r.top + window.scrollY - head;
+    if (block === 'center') top = r.top + window.scrollY - (window.innerHeight - r.height) / 2;
+    if (block === 'nearest') { if (r.top >= head && r.bottom <= window.innerHeight) return; }
+    window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+}
 
 /* Calls fn(el) the first time el is on screen */
 function onceVisible(el, fn, threshold = 0.2) {

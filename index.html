@@ -331,9 +331,14 @@
                         <div class="sx-panel-body">
                             <h3 class="sx-quote" id="ecoQuote"></h3>
                             <p class="sx-desc" id="ecoDesc"></p>
-                            <ul class="sx-feats" id="ecoFeats"></ul>
+                            <div class="sx-feats-row">
+                                <ul class="sx-feats" id="ecoFeats"></ul>
+                                <button class="sx-more" id="ecoMore" type="button" aria-expanded="false" aria-label="Show more features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                            </div>
                             <div class="sx-panel-foot">
-                                <a class="sx-cta" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Book a free demo <span aria-hidden="true">→</span></a>
+                                <div class="sx-btns">
+                                    <a class="sx-cta" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Book a free demo <span aria-hidden="true">→</span></a>
+                                </div>
                                 <span class="sx-hint"><i></i>Tap a planet to switch role</span>
                             </div>
                         </div>
@@ -349,13 +354,13 @@
                 <div class="rl-head">
                     <span class="rl-label"><i></i>Built for every role in your gym</span>
                     <h2 class="rl-title" id="rolesTitle">One gym management app. <em>Four roles. Zero chaos.</em></h2>
-                    <p class="rl-sub">Fytsi gives your gym owner, personal trainers, reception team and members their own app, each designed around the job they do every day and all connected in real time. Choose a role to see exactly what it can do.</p>
+                    <p class="rl-sub">Gym management software with a dedicated app for owners, personal trainers, front desk staff and members, all synced in real time.</p>
                 </div>
 
                 <div class="rl-grid" id="rlGrid">
                     <article class="rl-card" data-role="owner" style="--c:#FF6A00">
                         <div class="rl-media">
-                            <img src="https://images.pexels.com/photos/36510744/pexels-photo-36510744.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Gym owner standing in his fitness centre, managing the business with the Fytsi gym owner app" width="800" height="620" loading="lazy">
+                            <img src="https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Smiling gym owner standing confidently on his gym floor" style="object-position: center 20%" width="800" height="620" loading="lazy">
                             <span class="rl-num">01</span>
                             <span class="rl-for">For gym owners</span>
                         </div>
@@ -432,7 +437,7 @@
                         </div>
                         <div class="pf-stage">
                             <div class="pf-visual" id="pfVisual">
-                                <img class="pf-img" id="pfImg" src="https://images.pexels.com/photos/36510744/pexels-photo-36510744.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="" width="1100" height="1240" loading="lazy">
+                                <img class="pf-img" id="pfImg" src="https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="" width="1100" height="1240" loading="lazy">
                                 <div class="pf-shade"></div>
                                 <span class="pf-tagpill" id="pfTag">Gym owner app</span>
                                 <div class="pf-chips" id="pfChips"></div>
@@ -827,6 +832,7 @@
 
                 </div>
                 </div><!-- /.rail -->
+                <button class="fx-more" id="fxMore" type="button" aria-controls="fxRail" aria-expanded="false" aria-label="Show all features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
                 <div class="fx-cta" id="fxCta">
                     <h3>Ready to transform your gym?</h3>
@@ -887,7 +893,7 @@
                 <div class="vs-head">
                     <span class="vs-label"><i></i>The old way vs the Fytsi way</span>
                     <h2 class="vs-title" id="vsTitle">Leave the registers behind. <em>Run your gym on Fytsi.</em></h2>
-                    <p class="vs-sub">Most gyms still run on paper registers, Excel sheets and WhatsApp groups. Here is what changes the day you switch, with no new equipment and no complicated setup.</p>
+                    <p class="vs-sub">Swap registers, Excel and WhatsApp for one gym app. No new equipment needed.</p>
                 </div>
 
                 <div class="fo" id="vsBoard">
@@ -907,62 +913,64 @@
 
                     <div class="fo-cell old" data-r="0" style="--r:2;--i:0">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/34079281/pexels-photo-34079281.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Handwritten register at the front desk" loading="lazy" width="400" height="300"><i aria-hidden="true">✕</i></figure>
-                        <div class="fo-txt"><small>Attendance</small><b>Paper register</b><p>Members sign in by hand. Pages go missing and you never really know who is showing up.</p><em class="fo-tag">Time wasted</em></div>
+                        <div class="fo-txt"><small>Attendance</small><b>Paper register</b><p>Pages go missing. No idea who actually trains.</p><em class="fo-tag">Time wasted</em></div>
                     </div>
                     <span class="fo-dot" data-r="0" style="--r:2;--i:0" aria-hidden="true"></span>
                     <div class="fo-cell new" data-r="0" style="--r:2;--i:0">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/16345589/pexels-photo-16345589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Member scanning a QR code with her phone" loading="lazy" width="400" height="300"><i aria-hidden="true">✓</i></figure>
-                        <div class="fo-txt"><small>Attendance</small><b>Scan &amp; walk in</b><p>Members scan a QR code at the door. You see who trained today, streaks and your busiest hours, automatically.</p><em class="fo-tag">Know who trains</em></div>
+                        <div class="fo-txt"><small>Attendance</small><b>Scan &amp; walk in</b><p>One QR scan at the door. Attendance records itself.</p><em class="fo-tag">Know who trains</em></div>
                     </div>
                     <div class="fo-cell old" data-r="1" style="--r:3;--i:1">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/3777565/pexels-photo-3777565.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Frustrated gym owner chasing a payment on the phone" loading="lazy" width="400" height="300"><i aria-hidden="true">✕</i></figure>
-                        <div class="fo-txt"><small>Renewals &amp; dues</small><b>Chasing dues by phone</b><p>Plans expire without anyone noticing, and the money only comes in after an awkward call.</p><em class="fo-tag">Money slips away</em></div>
+                        <div class="fo-txt"><small>Renewals &amp; dues</small><b>Chasing dues by phone</b><p>Plans expire unnoticed. Money comes after awkward calls.</p><em class="fo-tag">Money slips away</em></div>
                     </div>
                     <span class="fo-dot" data-r="1" style="--r:3;--i:1" aria-hidden="true"></span>
                     <div class="fo-cell new" data-r="1" style="--r:3;--i:1">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/3930996/pexels-photo-3930996.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Gym member checking a renewal reminder on her phone" loading="lazy" width="400" height="300"><i aria-hidden="true">✓</i></figure>
-                        <div class="fo-txt"><small>Renewals &amp; dues</small><b>Reminders go out for you</b><p>Members get a reminder before their plan ends and when dues are pending. No calls needed.</p><em class="fo-tag">Fewer lost renewals</em></div>
+                        <div class="fo-txt"><small>Renewals &amp; dues</small><b>Reminders go out for you</b><p>Members are reminded before plans expire. No calls.</p><em class="fo-tag">Fewer lost renewals</em></div>
                     </div>
                     <div class="fo-cell old" data-r="2" style="--r:4;--i:2">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/4475524/pexels-photo-4475524.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Cash counted by hand next to a notebook" loading="lazy" width="400" height="300"><i aria-hidden="true">✕</i></figure>
-                        <div class="fo-txt"><small>Fee collection</small><b>Cash in a diary</b><p>Payments are scribbled in a notebook. No receipts, and the day’s total never quite adds up.</p><em class="fo-tag">No clear total</em></div>
+                        <div class="fo-txt"><small>Fee collection</small><b>Cash in a diary</b><p>No receipts, and the day’s total never adds up.</p><em class="fo-tag">No clear total</em></div>
                     </div>
                     <span class="fo-dot" data-r="2" style="--r:4;--i:2" aria-hidden="true"></span>
                     <div class="fo-cell new" data-r="2" style="--r:4;--i:2">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/6612717/pexels-photo-6612717.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Member paying at the gym counter with a phone" loading="lazy" width="400" height="300"><i aria-hidden="true">✓</i></figure>
-                        <div class="fo-txt"><small>Fee collection</small><b>Every payment on record</b><p>Log cash or UPI in one tap. The member gets a digital receipt and you get a clean daily total.</p><em class="fo-tag">Every payment counted</em></div>
+                        <div class="fo-txt"><small>Fee collection</small><b>Every payment on record</b><p>Cash or UPI in one tap, with instant digital receipts.</p><em class="fo-tag">Every payment counted</em></div>
                     </div>
                     <div class="fo-cell old" data-r="3" style="--r:5;--i:3">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/8155166/pexels-photo-8155166.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Blank clipboard and dumbbells" loading="lazy" width="400" height="300"><i aria-hidden="true">✕</i></figure>
-                        <div class="fo-txt"><small>Workout plans</small><b>Paper workout charts</b><p>Charts get lost and progress is a guess. Members lose motivation and quietly stop coming.</p><em class="fo-tag">Members drop out</em></div>
+                        <div class="fo-txt"><small>Workout plans</small><b>Paper workout charts</b><p>Progress is a guess, so members quietly quit.</p><em class="fo-tag">Members drop out</em></div>
                     </div>
                     <span class="fo-dot" data-r="3" style="--r:5;--i:3" aria-hidden="true"></span>
                     <div class="fo-cell new" data-r="3" style="--r:5;--i:3">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/3912952/pexels-photo-3912952.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Trainer tracking a workout in a fitness app" loading="lazy" width="400" height="300"><i aria-hidden="true">✓</i></figure>
-                        <div class="fo-txt"><small>Workout plans</small><b>Plans on every phone</b><p>Trainers assign a plan in a minute. Members follow it set by set and watch their progress grow.</p><em class="fo-tag">Members stay longer</em></div>
+                        <div class="fo-txt"><small>Workout plans</small><b>Plans on every phone</b><p>Plans in a minute. Members log every set and see progress.</p><em class="fo-tag">Members stay longer</em></div>
                     </div>
                     <div class="fo-cell old" data-r="4" style="--r:6;--i:4">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/7580851/pexels-photo-7580851.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Stressed owner going through numbers at a desk" loading="lazy" width="400" height="300"><i aria-hidden="true">✕</i></figure>
-                        <div class="fo-txt"><small>Running the business</small><b>Stuck at the counter</b><p>To know how the gym is doing you have to be there, digging through registers and chats.</p><em class="fo-tag">Always on site</em></div>
+                        <div class="fo-txt"><small>Running the business</small><b>Stuck at the counter</b><p>You must be at the gym to know how it’s doing.</p><em class="fo-tag">Always on site</em></div>
                     </div>
                     <span class="fo-dot" data-r="4" style="--r:6;--i:4" aria-hidden="true"></span>
                     <div class="fo-cell new" data-r="4" style="--r:6;--i:4">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/10843136/pexels-photo-10843136.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Happy owner checking the gym on his phone" loading="lazy" width="400" height="300"><i aria-hidden="true">✓</i></figure>
-                        <div class="fo-txt"><small>Running the business</small><b>Your gym in your pocket</b><p>Revenue, live attendance and renewals on your phone: from home, on holiday, anywhere.</p><em class="fo-tag">Run it from anywhere</em></div>
+                        <div class="fo-txt"><small>Running the business</small><b>Your gym in your pocket</b><p>Revenue, attendance and renewals live, anywhere.</p><em class="fo-tag">Run it from anywhere</em></div>
                     </div>
                     <div class="fo-cell old" data-r="5" style="--r:7;--i:5">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/37538043/pexels-photo-37538043.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Fingerprint scanner on a gym door" loading="lazy" width="400" height="300"><i aria-hidden="true">✕</i></figure>
-                        <div class="fo-txt"><small>Hardware &amp; setup</small><b>Machines that cost &amp; break</b><p>Biometric scanners and turnstiles cost money to buy, install and keep repairing.</p><em class="fo-tag">Extra costs</em></div>
+                        <div class="fo-txt"><small>Hardware &amp; setup</small><b>Machines that cost &amp; break</b><p>Scanners and turnstiles cost money and keep breaking.</p><em class="fo-tag">Extra costs</em></div>
                     </div>
                     <span class="fo-dot" data-r="5" style="--r:7;--i:5" aria-hidden="true"></span>
                     <div class="fo-cell new" data-r="5" style="--r:7;--i:5">
                         <figure class="fo-pic"><img src="https://images.pexels.com/photos/6298479/pexels-photo-6298479.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Smartphone running a fitness app" loading="lazy" width="400" height="300"><i aria-hidden="true">✓</i></figure>
-                        <div class="fo-txt"><small>Hardware &amp; setup</small><b>Nothing to buy</b><p>Fytsi runs on the phones your team already has. Setup is free and done in minutes.</p><em class="fo-tag">₹0 hardware</em></div>
+                        <div class="fo-txt"><small>Hardware &amp; setup</small><b>Nothing to buy</b><p>Runs on phones you already own. Free setup.</p><em class="fo-tag">₹0 hardware</em></div>
                     </div>
 
                     <div class="fo-foot old">Scattered across 5 tools</div>
                     <div class="fo-foot new">Everything in one place <span aria-hidden="true">→</span></div>
                 </div>
+
+                <button class="fo-more" id="foMore" type="button" aria-controls="vsBoard" aria-expanded="false"><span>Show more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
                 <div class="vs-cta">
                     <p>See the difference with your own gym's plans and members.</p>

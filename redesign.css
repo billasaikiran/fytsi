@@ -1531,3 +1531,173 @@ nav { padding: 14px 40px; }
     .fo-vs { position: absolute; grid-column: 1 / -1; grid-row: 1; left: 50%; top: 0; right: auto; margin: 0; translate: -50% -55%; justify-self: auto; align-self: auto; z-index: 5; }
     .fo-head.new { padding-top: 18px; }
 }
+
+/* Ecosystem panel: "Book a free demo" + "Explore <role> app" side by side, both in the role colour */
+.sx-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.sx-explore { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.sx-explore span[aria-hidden] { transition: transform .3s; }
+.sx-explore:hover span[aria-hidden] { transform: translateY(3px); }
+.sx-panel-foot { row-gap: 12px; }
+@media (max-width: 640px) {
+    .sx-btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
+    .sx-btns .sx-cta { width: 100%; justify-content: center; padding: 13px 10px; font-size: 13px; white-space: nowrap; }
+}
+
+/* ---------- Roles on phones: 4 compact photo tiles in a 2x2 grid (fits one screen) ---------- */
+@media (max-width: 600px) {
+    .rl-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .rl-card { min-height: 0; aspect-ratio: 3 / 4; border-radius: 18px; cursor: pointer; }
+    .rl-card .rl-body { display: none; }
+    .rl-card:hover, .rl-card.is-reveal { transform: none; }
+    .rl-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .05) 40%, rgba(0, 0, 0, .7)); pointer-events: none; }
+    .rl-for { top: auto; bottom: 34px; left: 10px; right: 10px; padding: 0; background: none !important; box-shadow: none; font-size: 12.5px; letter-spacing: .02em; text-transform: none; line-height: 1.2; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+    .rl-card .rl-for { transform: none !important; }
+    .rl-num { top: 10px; right: 10px; padding: 5px 7px; font-size: 10.5px; border-radius: 8px; }
+    .rl-media::before { opacity: .35 !important; }
+    /* small "Explore" pill in the role colour */
+    .rl-card::after, .rl-card:hover::after, .rl-card.is-active::after { display: block; height: auto; right: auto; transform: none; content: 'Explore →'; position: absolute; left: 10px; bottom: 10px; z-index: 2; padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--c); box-shadow: 0 6px 14px -6px var(--c); }
+    .rl-card[data-role="reception"]::after, .rl-card[data-role="member"]::after { color: #17130A; }
+    .rl-card:active { transform: scale(.97); }
+}
+
+/* Role panel: short description on phones, full one elsewhere */
+.pf-desc .d-short { display: none; }
+@media (max-width: 600px) {
+    .pf-desc .d-full { display: none; }
+    .pf-desc .d-short { display: inline; }
+    .pf-quote { display: none; }
+    /* shorter photo */
+    .pf-visual { height: 250px !important; border-radius: 20px; }
+    .pf-visual img { object-position: center 22% !important; }
+    .pf-chips { left: 12px; right: 12px; bottom: 12px; gap: 6px; }
+    .pf-chip { padding: 6px 11px 6px 6px; font-size: 11.5px; gap: 8px; }
+    .pf-chip i { width: 22px; height: 22px; border-radius: 7px; }
+    .pf-chip:nth-child(n+3) { display: none; }
+    /* only 2 features until "Show more" */
+    .pf:not(.feats-open) .pf-feats .pf-feat:nth-child(n+3) { display: none; }
+}
+
+/* ---------- Ecosystem panel on phones: narrower, shorter, 2 features + "Show 1 more" ---------- */
+.sx-more { display: none; }
+@media (max-width: 640px) {
+    .sx-panel { width: 94%; max-width: 420px; margin: 0 auto; border-radius: 20px; }
+    .sx-photo { height: 140px; }
+    .sx-panel-body { padding: 4px 14px 16px; }
+    .sx-quote { font-size: 16.5px; margin-bottom: 6px; }
+    .sx-desc { font-size: 12.5px; line-height: 1.5; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .sx-feats { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .sx-feats li { padding: 8px; gap: 8px; border-radius: 12px; }
+    .sx-feats .fi { flex-basis: 26px; height: 26px; border-radius: 8px; }
+    .sx-feats .fi svg { width: 13px; height: 13px; }
+    .sx-feats h4 { font-size: 11.5px; }
+    .sx-feats li:nth-child(n+3) { display: none; }
+    .sx-panel.feats-open .sx-feats li:nth-child(3) { display: flex; grid-column: 1 / -1; }
+    .sx-more { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 14px; padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; color: #fff; cursor: pointer; background: rgba(255, 255, 255, .06); border: 1.5px solid color-mix(in srgb, var(--eco-c) 70%, transparent); }
+    .sx-more svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+    .sx-panel.feats-open .sx-more svg { transform: rotate(180deg); }
+    .sx-btns .sx-cta { padding: 11px 8px; font-size: 12px; gap: 5px; }
+}
+
+/* Ecosystem panel (phones): 2 features + a round arrow button beside them; arrow opens the other 2 */
+@media (max-width: 640px) {
+    .sx-feats-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+    .sx-feats-row .sx-feats { flex: 1; min-width: 0; margin-bottom: 0; }
+    .sx-feats li:nth-child(n+3) { display: none; }
+    .sx-panel.feats-open .sx-feats li:nth-child(n+3) { display: flex; grid-column: auto; animation: sxFeatIn .45s var(--ease-out-expo) both; }
+    .sx-more { flex: none; width: 34px; height: 34px; margin: 4px 0 0; padding: 0; justify-content: center; border-radius: 50%; background: color-mix(in srgb, var(--eco-c) 18%, transparent); border: 1.5px solid color-mix(in srgb, var(--eco-c) 75%, transparent); box-shadow: 0 6px 16px -8px var(--eco-c); }
+    .sx-more svg { width: 16px; height: 16px; }
+}
+
+/* Ecosystem panel on phones: short copy, no Explore button, demo button centred */
+.sx-panel .d-short { display: none; }
+@media (max-width: 640px) {
+    .sx-panel .d-full { display: none; }
+    .sx-panel .d-short { display: inline; }
+    .sx-desc { -webkit-line-clamp: unset; display: block; }
+    .sx-explore { display: none !important; }
+    .sx-btns { display: flex; justify-content: center; }
+    .sx-btns .sx-cta { width: auto; min-width: 70%; padding: 12px 22px; font-size: 13.5px; }
+    .sx-panel-foot { justify-content: center; }
+}
+
+/* Ecosystem panel (phones): narrower box, taller photo, slimmer demo button */
+@media (max-width: 640px) {
+    .sx-panel { width: 88%; max-width: 380px; }
+    .sx-photo { height: 210px; }
+    .sx-photo img { object-position: center 25%; }
+    .sx-btns .sx-cta { min-width: 0; width: auto; padding: 11px 24px; font-size: 13px; }
+}
+
+/* Roles tiles on phones: clean bottom block — role name, then a clear gap, then the Explore pill */
+@media (max-width: 600px) {
+    .rl-media::after { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, .35) 62%, rgba(8, 6, 10, .92) 100%); }
+    .rl-for { bottom: 50px; left: 12px; right: 12px; font-size: 13.5px; font-weight: 800; line-height: 1.25; letter-spacing: -.005em; }
+    .rl-for::before { content: ''; display: block; width: 22px; height: 3px; margin-bottom: 7px; border-radius: 3px; background: var(--c); box-shadow: 0 0 10px var(--c); }
+    .rl-card::after, .rl-card:hover::after, .rl-card.is-active::after { left: 12px; bottom: 12px; padding: 6px 13px; font-size: 11.5px; letter-spacing: .01em; border-radius: 999px; box-shadow: 0 8px 18px -8px var(--c), inset 0 1px 0 rgba(255, 255, 255, .3); }
+}
+
+/* Roles heading on phones: tighter spacing between label, title, text and tiles */
+@media (max-width: 600px) {
+    .rl { padding-top: 24px; padding-bottom: 24px; }
+    .rl-head { margin-bottom: 14px; }
+    .rl-label { margin-bottom: 0; padding: 6px 12px; font-size: 10px; }
+    .rl-title { margin: 8px 0 6px; font-size: clamp(25px, 7.2vw, 30px); line-height: 1.08; }
+    .rl-sub { font-size: 13.5px; line-height: 1.45; }
+}
+
+/* ---------- Features on phones: 2x2 grid of 4 cards + arrow to show the other 6 ---------- */
+.fx-more { display: none; }
+@media (max-width: 640px) {
+    .fx-rail { overflow: visible; -webkit-mask-image: none; mask-image: none; width: auto; margin-left: 0; }
+    .fx-rail .rail-track.fx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: auto; padding: 10px 0 4px; }
+    .fx-grid > .fx-card { flex: none; width: auto; margin: 0; max-width: none; transform: none; opacity: 1; }
+    .fx-grid > .fx-card[aria-hidden="true"] { display: none; }               /* loop copies not needed here */
+    .fx-rail:not(.fx-open) .fx-grid > .fx-card:nth-child(n+5) { display: none; }
+    .fx-rail.fx-open .fx-grid > .fx-card:nth-child(n+5):not([aria-hidden="true"]) { animation: fxIn .6s var(--ease-out-expo) both; }
+    .fx-tilt { border-radius: 18px; padding: 1.2px; }
+    .fx-face { border-radius: 17px; }
+    .fx-art { padding: 10px 10px 0; }
+    .fx-art svg { max-height: 86px; margin: 0 auto; }
+    .fx-body { padding: 2px 11px 13px; }
+    .fx-meta { margin-bottom: 6px; }
+    .fx-label { font-size: 8px; padding: 3px 7px; letter-spacing: .08em; }
+    .fx-body h3 { font-size: 13.5px; line-height: 1.2; margin-bottom: 5px; }
+    .fx-body p { font-size: 11px; line-height: 1.45; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .fx-tags li { font-size: 9px; padding: 3px 6px; border-radius: 6px; }
+    .fx-tags li:nth-child(n+2) { display: none; }
+    .fx-card::before { display: none; }
+    .fx-more { display: grid; place-items: center; width: 42px; height: 42px; margin: 14px auto 0; padding: 0; border-radius: 50%; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 140, 60, .7); box-shadow: 0 8px 22px -10px rgba(255, 106, 0, .9); animation: fxNudge 2.2s ease-in-out infinite; }
+    .fx-more svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s; }
+    .fx-rail.fx-open + .fx-more svg { transform: rotate(180deg); }
+    .fx-rail.fx-open + .fx-more { animation: none; }
+}
+@keyframes fxNudge { 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .fx-more { animation: none; } }
+
+/* Phones: orbit only — the role card beside it is hidden (the Roles section below covers each role) */
+@media (max-width: 640px) {
+    .sx-panel { display: none; }
+    .sx-grid { gap: 0; }
+}
+
+/* Features on phones: show 2 cards; the arrow reveals the other 8 */
+@media (max-width: 640px) {
+    .fx-rail:not(.fx-open) .fx-grid > .fx-card:nth-child(n+3) { display: none; }
+}
+
+/* Comparison: 4 rows on tablet/desktop, 3 on phones; "Show more" reveals the rest */
+.fo:not(.fo-open) [data-r="4"], .fo:not(.fo-open) [data-r="5"] { display: none; }
+.fo.fo-open [data-r] { animation: fxIn .5s var(--ease-out-expo) both; }
+.fo-more { display: flex; align-items: center; gap: 8px; margin: 26px auto 0; padding: 11px 22px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; color: #fff; cursor: pointer; background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 140, 60, .7); box-shadow: 0 10px 24px -12px rgba(255, 106, 0, .9); transition: background .25s, transform .25s; }
+.fo-more:hover { background: rgba(255, 140, 60, .14); transform: translateY(-2px); }
+.fo-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s; }
+.fo.fo-open ~ .fo-more svg { transform: rotate(180deg); }
+@media (max-width: 640px) {
+    .fo:not(.fo-open) [data-r="3"] { display: none; }
+    .fo-more { margin-top: 18px; padding: 10px 18px; font-size: 13px; }
+}
+
+/* Phones: room between the heading text and the VS badge (it sits on the board's top edge) */
+@media (max-width: 640px) {
+    .vs-head { margin-bottom: 40px; }
+}
