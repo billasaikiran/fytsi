@@ -158,7 +158,11 @@
         aria-hidden="true">
         <!-- Stock clip: "Man Doing Battle Ropes", Pexels video 6390166 (free license), 1920×1080, 4.2 MB.
              The previous clip is still in videos/hero.mp4 if you want it back. -->
-        <source data-src="videos/hero-battle-ropes.mp4" type="video/mp4">
+        <!-- Served from Cloudinary (auto quality, resized, no audio): ~1.2 MB on laptops, ~0.6 MB on phones.
+             Local fallback: videos/hero-battle-ropes.mp4 -->
+        <source data-src="https://res.cloudinary.com/denizarnm/video/upload/q_auto,w_1600,ac_none,vc_h264/v1796017278/6390166-uhd_3840_2160_25fps_wu1gxg.mp4"
+                data-src-mobile="https://res.cloudinary.com/denizarnm/video/upload/q_auto,w_960,ac_none,vc_h264/v1796017278/6390166-uhd_3840_2160_25fps_wu1gxg.mp4"
+                data-fallback="videos/hero-battle-ropes.mp4" type="video/mp4">
     </video>
     <div class="hx-overlay" aria-hidden="true"></div>
 

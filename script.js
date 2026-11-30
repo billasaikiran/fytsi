@@ -332,7 +332,14 @@ function initHeroVideo() {
     const source = video.querySelector('source[data-src]');
     const net = navigator.connection || {};
     if (source && !net.saveData && !/2g/.test(net.effectiveType || '')) {
-        const start = () => setTimeout(() => { source.src = source.dataset.src; video.load(); update(); }, 400);
+        const small = window.matchMedia('(max-width: 760px)').matches;
+        const start = () => setTimeout(() => {
+            source.src = (small && source.dataset.srcMobile) || source.dataset.src;
+            source.addEventListener('error', () => {            // CDN unreachable: use the copy in /videos
+                if (source.dataset.fallback && !source.src.endsWith(source.dataset.fallback)) { source.src = source.dataset.fallback; video.load(); update(); }
+            }, { once: true });
+            video.load(); update();
+        }, 400);
         if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
     }
 
