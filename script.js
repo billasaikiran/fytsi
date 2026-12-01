@@ -1358,6 +1358,20 @@ function initStarfield(canvas) {
    ========================================================================== */
 
 function initPricing() {
+    /* phones: the three info boxes show only their title; tapping one opens its description */
+    document.querySelectorAll('.pr-info').forEach(box => {
+        box.setAttribute('role', 'button');
+        box.tabIndex = 0;
+        box.setAttribute('aria-expanded', 'false');
+        const toggle = () => {
+            if (!window.matchMedia('(max-width: 600px)').matches) return;
+            const on = box.classList.toggle('is-open');
+            box.setAttribute('aria-expanded', String(on));
+        };
+        box.addEventListener('click', toggle);
+        box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+
     const root = document.getElementById('pricing');
     onceVisible(root, el => { el.classList.add('is-in'); countUp(el); }, 0.15);
     // only one FAQ answer open at a time
