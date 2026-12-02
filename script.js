@@ -33,15 +33,15 @@ const FYTSI_APP = {
 /* Fytsi Shop (coming soon). img = Pexels photo id (free licence, loaded from images.pexels.com).
    To use your own photo: put it in images/ and set  photo: 'images/my-photo.jpg'  instead of img. */
 const PRODUCTS = [
-    { name: 'Fytsi Pro Shaker', description: 'Leak-proof shaker for pre-workout, protein and everyday hydration.', tag: 'Nutrition', img: 28455336, color: '#FF6A00' },
-    { name: 'Training Towel', description: 'Quick-dry microfibre towel sized for the bench and the bag.', tag: 'Gym essential', img: 3928137, color: '#F59E0B' },
-    { name: 'Fytsi Training Hoodie', description: 'Heavyweight warm-up layer for early sessions and late commutes.', tag: 'Apparel', img: 17883716, color: '#8B5CF6' },
-    { name: 'Resistance Bands', description: 'Multi-level bands for warm-ups, mobility and accessory work.', tag: 'Training', img: 6339607, color: '#E11D48' },
-    { name: 'Sports Bottle', description: 'Durable bottle that keeps members hydrated from warm-up to cooldown.', tag: 'Hydration', img: 7690201, color: '#06B6D4' },
-    { name: 'Protein Bars', description: 'High-protein snacks for a quick refuel straight after training.', tag: 'Nutrition', img: 17763560, color: '#D97706' },
-    { name: 'Hex Dumbbells', description: 'Rubber-coated dumbbells built for daily gym-floor abuse.', tag: 'Strength', img: 4162451, color: '#EF4444' },
-    { name: 'Kettlebells', description: 'Colour-coded kettlebells for swings, carries and conditioning.', tag: 'Strength', img: 14502821, color: '#10B981' },
-    { name: 'Lifting Gloves', description: 'Padded grip gloves that protect palms on heavy pulling days.', tag: 'Accessories', img: 669585, color: '#6366F1' },
+    { name: 'Fytsi Pro Shaker', description: 'Leak-proof shaker for protein and pre-workout, easy to clean.', tag: 'Nutrition', img: 28455336, color: '#FF6A00' },
+    { name: 'Training Towel', description: 'Quick-dry microfibre towel that keeps the bench clean.', tag: 'Gym essential', img: 3928137, color: '#F59E0B' },
+    { name: 'Fytsi Training Hoodie', description: 'Heavyweight, soft-lined layer for early gym sessions.', tag: 'Apparel', img: 17883716, color: '#8B5CF6' },
+    { name: 'Resistance Bands', description: 'Multi-level bands for warm-ups, mobility and travel.', tag: 'Training', img: 6339607, color: '#E11D48' },
+    { name: 'Sports Bottle', description: 'Durable flip-top bottle to stay hydrated all workout.', tag: 'Hydration', img: 7690201, color: '#06B6D4' },
+    { name: 'Protein Bars', description: 'High-protein nut bar for a quick post-workout refuel.', tag: 'Nutrition', img: 17763560, color: '#D97706' },
+    { name: 'Hex Dumbbells', description: 'Rubber-coated, firm-grip dumbbells built for daily use.', tag: 'Strength', img: 4162451, color: '#EF4444' },
+    { name: 'Kettlebells', description: 'Colour-coded weights for swings, carries and conditioning.', tag: 'Strength', img: 14502821, color: '#10B981' },
+    { name: 'Lifting Gloves', description: 'Padded gloves that protect palms on heavy pulling days.', tag: 'Accessories', img: 669585, color: '#6366F1' },
     { name: 'Speed Jump Rope', description: 'Adjustable rope for cardio finishers and footwork drills.', tag: 'Cardio', img: 6339678, color: '#EC4899' }
 ];
 
@@ -392,7 +392,7 @@ function initHeroMarquee() {
         track.appendChild(copy);
     });
 
-    const PIXELS_PER_SECOND = 55; // raise to move faster, lower to move slower
+    const PIXELS_PER_SECOND = 66; // raise to move faster, lower to move slower
     const setSpeed = () => {
         const seconds = (track.scrollWidth / 2) / PIXELS_PER_SECOND;
         track.style.setProperty('--hx-marquee-speed', seconds + 's');
@@ -503,19 +503,16 @@ function initStoreCarousel() {
     const notify = p => `https://wa.me/917794064866?text=${encodeURIComponent(`Hi Fytsi! Please notify me when the ${p.name} launches in the Fytsi Shop.`)}`;
 
     grid.innerHTML = PRODUCTS.map(p => `
-    <article class="shp-card" style="--pc:${p.color}">
+    <article class="shp-card">
       <div class="shp-photo">
         <img src="${photo(p)}" alt="${p.name}, coming soon to the Fytsi Shop" loading="lazy" decoding="async" draggable="false" width="640" height="480">
-        <span class="shp-cat">${p.tag}</span>
         <span class="shp-soon">Coming soon</span>
       </div>
       <div class="shp-body">
+        <span class="shp-cat">${p.tag}</span>
         <h3>${p.name}</h3>
         <p>${p.description}</p>
-        <div class="shp-bottom">
-          <span class="shp-launch">Launching soon</span>
-          <a class="shp-btn" href="${notify(p)}" target="_blank" rel="noopener noreferrer">Notify me</a>
-        </div>
+        <a class="shp-btn" href="${notify(p)}" target="_blank" rel="noopener noreferrer">Notify me <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>`).join('');
 
@@ -1010,6 +1007,30 @@ function initVideoGallery() {
      row-by-row animation: problem -> light beam -> Fytsi answer)
    - hovering a row lights up its problem and its answer together
    ========================================================================== */
+/* Comparison: one topic at a time, "before" and "with Fytsi" side by side.
+   The text and photos come from the .fo-cell blocks in index.html. */
+function buildCompareTabs(board) {
+    const side = (cell, cls, label) => {
+        const img = cell.querySelector('img');
+        const t = sel => cell.querySelector(sel).innerHTML;
+        return `<article class="cx-side ${cls}">
+          <figure><img src="${img.getAttribute('src').replace('w=400', 'w=800')}" alt="${img.alt}" loading="lazy" decoding="async"><span>${label}</span></figure>
+          <h3>${t('.fo-txt b')}</h3><p>${t('.fo-txt p')}</p><em>${t('.fo-tag')}</em>
+        </article>`;
+    };
+    const rows = [...board.querySelectorAll('.fo-cell.old')].map(old => ({ old, neu: board.querySelector(`.fo-cell.new[data-r="${old.dataset.r}"]`) }));
+    const box = document.createElement('div');
+    box.className = 'cx';
+    box.innerHTML = `<div class="cx-tabs" role="tablist">${rows.map((r, i) => `<button type="button" role="tab" id="cxTab${i}" aria-controls="cxPane${i}" aria-selected="${!i}">${r.old.querySelector('small').innerHTML}</button>`).join('')}</div>`
+        + rows.map((r, i) => `<div class="cx-pane" role="tabpanel" id="cxPane${i}" aria-labelledby="cxTab${i}"${i ? ' hidden' : ''}>${side(r.old, 'old', 'Before')}${side(r.neu, 'new', 'With Fytsi')}</div>`).join('');
+    board.replaceWith(box);
+    document.getElementById('foMore')?.remove();
+    const tabs = [...box.querySelectorAll('[role="tab"]')];
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+        tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); box.querySelector('#cxPane' + n).hidden = n !== i; });
+    }));
+}
+
 function initCompare() {
     const root = document.getElementById('compare');
     if (!root) return;
@@ -1022,30 +1043,7 @@ function initCompare() {
        (old line struck out, a spark crosses the seam, the Fytsi line lights up).
        Hovering or tapping either side highlights the matching pair. */
     const board = root.querySelector('.fo');
-    if (!board) return;
-    onceVisible(board, el => { el.classList.add('is-in'); setTimeout(() => el.classList.add('is-done'), 3600); }, 0.2);
-    const pairs = r => board.querySelectorAll(`[data-r="${r}"]`);
-    let hot = null;
-    const setHot = r => {
-        if (hot !== null) pairs(hot).forEach(n => n.classList.remove('is-hot'));
-        hot = r;
-        board.classList.toggle('has-hot', r !== null);
-        if (r !== null) pairs(r).forEach(n => n.classList.add('is-hot'));
-    };
-    board.querySelectorAll('.fo-cell').forEach(c => {
-        c.addEventListener('mouseenter', () => setHot(c.dataset.r));
-        c.addEventListener('click', () => setHot(hot === c.dataset.r ? null : c.dataset.r));
-    });
-    board.addEventListener('mouseleave', () => setHot(null));
-
-    /* show 4 rows (3 on phones); "Show more" reveals the rest */
-    const more = document.getElementById('foMore');
-    more?.addEventListener('click', () => {
-        const on = board.classList.toggle('fo-open');
-        more.setAttribute('aria-expanded', String(on));
-        more.querySelector('span').textContent = on ? 'Show less' : 'Show more';
-        if (!on) winScroll(board, 'start');
-    });
+    if (board) buildCompareTabs(board);
 }
 
 /* ==========================================================================
@@ -1440,3 +1438,24 @@ document.addEventListener('DOMContentLoaded', () => {
     // Recalculate scroll positions once images/fonts finish loading
     window.addEventListener('load', () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); });
 });
+
+/* TEMP colour trial for the comparison section: remove once a colour is chosen */
+(function () {
+    const sec = document.getElementById('compare');
+    if (!sec) return;
+    const list = [['Peach', '#FFF0E4'], ['Charcoal', '#17120F'], ['Forest', '#10281F'], ['Orange', '#F26A1B'], ['Wine', '#2A0F14']];
+    const bar = document.createElement('div');
+    bar.className = 'bg-try';
+    bar.innerHTML = list.map(([n, c], i) => `<button type="button" aria-pressed="${!i}"><i style="background:${c}"></i>${i + 1}. ${n}</button>`).join('');
+    sec.prepend(bar);
+    [...bar.children].forEach((b, i) => b.addEventListener('click', () => {
+        sec.dataset.bg = i + 1;
+        [...bar.children].forEach((o, n) => o.setAttribute('aria-pressed', String(n === i)));
+    }));
+})();
+
+/* Three-step block: play its animation when it scrolls into view */
+(function () {
+    const box = document.getElementById('fxCta');
+    if (box) onceVisible(box, el => el.classList.add('is-live'), 0.35);
+})();

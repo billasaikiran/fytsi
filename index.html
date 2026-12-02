@@ -36,6 +36,7 @@
                 "@type": "Organization",
                 "@id": "https://www.fytsi.com/#org",
                 "name": "Fytsi",
+                "parentOrganization": { "@type": "Organization", "name": "Ramagiri Essor Private Limited" },
                 "url": "https://www.fytsi.com/",
                 "slogan": "Fit Yourself",
                 "email": "contact@fytsi.com",
@@ -73,8 +74,8 @@
     <link rel="preload" as="image" fetchpriority="high" href="https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=202611301905">
-    <link rel="stylesheet" href="redesign.css?v=202611301905">
+    <link rel="stylesheet" href="style.css?v=202612021710">
+    <link rel="stylesheet" href="redesign.css?v=202612021710">
 </head>
 
 <body>
@@ -194,7 +195,7 @@
          HERO MOVING FEATURE STRIP
          Pills scroll right-to-left in a seamless loop (initHeroMarquee in script.js).
          To add a pill: copy one <li class="hx-pill">…</li> and change the icon + text.
-         class="hx-pill is-accent" makes a pill solid orange (use for 1 pill only).
+         class="hx-pill is-accent" makes a pill solid orange (only "Free setup" uses it).
          ===================================================== -->
     <div class="hx-marquee" aria-label="Fytsi features">
         <ul class="hx-marquee-track" id="heroMarquee">
@@ -237,6 +238,14 @@
             <li class="hx-pill">
                 <span class="hx-pill-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" /></svg></span>
                 Multi-branch
+            </li>
+            <li class="hx-pill">
+                <span class="hx-pill-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg></span>
+                Staff management
+            </li>
+            <li class="hx-pill">
+                <span class="hx-pill-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M14 7h7v7" /></svg></span>
+                Progress tracking
             </li>
         </ul>
     </div>
@@ -457,6 +466,45 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             1c. VIDEO GALLERY  (right after the Ecosystem page, prefix vg-)
+             Big player + playlist. The video list lives in APP_VIDEOS at the
+             top of script.js — change it there to add your own app videos.
+             Driven by initVideoGallery() in script.js.
+             ===================================================== -->
+        <section class="vg" id="videos" aria-labelledby="vgTitle">
+            <div class="vg-wrap">
+                <div class="vg-head">
+                    <span class="vg-label">Watch Fytsi in Action</span>
+                    <h2 class="vg-title" id="vgTitle">See how a gym runs <em>on Fytsi.</em></h2>
+                    <p class="vg-sub">Short videos showing how owners, trainers, front desk and members use Fytsi every day.</p>
+                    <span class="vg-badge"><i aria-hidden="true"></i>Sample videos · Our own app walkthroughs are coming soon</span>
+                </div>
+
+                <div class="vg-grid">
+                    <!-- Main player -->
+                    <div class="vg-stage">
+                        <div class="vg-player" id="vgPlayer">
+                            <video class="vg-video" id="vgVideo" playsinline preload="metadata" controls></video>
+                            <div class="vg-yt" id="vgYt" hidden></div>
+                            <button class="vg-play" id="vgPlay" type="button" aria-label="Play video">
+                                <span class="vg-play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
+                            </button>
+                            <span class="vg-now" id="vgNow">Now playing · 1 / 4</span>
+                        </div>
+                        <div class="vg-info">
+                            <span class="vg-role" id="vgRole"></span>
+                            <h3 class="vg-now-title" id="vgNowTitle"></h3>
+                            <p class="vg-desc" id="vgDesc"></p>
+                        </div>
+                    </div>
+
+                    <!-- Playlist (built by script.js from APP_VIDEOS) -->
+                    <ol class="vg-list" id="vgList" aria-label="Fytsi videos"></ol>
                 </div>
             </div>
         </section>
@@ -835,48 +883,17 @@
                 <button class="fx-more" id="fxMore" type="button" aria-controls="fxRail" aria-expanded="false" aria-label="Show all features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
                 <div class="fx-cta" id="fxCta">
-                    <h3>Ready to transform your gym?</h3>
-                    <p>Free setup &amp; integration. No maintenance charges. Just the phone you already have.</p>
-                    <button class="btn-primary btn-shine fx-cta-btn" data-scroll-to="pricing" type="button">See plans &amp; pricing</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================
-             1c. VIDEO GALLERY  (right after the Ecosystem page, prefix vg-)
-             Big player + playlist. The video list lives in APP_VIDEOS at the
-             top of script.js — change it there to add your own app videos.
-             Driven by initVideoGallery() in script.js.
-             ===================================================== -->
-        <section class="vg" id="videos" aria-labelledby="vgTitle">
-            <div class="vg-wrap">
-                <div class="vg-head">
-                    <span class="vg-label">Watch Fytsi in Action</span>
-                    <h2 class="vg-title" id="vgTitle">See how a gym runs <em>on Fytsi.</em></h2>
-                    <p class="vg-sub">Short videos showing how owners, trainers, front desk and members use Fytsi every day.</p>
-                    <span class="vg-badge"><i aria-hidden="true"></i>Sample videos · Our own app walkthroughs are coming soon</span>
-                </div>
-
-                <div class="vg-grid">
-                    <!-- Main player -->
-                    <div class="vg-stage">
-                        <div class="vg-player" id="vgPlayer">
-                            <video class="vg-video" id="vgVideo" playsinline preload="metadata" controls></video>
-                            <div class="vg-yt" id="vgYt" hidden></div>
-                            <button class="vg-play" id="vgPlay" type="button" aria-label="Play video">
-                                <span class="vg-play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
-                            </button>
-                            <span class="vg-now" id="vgNow">Now playing · 1 / 4</span>
-                        </div>
-                        <div class="vg-info">
-                            <span class="vg-role" id="vgRole"></span>
-                            <h3 class="vg-now-title" id="vgNowTitle"></h3>
-                            <p class="vg-desc" id="vgDesc"></p>
-                        </div>
+                    <span class="fx-invite">You’re invited</span>
+                    <h3>Go live in <em>three simple steps.</em></h3>
+                    <ol class="fx-steps">
+                        <li><i>1</i><b>Book a free demo</b><span>Tell us about your gym on WhatsApp.</span></li>
+                        <li><i>2</i><b>We set it up</b><span>Plans, staff and members added for you.</span></li>
+                        <li><i>3</i><b>Start scanning</b><span>Members check in with your phones, no new hardware.</span></li>
+                    </ol>
+                    <div class="fx-steps-btns">
+                        <a class="btn-primary" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Book a free demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <button class="fx-steps-link" data-scroll-to="pricing" type="button">See plans &amp; pricing <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
                     </div>
-
-                    <!-- Playlist (built by script.js from APP_VIDEOS) -->
-                    <ol class="vg-list" id="vgList" aria-label="Fytsi videos"></ol>
                 </div>
             </div>
         </section>
@@ -987,14 +1004,13 @@
              scrollbar / arrow buttons. Photos: Pexels (free licence).
              ===================================================== -->
         <section class="shp" id="shop" aria-labelledby="shpTitle">
-            <div class="shp-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="shp-giant" aria-hidden="true"><span>Coming soon · Fytsi Shop · Coming soon · Fytsi Shop · </span><span>Coming soon · Fytsi Shop · Coming soon · Fytsi Shop · </span></div>
-
-            <div class="wrap shp-wrap">
+            <div class="wrap">
                 <div class="shp-head">
-                    <span class="shp-badge"><i></i>Upcoming · Coming soon</span>
-                    <h2 class="shp-title" id="shpTitle">The Fytsi Shop.<br><em>Gym essentials,</em> <span class="shp-accent">right inside the app.</span></h2>
-                    <p class="shp-sub">Training gear, apparel and nutrition your members can order straight from the Fytsi app, launching soon.</p>
+                    <div>
+                        <span class="shp-badge">Fytsi Shop · Coming soon</span>
+                        <h2 class="shp-title" id="shpTitle">Gear, fuel and recovery. <span class="shp-line">Ordered straight from the app.</span></h2>
+                    </div>
+                    <p class="shp-sub">Apparel, nutrition and equipment your members can order directly through Fytsi. Launching soon.</p>
                 </div>
             </div>
 
@@ -1021,20 +1037,19 @@
                     <p class="pr-sub">No hardware to buy and no setup fee. Plans start at ₹999 a month and give your whole gym the owner, trainer, reception and member apps.</p>
                 </div>
 
-                <div class="pr-grid">
+                <div class="pr-grid pr-three">
                     <!-- The plan card -->
                     <article class="pr-card" id="prCard">
-                        <span class="pr-ribbon">Everything included</span>
+                        
                         <div class="pr-card-top">
-                            <h3>Fytsi Gym Plan</h3>
-                            <p>For independent gyms, studios and fitness centres.</p>
+                            <h3>1 Month</h3>
+                            <p>Pay as you go.</p>
                         </div>
-                        <span class="pr-from">Starting from</span>
                         <div class="pr-price">
                             <span class="pr-cur">₹</span><span class="pr-amount" data-count="999">999</span>
                             <span class="pr-per">/ month<br><small>per gym</small></span>
                         </div>
-                        <p class="pr-daily">That's about <b>₹33 a day</b> to run your entire gym from your phone.</p>
+                        <p class="pr-daily">About <b>₹33 a day</b>.</p>
                         <ul class="pr-list">
                             <li>All 4 apps: Owner, Trainer, Reception &amp; Member</li>
                             <li>QR code check-in &amp; live attendance</li>
@@ -1045,16 +1060,65 @@
                             <li>Revenue dashboard &amp; daily shift summary</li>
                             <li>Free setup, onboarding &amp; integration</li>
                         </ul>
-                        <a class="pr-btn" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20start%20the%20%E2%82%B9999%2Fmonth%20plan%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Get started from ₹999 / month</a>
-                        <a class="pr-btn ghost" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Book a free demo first</a>
-                        <p class="pr-fine">Prices in Indian Rupees (INR).</p>
+                        <p class="pr-same">All features of the 1 month plan.</p>
+                        <a class="pr-btn" href="https://wa.me/917794064866?text=Hi%20Fytsi%21%20I%27d%20like%20to%20start%20the%20%E2%82%B9999%20%281%20month%29%20plan%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Choose 1 month</a>
+                    </article>
+
+                    <article class="pr-card is-featured">
+                        <span class="pr-ribbon">Save 58%</span>
+                        <div class="pr-card-top">
+                            <h3>6 Months</h3>
+                            <p>Half a year, one payment.</p>
+                        </div>
+                        <div class="pr-price">
+                            <span class="pr-cur">₹</span><span class="pr-amount" data-count="2499">2,499</span>
+                            <span class="pr-per">/ 6 months<br><small>per gym</small></span>
+                        </div>
+                        <p class="pr-daily">About <b>₹14 a day</b>.</p>
+                        <ul class="pr-list">
+                            <li>All 4 apps: Owner, Trainer, Reception &amp; Member</li>
+                            <li>QR code check-in &amp; live attendance</li>
+                            <li>Memberships, renewals, freezes &amp; upgrades</li>
+                            <li>Fee collection tracking &amp; digital receipts</li>
+                            <li>Automated payment &amp; renewal reminders</li>
+                            <li>Workout plans, diet targets &amp; progress</li>
+                            <li>Revenue dashboard &amp; daily shift summary</li>
+                            <li>Free setup, onboarding &amp; integration</li>
+                        </ul>
+                        <p class="pr-same">All features of the 1 month plan.</p>
+                        <a class="pr-btn" href="https://wa.me/917794064866?text=Hi%20Fytsi%21%20I%27d%20like%20to%20start%20the%20%E2%82%B92499%20%286%20months%29%20plan%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Choose 6 months</a>
+                    </article>
+
+                    <article class="pr-card">
+                        <span class="pr-ribbon">Best value · Save 70%</span>
+                        <div class="pr-card-top">
+                            <h3>12 Months</h3>
+                            <p>A full year, lowest cost.</p>
+                        </div>
+                        <div class="pr-price">
+                            <span class="pr-cur">₹</span><span class="pr-amount" data-count="3499">3,499</span>
+                            <span class="pr-per">/ year<br><small>per gym</small></span>
+                        </div>
+                        <p class="pr-daily">About <b>₹10 a day</b>.</p>
+                        <ul class="pr-list">
+                            <li>All 4 apps: Owner, Trainer, Reception &amp; Member</li>
+                            <li>QR code check-in &amp; live attendance</li>
+                            <li>Memberships, renewals, freezes &amp; upgrades</li>
+                            <li>Fee collection tracking &amp; digital receipts</li>
+                            <li>Automated payment &amp; renewal reminders</li>
+                            <li>Workout plans, diet targets &amp; progress</li>
+                            <li>Revenue dashboard &amp; daily shift summary</li>
+                            <li>Free setup, onboarding &amp; integration</li>
+                        </ul>
+                        <p class="pr-same">All features of the 1 month plan.</p>
+                        <a class="pr-btn" href="https://wa.me/917794064866?text=Hi%20Fytsi%21%20I%27d%20like%20to%20start%20the%20%E2%82%B93499%20%2812%20months%29%20plan%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Choose 12 months</a>
                     </article>
 
                     <!-- Payment / billing details -->
                     <div class="pr-side">
                         <div class="pr-info" style="--c:#FF6A00">
                             <span class="pr-info-ico"><svg viewBox="0 0 24 24"><path d="M2 6h20v12H2zM2 10h20M6 15h4" /></svg></span>
-                            <div><h4>Transparent monthly billing</h4><p>One fixed monthly price. No hidden or hardware costs.</p></div>
+                            <div><h4>Transparent billing</h4><p>One fixed price for your plan. No hidden or hardware costs.</p></div>
                         </div>
                         <div class="pr-info" style="--c:#10B981">
                             <span class="pr-info-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10M9 12l2 2 4-4" /></svg></span>
@@ -1070,7 +1134,7 @@
                             <h3>Payment questions</h3>
                             <details>
                                 <summary>How much does Fytsi cost?</summary>
-                                <p>Plans start at ₹999 per month for your gym. Every plan includes the owner, trainer, reception and member apps.</p>
+                                <p>Plans are ₹999 for 1 month, ₹2,499 for 6 months and ₹3,499 for 12 months per gym. Every plan includes the owner, trainer, reception and member apps.</p>
                             </details>
                             <details>
                                 <summary>Is there a setup or installation fee?</summary>
@@ -1256,6 +1320,7 @@
                         <span class="brand-word">F<span class="brand-y">Y</span>TSI</span>
                     </a>
                     <p>Fytsi is the all-in-one gym management app. Owners, trainers, front desk and members stay connected on one live system — QR check-ins, fee collection, renewals and workout plans, all from your phone.</p>
+                    <p class="ft-company">A product of <strong>Ramagiri Essor Private Limited</strong></p>
                     <a class="ft-mail" href="mailto:contact@fytsi.com">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6" /></svg>
                         contact@fytsi.com
@@ -1289,7 +1354,7 @@
             </div>
 
             <div class="ft-bottom">
-                <span>© <span id="ftYear">2026</span> Fytsi. Fit Yourself. All rights reserved.</span>
+                <span>© <span id="ftYear">2026</span> Ramagiri Essor Private Limited. All rights reserved. Fytsi · Fit Yourself.</span>
                 <span>Built for gyms worldwide.</span>
                 <button class="ft-top-btn" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" /></svg></button>
             </div>
@@ -1314,7 +1379,7 @@
     <!-- Scripts: GSAP (animations) first, then our script -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script defer src="script.js?v=202611301905"></script>
+    <script defer src="script.js?v=202612021710"></script>
 </body>
 
 </html>
