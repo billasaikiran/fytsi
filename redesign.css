@@ -2185,3 +2185,17 @@ body.ld-open { overflow: hidden; }
 #shop .shp-badge { color: #FFB067; border-color: rgba(255, 138, 61, .5); background: rgba(255, 138, 61, .12); }
 #shop .shp-foot a { color: #FFB067; }
 #shop .shp-card { border-color: transparent; }
+
+/* Phones: three steps joined by an animated vertical line; buttons side by side */
+@media (max-width: 640px) {
+    .fx-steps { gap: 30px; }
+    .fx-steps li:not(:last-child)::after { display: block; top: 46px; bottom: -26px; left: 23px; width: 2px; height: auto; background: linear-gradient(180deg, var(--c), var(--n)); transform: scaleY(0); transform-origin: top; }
+    .fx-cta.is-live .fx-steps li:not(:last-child)::after { transform: scaleY(1); }
+    .fx-steps li:not(:last-child)::before { top: 46px; left: 20px; }
+    .fx-cta.is-live .fx-steps li:not(:last-child)::before { animation-name: fxRunV; }
+    @keyframes fxRunV { 0% { top: 46px; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: calc(100% + 16px); opacity: 0; } }
+
+    .fx-steps-btns { flex-direction: row; flex-wrap: nowrap; justify-content: center; gap: 10px; }
+    #why .fx-steps-btns .btn-primary, .fx-steps-link { flex: 0 1 auto; justify-content: center; gap: 6px; padding: 13px 14px; font-size: 12px; letter-spacing: .02em; white-space: nowrap; }
+    .fx-steps-btns svg { width: 14px; height: 14px; }
+}
