@@ -1519,3 +1519,22 @@ document.addEventListener('DOMContentLoaded', () => {
             + '<p class="pr-fine m-only">Prices in Indian Rupees (INR).</p>');
     });
 })();
+
+/* Pricing: payment questions stay hidden until the button is clicked */
+(function () {
+    const faq = document.getElementById('prFaq');
+    if (!faq) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pr-ask';
+    btn.setAttribute('aria-controls', 'prFaq');
+    btn.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    faq.before(btn);
+    const set = open => {
+        faq.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        btn.firstChild.textContent = open ? 'Hide questions' : 'Have questions? Ask here';
+    };
+    btn.addEventListener('click', () => set(faq.hidden));
+    set(false);
+})();

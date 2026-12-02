@@ -2120,3 +2120,14 @@ nav { padding: 14px 40px; }
 #compare .cx-side.new h3 { background: linear-gradient(90deg, #E4600E, #E11D48, #7C3AED, #E4600E); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: fxHue 5s linear infinite; }
 @media (max-width: 640px) { #compare .cx-side h3 { max-width: calc(100% - 8px); font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { #compare .cx-side.new h3 { animation: none; } }
+
+/* Pricing: "Have questions?" button */
+.pr-ask { grid-column: 1 / -1; justify-self: center; display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; padding: 15px 26px; border: 0; border-radius: 999px; background: #17120F; color: #fff; font: 700 14.5px/1 Inter, sans-serif; cursor: pointer; transition: background .25s; }
+.pr-ask:hover { background: #FF6A00; }
+.pr-ask svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.pr-ask[aria-expanded="true"] svg { transform: rotate(180deg); }
+.pr-three .pr-faq[hidden] { display: none; }
+
+/* TRIAL: ecosystem without the warm background glow (delete this block to restore) */
+#ecosystem.sx { background: #09090B; }
+#ecosystem .sx-nebula, #ecosystem .sx-corona { display: none; }
