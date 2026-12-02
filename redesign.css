@@ -2084,3 +2084,39 @@ nav { padding: 14px 40px; }
     #why .fx-cta *, #why .fx-cta *::before, #why .fx-cta *::after { animation: none !important; transition: none !important; }
     #why .fx-cta .fx-steps li i, #why .fx-cta .fx-steps li b, #why .fx-cta .fx-steps li span { opacity: 1; }
 }
+
+/* Pricing switch (phones only) */
+.pr-switch { display: none; }
+@media (max-width: 640px) {
+    .pr-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid rgba(20, 18, 16, .12); }
+    .pr-switch button { padding: 11px 4px; border: 0; border-radius: 999px; background: none; color: #5C554D; font: 700 13px/1 Inter, sans-serif; cursor: pointer; }
+    .pr-switch button[aria-pressed="true"] { background: #17120F; color: #fff; }
+    .pr-grid.pr-three { gap: 20px; }
+    .pr-three .pr-card:not(.is-picked) { display: none; }
+    .pr-three .pr-card ~ .pr-card .pr-list { display: block; }
+    .pr-three .pr-card ~ .pr-card .pr-same { display: none; }
+}
+
+/* Phones: plan card laid out like the original single card */
+.pr-three .pr-card .m-only { display: none; }
+@media (max-width: 640px) {
+    .pr-three .pr-card .d-only { display: none; }
+    .pr-three .pr-card .pr-card-top.m-only, .pr-three .pr-card .pr-daily.m-only, .pr-three .pr-card .pr-btn.m-only, .pr-three .pr-card .pr-fine.m-only, .pr-three .pr-card .pr-from.m-only { display: block; }
+    .pr-three .pr-card .pr-ribbon.m-only { display: block; }
+    .pr-grid.pr-three { gap: 28px; }
+    .pr-three .pr-card { padding: 34px 24px 26px; }
+    .pr-three .pr-price { flex-wrap: wrap; margin: 22px 0 6px; }
+    .pr-three .pr-amount { font-size: clamp(56px, 17vw, 80px); }
+    .pr-three .pr-list { margin-bottom: 26px; }
+    .pr-three .pr-list li { font-size: 14px; }
+    .pr-three .pr-btn { margin-top: 0; }
+    .pr-three .pr-btn.ghost { margin-top: 10px; }
+}
+@media (max-width: 640px) { .pr-three .pr-card .pr-list, .pr-three .pr-card ~ .pr-card .pr-list { display: grid; gap: 11px; } }
+
+/* Comparison card headings: heavier; old = solid black with a marker line, Fytsi = moving colour */
+#compare .cx-side h3 { width: fit-content; max-width: calc(100% - 16px); font-size: 26px; font-weight: 900; letter-spacing: -.025em; line-height: 1.2; }
+#compare .cx-side.old h3 { color: #000; background: linear-gradient(transparent 68%, rgba(20, 18, 16, .14) 68%); }
+#compare .cx-side.new h3 { background: linear-gradient(90deg, #E4600E, #E11D48, #7C3AED, #E4600E); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: fxHue 5s linear infinite; }
+@media (max-width: 640px) { #compare .cx-side h3 { max-width: calc(100% - 8px); font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { #compare .cx-side.new h3 { animation: none; } }

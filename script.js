@@ -1026,9 +1026,23 @@ function buildCompareTabs(board) {
     board.replaceWith(box);
     document.getElementById('foMore')?.remove();
     const tabs = [...box.querySelectorAll('[role="tab"]')];
-    tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+    let current = 0, timer = null, visible = false, held = false;
+    const show = i => {
+        current = i;
         tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); box.querySelector('#cxPane' + n).hidden = n !== i; });
-    }));
+        // on phones keep the active topic in view (scrolls the tab strip only, never the page)
+        const strip = tabs[i].parentElement;
+        strip.scrollTo({ left: tabs[i].offsetLeft - strip.offsetLeft - (strip.clientWidth - tabs[i].offsetWidth) / 2, behavior: 'smooth' });
+    };
+    // moves to the next topic every 3 seconds while on screen; waits while the visitor is reading it
+    const play = () => {
+        clearInterval(timer);
+        if (visible && !held && !REDUCED) timer = setInterval(() => show((current + 1) % tabs.length), 3000);
+    };
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => { show(i); play(); }));
+    box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { held = true; play(); } });
+    box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { held = false; play(); } });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; play(); }, { threshold: 0.3 }).observe(box);
 }
 
 function initCompare() {
@@ -1458,4 +1472,50 @@ document.addEventListener('DOMContentLoaded', () => {
 (function () {
     const box = document.getElementById('fxCta');
     if (box) onceVisible(box, el => el.classList.add('is-live'), 0.35);
+})();
+
+/* Pricing on phones: a 1 / 6 / 12 month switch shows one plan card at a time */
+(function () {
+    const grid = document.querySelector('.pr-grid.pr-three');
+    if (!grid) return;
+    const cards = [...grid.querySelectorAll('.pr-card')];
+    const bar = document.createElement('div');
+    bar.className = 'pr-switch';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Choose plan length');
+    bar.innerHTML = cards.map(c => `<button type="button">${c.querySelector('h3').textContent}</button>`).join('');
+    grid.prepend(bar);
+    const pick = i => {
+        cards.forEach((c, n) => c.classList.toggle('is-picked', n === i));
+        [...bar.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+    };
+    [...bar.children].forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    pick(0);
+})();
+
+/* Phones: each plan card reads exactly like the original single card; only the plan changes.
+   .m-only shows on phones, .d-only on larger screens. */
+(function () {
+    const cards = [...document.querySelectorAll('.pr-grid.pr-three .pr-card')];
+    const price = ['₹999 / month', '₹2,499 / 6 months', '₹3,499 / year'];
+    const day = ['₹33', '₹14', '₹10'];
+    const demo = "https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym.";
+    cards.forEach((card, i) => {
+        const q = s => card.querySelector(s);
+        let ribbon = q('.pr-ribbon');
+        ribbon?.classList.add('d-only');
+        card.insertAdjacentHTML('afterbegin', '<span class="pr-ribbon m-only">Everything included</span>');
+        q('.pr-card-top').classList.add('d-only');
+        q('.pr-card-top').insertAdjacentHTML('afterend',
+            '<div class="pr-card-top m-only"><h3>Fytsi Gym Plan</h3><p>For independent gyms, studios and fitness centres.</p></div><span class="pr-from m-only">Starting from</span>');
+        const daily = q('.pr-daily');
+        daily.insertAdjacentHTML('beforebegin', `<p class="pr-daily m-only">That's about <b>${day[i]} a day</b> to run your entire gym from your phone.</p>`);
+        daily.classList.add('d-only');
+        const btn = q('.pr-btn');
+        btn.classList.add('d-only');
+        btn.insertAdjacentHTML('afterend',
+            `<a class="pr-btn m-only" href="${btn.href}" target="_blank" rel="noopener noreferrer">Get started ${i ? 'with' : 'from'} ${price[i]}</a>`
+            + `<a class="pr-btn ghost m-only" href="${demo}" target="_blank" rel="noopener noreferrer">Book a free demo first</a>`
+            + '<p class="pr-fine m-only">Prices in Indian Rupees (INR).</p>');
+    });
 })();
