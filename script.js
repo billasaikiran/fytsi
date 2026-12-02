@@ -1538,3 +1538,100 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => set(faq.hidden));
     set(false);
 })();
+
+/* ===== Lead popup → Google Sheets =====
+   Paste your Apps Script Web App URL below (Deploy → Web app → URL ending in /exec). */
+const LEAD_SHEET_URL = '';
+(function initLeadPopup() {
+    const pop = document.getElementById('leadPop');
+    const form = document.getElementById('leadForm');
+    if (!pop || !form) return;
+    const KEY = 'fytsiLead';
+    const store = { get: () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+                    set: v => { try { localStorage.setItem(KEY, v); } catch (e) {} } };
+    const err = document.getElementById('leadErr');
+    const wrap = pop.querySelector('.ld-form-wrap');
+    const done = pop.querySelector('.ld-done');
+    let source = 'auto', lastFocus = null;
+
+    const open = src => {
+        if (!pop.hidden) return;
+        source = src; lastFocus = document.activeElement;
+        pop.hidden = false; document.body.classList.add('ld-open');
+        if (src !== 'auto' || window.innerWidth > 640) setTimeout(() => form.name.focus(), 350);
+        const s = store.get();
+        if (!s) store.set('shown');
+        else if (s === 'shown' && src === 'auto-end') store.set('shown2');
+    };
+    const close = () => {
+        pop.hidden = true; document.body.classList.remove('ld-open');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+    pop.addEventListener('click', e => { if (e.target.closest('[data-ld-close]')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
+
+    // "Book a free demo" links open the form first (until the visitor has submitted once)
+    document.addEventListener('click', e => {
+        const a = e.target.closest('a[href*="wa.me"]');
+        if (!a || pop.contains(a) || store.get() === 'done') return;
+        if (!/demo/i.test(a.textContent + ' ' + decodeURIComponent(a.href))) return;
+        e.preventDefault();
+        open('demo-button');
+    }, true);
+
+    // Auto-open at 50% scroll; if closed without submitting, ask once more near the end (90%)
+    if (store.get() !== 'done' && store.get() !== 'shown2') {
+        let firstDone = store.get() === 'shown';
+        const onScroll = () => {
+            if (!pop.hidden) return;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = max > 0 ? window.scrollY / max : 0;
+            const s = store.get();
+            if (s === 'done' || s === 'shown2') return window.removeEventListener('scroll', onScroll);
+            if (!s && pct >= 0.5) { firstDone = true; open('auto-50%-scroll'); }
+            else if (s === 'shown' && firstDone && pct >= 0.9) {
+                window.removeEventListener('scroll', onScroll);
+                open('auto-end');
+            }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    form.phone.addEventListener('input', () => { form.phone.value = form.phone.value.replace(/\D/g, '').slice(0, 10); });
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const d = {
+            name: form.name.value.trim(), gym: form.gym.value.trim(),
+            area: form.area.value.trim(), phone: form.phone.value.trim()
+        };
+        form.querySelectorAll('input').forEach(i => i.classList.remove('is-bad'));
+        const bad = [];
+        if (d.name.length < 2) bad.push('name');
+        if (d.gym.length < 2) bad.push('gym');
+        if (d.area.length < 2) bad.push('area');
+        if (!/^[6-9]\d{9}$/.test(d.phone)) bad.push('phone');
+        if (bad.length) {
+            bad.forEach(n => form[n].classList.add('is-bad'));
+            err.textContent = bad.includes('phone') && bad.length === 1 ? 'Please enter a valid 10-digit mobile number.' : 'Please fill in all details.';
+            form[bad[0]].focus();
+            return;
+        }
+        err.textContent = '';
+        const btn = form.querySelector('.ld-send');
+        btn.disabled = true; btn.textContent = 'Sending…';
+
+        const payload = new URLSearchParams({ ...d, phone: '+91 ' + d.phone, source, page: location.href });
+        const send = LEAD_SHEET_URL
+            ? fetch(LEAD_SHEET_URL, { method: 'POST', mode: 'no-cors', body: payload }).catch(() => {})
+            : Promise.resolve(console.warn('Fytsi lead popup: LEAD_SHEET_URL is empty, lead not saved.', d));
+
+        send.then(() => {
+            store.set('done');
+            document.getElementById('leadWa').href = 'https://wa.me/917794064866?text=' + encodeURIComponent(
+                `Hi Fytsi! I'd like to book a free demo.\nName: ${d.name}\nGym: ${d.gym}\nArea: ${d.area}\nPhone: +91 ${d.phone}`);
+            wrap.hidden = true; done.hidden = false;
+            btn.disabled = false; btn.textContent = 'Book my free demo';
+        });
+    });
+})();

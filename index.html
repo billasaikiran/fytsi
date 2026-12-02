@@ -74,8 +74,8 @@
     <link rel="preload" as="image" fetchpriority="high" href="https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=202612021810">
-    <link rel="stylesheet" href="redesign.css?v=202612021810">
+    <link rel="stylesheet" href="style.css?v=202612021955">
+    <link rel="stylesheet" href="redesign.css?v=202612021955">
 </head>
 
 <body>
@@ -370,7 +370,6 @@
                     <article class="rl-card" data-role="owner" style="--c:#FF6A00">
                         <div class="rl-media">
                             <img src="https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Smiling gym owner standing confidently on his gym floor" style="object-position: center 20%" width="800" height="620" loading="lazy">
-                            <span class="rl-num">01</span>
                             <span class="rl-for">For gym owners</span>
                         </div>
                         <div class="rl-body">
@@ -384,7 +383,6 @@
                     <article class="rl-card" data-role="trainer" style="--c:#E11D48">
                         <div class="rl-media">
                             <img src="https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Personal trainer coaching a client through a dumbbell workout with the Fytsi trainer app" width="800" height="620" loading="lazy">
-                            <span class="rl-num">02</span>
                             <span class="rl-for">For personal trainers</span>
                         </div>
                         <div class="rl-body">
@@ -398,7 +396,6 @@
                     <article class="rl-card" data-role="reception" style="--c:#F59E0B">
                         <div class="rl-media">
                             <img src="https://images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Gym member at the reception desk, checked in with the Fytsi gym reception software" width="800" height="620" loading="lazy">
-                            <span class="rl-num">03</span>
                             <span class="rl-for">For the front desk</span>
                         </div>
                         <div class="rl-body">
@@ -412,7 +409,6 @@
                     <article class="rl-card" data-role="member" style="--c:#84CC16">
                         <div class="rl-media">
                             <img src="https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Gym member checking her workout plan on the Fytsi gym member app between sets" width="800" height="620" loading="lazy">
-                            <span class="rl-num">04</span>
                             <span class="rl-for">For gym members</span>
                         </div>
                         <div class="rl-body">
@@ -1373,13 +1369,42 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 29.02l6.8-1.784A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.436a10.6 10.6 0 0 1-5.408-1.48l-.388-.23-4.034 1.058 1.076-3.934-.252-.402a10.58 10.58 0 0 1-1.63-5.648c0-5.868 4.772-10.64 10.636-10.64 5.868 0 10.64 4.772 10.64 10.64 0 5.864-4.772 10.636-10.64 10.636zm5.834-7.968c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.826 1.04-1.012 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.56.16-.186.212-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.132-.292-.212-.612-.372z" /></svg>
     </a>
 
+    <!-- Lead popup: saves details to Google Sheets (see LEAD_SHEET_URL in script.js) -->
+    <div class="ld" id="leadPop" hidden>
+        <div class="ld-back" data-ld-close></div>
+        <div class="ld-box" role="dialog" aria-modal="true" aria-labelledby="ldTitle">
+            <button class="ld-x" type="button" data-ld-close aria-label="Close">&times;</button>
+            <div class="ld-form-wrap">
+                <span class="ld-tag">Free demo · No obligation</span>
+                <h3 id="ldTitle">Get Fytsi for <em>your gym</em></h3>
+                <p class="ld-sub">Share a few details. We'll call you within 24 hours.</p>
+                <form class="ld-form" id="leadForm" novalidate>
+                    <label><span>Your name</span><input name="name" type="text" autocomplete="name" placeholder="e.g. Ravi Kumar" required maxlength="60"></label>
+                    <label><span>Gym name</span><input name="gym" type="text" autocomplete="organization" placeholder="e.g. Iron Fitness" required maxlength="80"></label>
+                    <label><span>Gym area / city</span><input name="area" type="text" autocomplete="address-level2" placeholder="e.g. Kukatpally, Hyderabad" required maxlength="80"></label>
+                    <label><span>Phone number</span><div class="ld-phone"><b>+91</b><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile" required maxlength="10"></div></label>
+                    <p class="ld-err" id="leadErr" aria-live="polite"></p>
+                    <button class="ld-send" type="submit">Book my free demo</button>
+                    <p class="ld-note">We never share your number. No spam.</p>
+                </form>
+            </div>
+            <div class="ld-done" hidden>
+                <div class="ld-tick" aria-hidden="true">✓</div>
+                <h3>Thank you!</h3>
+                <p>Our team will call you within 24 hours.</p>
+                <a class="ld-wa" id="leadWa" href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">Chat now on WhatsApp</a>
+                <button class="ld-close-txt" type="button" data-ld-close>Close</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast messages appear here -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <!-- Scripts: GSAP (animations) first, then our script -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script defer src="script.js?v=202612021810"></script>
+    <script defer src="script.js?v=202612021955"></script>
 </body>
 
 </html>
