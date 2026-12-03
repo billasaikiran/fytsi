@@ -553,6 +553,22 @@ function initWhySection() {
         if (!on) winScroll(fxRailEl, 'start');
     });
 
+    /* phones: swap to the next 2 cards every 2 seconds while the section is on screen */
+    const real = [...grid.querySelectorAll('.fx-card:not([aria-hidden="true"])')];
+    const phone = window.matchMedia('(max-width: 640px)');
+    let pair = 0, onScreen = false;
+    const showPair = () => real.forEach((c, i) => c.classList.toggle('fx-pick', Math.floor(i / 2) === pair));
+    showPair();
+    fxRailEl?.classList.add('fx-auto');
+    if (fxRailEl && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: 0.3 }).observe(fxRailEl);
+    }
+    if (!REDUCED) setInterval(() => {
+        if (!phone.matches || !onScreen || document.hidden || fxRailEl.classList.contains('fx-open')) return;
+        pair = (pair + 1) % Math.ceil(real.length / 2);
+        showPair();
+    }, 2000);
+
     const cards = [...grid.querySelectorAll('.fx-card')];
     cards.forEach((c, i) => { c.style.animationDelay = (i % 8) * 0.06 + 's'; });
     liveWhenVisible(cards);                                  // SVG loops only while visible
@@ -1002,62 +1018,85 @@ function initVideoGallery() {
 }
 
 /* ==========================================================================
-   COMPARISON (#compare): old way -> Fytsi way
-   - adds .is-in the first time the section is on screen (CSS plays the
-     row-by-row animation: problem -> light beam -> Fytsi answer)
-   - hovering a row lights up its problem and its answer together
+   THE FYTSI TRANSFORMATION (#compare)
+   Each card plays its photo and app-panel animation when it scrolls into view.
+   Desktop stacking is CSS only. On phones the cards lie on top of each other:
+   a bar per card fills up and then the next card slides over; touching pauses it.
    ========================================================================== */
-/* Comparison: one topic at a time, "before" and "with Fytsi" side by side.
-   The text and photos come from the .fo-cell blocks in index.html. */
-function buildCompareTabs(board) {
-    const side = (cell, cls, label) => {
-        const img = cell.querySelector('img');
-        const t = sel => cell.querySelector(sel).innerHTML;
-        return `<article class="cx-side ${cls}">
-          <figure><img src="${img.getAttribute('src').replace('w=400', 'w=800')}" alt="${img.alt}" loading="lazy" decoding="async"><span>${label}</span></figure>
-          <h3>${t('.fo-txt b')}</h3><p>${t('.fo-txt p')}</p><em>${t('.fo-tag')}</em>
-        </article>`;
-    };
-    const rows = [...board.querySelectorAll('.fo-cell.old')].map(old => ({ old, neu: board.querySelector(`.fo-cell.new[data-r="${old.dataset.r}"]`) }));
-    const box = document.createElement('div');
-    box.className = 'cx';
-    box.innerHTML = `<div class="cx-tabs" role="tablist">${rows.map((r, i) => `<button type="button" role="tab" id="cxTab${i}" aria-controls="cxPane${i}" aria-selected="${!i}">${r.old.querySelector('small').innerHTML}</button>`).join('')}</div>`
-        + rows.map((r, i) => `<div class="cx-pane" role="tabpanel" id="cxPane${i}" aria-labelledby="cxTab${i}"${i ? ' hidden' : ''}>${side(r.old, 'old', 'Before')}${side(r.neu, 'new', 'With Fytsi')}</div>`).join('');
-    board.replaceWith(box);
-    document.getElementById('foMore')?.remove();
-    const tabs = [...box.querySelectorAll('[role="tab"]')];
-    let current = 0, timer = null, visible = false, held = false;
-    const show = i => {
-        current = i;
-        tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); box.querySelector('#cxPane' + n).hidden = n !== i; });
-        // on phones keep the active topic in view (scrolls the tab strip only, never the page)
-        const strip = tabs[i].parentElement;
-        strip.scrollTo({ left: tabs[i].offsetLeft - strip.offsetLeft - (strip.clientWidth - tabs[i].offsetWidth) / 2, behavior: 'smooth' });
-    };
-    // moves to the next topic every 3 seconds while on screen; waits while the visitor is reading it
-    const play = () => {
-        clearInterval(timer);
-        if (visible && !held && !REDUCED) timer = setInterval(() => show((current + 1) % tabs.length), 3000);
-    };
-    tabs.forEach((tab, i) => tab.addEventListener('click', () => { show(i); play(); }));
-    box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { held = true; play(); } });
-    box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { held = false; play(); } });
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; play(); }, { threshold: 0.3 }).observe(box);
-}
-
 function initCompare() {
-    const root = document.getElementById('compare');
-    if (!root) return;
-    splitWords(root.querySelector('.vs-title'));
-    onceVisible(root, el => el.classList.add('is-in'), 0.12);
-    // each row strikes out the old way and lights up the Fytsi way as it scrolls in
-    root.querySelectorAll('.vs-cta').forEach(row => onceVisible(row, el => el.classList.add('is-in'), 0.35));
+    const cards = [...document.querySelectorAll('#compare .gx-card')];
+    cards.forEach(card => onceVisible(card, el => el.classList.add('is-in'), 0.35));
 
-    /* Face-off board: both panels enter, then each row pair plays in turn
-       (old line struck out, a spark crosses the seam, the Fytsi line lights up).
-       Hovering or tapping either side highlights the matching pair. */
-    const board = root.querySelector('.fo');
-    if (board) buildCompareTabs(board);
+    const stack = document.querySelector('#compare .gx-stack');
+    if (!stack || cards.length < 2) return;
+    const bar = document.createElement('div');
+    bar.className = 'gx-bars';
+    bar.innerHTML = cards.map(c => `<button type="button" aria-label="Show ${c.querySelector('.gx-step').lastChild.textContent.trim()}"><i></i></button>`).join('');
+    stack.before(bar);
+    const bars = [...bar.children];
+    const phone = window.matchMedia('(max-width: 640px)');
+    let current = 0;
+
+    // x is the position in the deck: 2 = third card on top, 2.5 = fourth card half way over it
+    const render = x => cards.forEach((card, i) => {
+        if (!phone.matches) { card.style.transform = card.style.filter = card.style.opacity = card.style.visibility = ''; return; }
+        const d = i - x;
+        const under = Math.max(-1, Math.min(0, d));                    // 0 on top ... -1 fully covered
+        card.style.transform = d > 0 ? `translateX(${Math.min(d, 1) * 106}%)` : `translateX(${under * 7}%) scale(${1 + under * .1})`;
+        card.style.filter = under < 0 ? `brightness(${1 + under * .55}) blur(${-under * 3}px)` : '';
+        card.style.opacity = d <= -1 ? '0' : '';
+        card.style.visibility = d >= 1 || d <= -1 ? 'hidden' : '';
+    });
+    const mark = i => {
+        current = i;
+        bars.forEach((b, n) => { b.classList.toggle('is-done', n < i); b.classList.toggle('is-on', n === i); });
+    };
+    const go = i => {
+        // cards skipped over (e.g. last back to first) move without animating, so they don't sweep across
+        const lo = Math.min(i, current), hi = Math.max(i, current);
+        cards.forEach((c, n) => c.classList.toggle('no-anim', n > lo && n < hi));
+        mark(i);
+        render(i);
+    };
+    mark(0);
+    render(0);
+    phone.addEventListener('change', () => render(current));
+    bars.forEach((b, i) => b.addEventListener('click', () => go(i)));
+    bar.addEventListener('animationend', () => go((current + 1) % cards.length));
+
+    // swipe: the card follows the finger; vertical page scrolling still works
+    let startX = 0, startY = 0, dx = 0, down = false, dragging = false;
+    stack.addEventListener('pointerdown', e => {
+        if (!phone.matches) return;
+        down = true; dragging = false; dx = 0; startX = e.clientX; startY = e.clientY;
+        bar.classList.add('is-held');
+    });
+    stack.addEventListener('pointermove', e => {
+        if (!down) return;
+        dx = e.clientX - startX;
+        if (!dragging) {
+            if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - startY)) return;
+            dragging = true;
+            stack.classList.add('is-dragging');
+            cards.forEach(c => c.classList.remove('no-anim'));
+            stack.setPointerCapture?.(e.pointerId);
+        }
+        const x = current - dx / stack.clientWidth;
+        render(Math.max(-.08, Math.min(cards.length - 1 + .08, x)));
+    });
+    const release = e => {
+        if (!down) return;
+        down = false;
+        bar.classList.remove('is-held');
+        if (!dragging) return;
+        stack.classList.remove('is-dragging');
+        const dir = e.type === 'pointerup' && Math.abs(dx) > 45 ? (dx < 0 ? 1 : -1) : 0;
+        go(Math.max(0, Math.min(cards.length - 1, current + dir)));
+    };
+    stack.addEventListener('pointerup', release);
+    stack.addEventListener('pointercancel', release);
+    stack.addEventListener('dragstart', e => e.preventDefault());
+    if (!REDUCED) whileVisible(stack, on => bar.classList.toggle('is-playing', on), '-25% 0px');
 }
 
 /* ==========================================================================
@@ -1453,21 +1492,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('load', () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); });
 });
 
-/* TEMP colour trial for the comparison section: remove once a colour is chosen */
-(function () {
-    const sec = document.getElementById('compare');
-    if (!sec) return;
-    const list = [['Peach', '#FFF0E4'], ['Charcoal', '#17120F'], ['Forest', '#10281F'], ['Orange', '#F26A1B'], ['Wine', '#2A0F14']];
-    const bar = document.createElement('div');
-    bar.className = 'bg-try';
-    bar.innerHTML = list.map(([n, c], i) => `<button type="button" aria-pressed="${!i}"><i style="background:${c}"></i>${i + 1}. ${n}</button>`).join('');
-    sec.prepend(bar);
-    [...bar.children].forEach((b, i) => b.addEventListener('click', () => {
-        sec.dataset.bg = i + 1;
-        [...bar.children].forEach((o, n) => o.setAttribute('aria-pressed', String(n === i)));
-    }));
-})();
-
 /* Three-step block: play its animation when it scrolls into view */
 (function () {
     const box = document.getElementById('fxCta');
@@ -1579,17 +1603,14 @@ const LEAD_SHEET_URL = '';
         open('demo-button');
     }, true);
 
-    // Auto-open at 50% scroll; if closed without submitting, ask once more near the end (90%)
-    if (store.get() !== 'done' && store.get() !== 'shown2') {
-        let firstDone = store.get() === 'shown';
+    // Auto-open only near the end of the page (90% scroll), once per visit
+    if (store.get() !== 'done') {
         const onScroll = () => {
             if (!pop.hidden) return;
             const max = document.documentElement.scrollHeight - window.innerHeight;
             const pct = max > 0 ? window.scrollY / max : 0;
-            const s = store.get();
-            if (s === 'done' || s === 'shown2') return window.removeEventListener('scroll', onScroll);
-            if (!s && pct >= 0.5) { firstDone = true; open('auto-50%-scroll'); }
-            else if (s === 'shown' && firstDone && pct >= 0.9) {
+            if (store.get() === 'done') return window.removeEventListener('scroll', onScroll);
+            if (pct >= 0.9) {
                 window.removeEventListener('scroll', onScroll);
                 open('auto-end');
             }
@@ -1634,4 +1655,18 @@ const LEAD_SHEET_URL = '';
             btn.disabled = false; btn.textContent = 'Book my free demo';
         });
     });
+})();
+
+/* Floating "back to top" button: appears after scrolling down, takes the visitor to the top */
+(function () {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'go-top';
+    btn.setAttribute('aria-label', 'Back to top');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(btn);
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }));
+    const update = () => btn.classList.toggle('is-on', window.scrollY > 600);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
 })();
