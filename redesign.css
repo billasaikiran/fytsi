@@ -3785,3 +3785,43 @@ html { -webkit-text-size-adjust: 100%; -moz-text-size-adjust: 100%; text-size-ad
 
 /* intro exit: plain sharp fade, quicker when skipped */
 .fyi.is-out { filter: none !important; transform: none !important; transition: opacity .7s ease; }
+
+
+/* ---------- Features (desktop): "View all features" opens all cards in 2 rows, "Close" goes back ---------- */
+.fx-all-row { display: flex; justify-content: flex-end; max-width: 1400px; margin: -6px auto 10px; padding: 0 4vw; }
+.fx-all { display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px; border-radius: 999px; cursor: pointer; font: 700 14px Inter, sans-serif; color: #fff; background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 140, 60, .65); transition: background .3s, transform .3s var(--ease-spring, ease), box-shadow .3s; }
+.fx-all svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fx-all:hover { background: rgba(255, 106, 0, .18); transform: translateY(-2px); box-shadow: 0 10px 26px -12px rgba(255, 106, 0, .8); }
+.fx-all.is-on { background: #FF6A00; border-color: #FF6A00; }
+@media (min-width: 641px) {
+    .fx-rail.fx-open { overflow: visible; -webkit-mask-image: none; mask-image: none; width: auto; margin-left: 0; scrollbar-width: none; }
+    .fx-rail.fx-open .rail-track.fx-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; width: auto; max-width: 1480px; margin: 0 auto; padding: 18px 2.5vw 26px; transform: none !important; }
+    .fx-rail.fx-open .fx-grid > .fx-card { flex: none; width: auto; margin: 0; animation: fxIn .5s var(--ease-out-expo) both; }
+    .fx-rail.fx-open .fx-grid > .fx-card[aria-hidden="true"] { display: none; }
+    .fx-rail.fx-open ~ [data-rail-prev], .fx-rail.fx-open ~ [data-rail-next] { display: none; }
+}
+@media (min-width: 641px) and (max-width: 1100px) { .fx-rail.fx-open .rail-track.fx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .fx-all-row { display: none; } }
+
+/* "View all features": clear space below the cards + living button */
+.fx-all-row { margin: 34px auto 14px; }
+.fx-all { position: relative; overflow: hidden; padding: 12px 22px; border: 1.5px solid transparent;
+    background: linear-gradient(#17100C, #17100C) padding-box, linear-gradient(110deg, #FF6A00, #FF3D81, #FFB020, #FF6A00) border-box;
+    background-size: 100% 100%, 300% 100%;
+    animation: fxAllFlow 5s linear infinite, fxAllGlow 2.8s ease-in-out infinite; }
+@keyframes fxAllFlow { to { background-position: 0 0, 300% 0; } }
+@keyframes fxAllGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); } 50% { box-shadow: 0 8px 26px -8px rgba(255, 106, 0, .7); } }
+.fx-all::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent); translate: -160% 0; animation: fxAllShine 3.6s ease-in-out 1s infinite; pointer-events: none; }
+@keyframes fxAllShine { 0%, 60% { translate: -160% 0; } 90%, 100% { translate: 320% 0; } }
+.fx-all svg { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.fx-all:hover { transform: translateY(-3px); background: linear-gradient(#2A160C, #2A160C) padding-box, linear-gradient(110deg, #FF6A00, #FF3D81, #FFB020, #FF6A00) border-box; background-size: 100% 100%, 300% 100%; }
+.fx-all:hover svg { transform: rotate(90deg) scale(1.15); }
+.fx-all.is-on { background: linear-gradient(110deg, #FF6A00, #FF3D81) padding-box, linear-gradient(110deg, #FF6A00, #FF3D81) border-box; }
+@media (prefers-reduced-motion: reduce) { .fx-all, .fx-all::before { animation: none; } }
+
+
+/* Tighter spacing around "Go live in three simple steps" (desktop + phone) */
+.fx-all-row { margin-bottom: 0; }
+#why .fx-cta { margin-top: 10px; }
+#why { padding-bottom: 14px; }
+

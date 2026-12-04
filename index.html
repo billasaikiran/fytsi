@@ -76,7 +76,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css?v=202612040010">
-    <link rel="stylesheet" href="redesign.css?v=202612043000">
+    <link rel="stylesheet" href="redesign.css?v=202612044700">
     <link rel="icon" type="image/svg+xml" href="images/fytsi-mark.svg">
     <script>try{if(!sessionStorage.getItem('fyIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fy-intro');['images/intro-l0.webp','images/intro-l1.webp','images/intro-l2.webp','images/intro-l3.webp','images/intro-l4.webp','images/intro-tag.webp'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=h;document.head.appendChild(l)})}}catch(e){}</script>
 </head>
@@ -1150,6 +1150,7 @@
 
                 </div>
                 </div><!-- /.rail -->
+                <div class="fx-all-row"><button class="fx-all" id="fxAll" type="button" aria-controls="fxRail" aria-expanded="false"><span>View all features</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button></div>
                 <button class="fx-more" id="fxMore" type="button" aria-controls="fxRail" aria-expanded="false" aria-label="Show all features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 
                 <div class="fx-cta" id="fxCta">
@@ -1176,9 +1177,9 @@
         <section id="compare" class="gx" aria-labelledby="gxTitle">
             <div class="wrap gx-wrap">
                 <div class="gx-head">
-                    <span class="gx-label">The Fytsi transformation</span>
-                    <h2 class="gx-title" id="gxTitle">Take a Fytsi account. <em>Watch your gym transform.</em></h2>
-                    <p class="gx-sub">Here is what changes in your gym, one everyday job at a time.</p>
+                    <span class="gx-label">Before Fytsi → After Fytsi</span>
+                    <h2 class="gx-title" id="gxTitle">The Fytsi Transformation. <em>Your gym, before and after.</em></h2>
+                    <p class="gx-sub">Every everyday problem in your gym, and how Fytsi solves it for the owner, trainer, front desk and member.</p>
                     <ol class="gx-path">
                         <li>Your gym today</li>
                         <li>You join Fytsi</li>
@@ -1186,79 +1187,131 @@
                     </ol>
                 </div>
 
-                <div class="gx-stack" tabindex="0" aria-label="Six ways your gym transforms">
+                <div class="gx-stack" tabindex="0" aria-label="Ten ways Fytsi transforms your gym">
                     <article class="gx-card" style="--c1:#FF5A1F;--c2:#FF9A3D;--i:0">
                         <div class="gx-copy">
-                            <span class="gx-step"><b>01</b>Attendance</span>
+                            <span class="gx-step"><b>01</b>Live attendance tracking</span>
                             <p class="gx-old"><span>Before</span><s>Paper register at the door</s></p>
-                            <h3><small>With Fytsi</small>Members scan and walk in</h3>
-                            <p class="gx-desc">One QR scan at the door and attendance records itself. You can see who is training, live.</p>
-                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>QR check-in on phones you already own</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Live attendance and peak hours</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Attendance streaks for members</li></ul>
+                            <h3><small>With Fytsi</small>Attendance tracks itself, live</h3>
+                            <p class="gx-desc">Members scan a QR code and walk in. You see who is training right now, from anywhere.</p>
+                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>QR check-in on phones you already own</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Live headcount and peak hours</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Attendance history for every member</li></ul>
                         </div>
                         <div class="gx-visual">
                             <figure><img src="https://images.pexels.com/photos/16345589/pexels-photo-16345589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="Member scanning a QR code with her phone" loading="lazy" decoding="async" width="1100" height="800"></figure>
-                            <div class="gx-widget" aria-hidden="true"><strong><i></i>Checked in</strong><ul><li class=""><span>Ravi K.</span><b>6:02 AM</b></li><li class=""><span>Sneha R.</span><b>6:05 AM</b></li><li class=""><span>Arjun M.</span><b>6:09 AM</b></li></ul></div>
+                            <div class="gx-widget" aria-hidden="true"><strong><i></i>Live attendance</strong><ul><li class=""><span>Ravi K.</span><b>6:02 AM</b></li><li class=""><span>Sneha R.</span><b>6:05 AM</b></li><li class=""><span>Arjun M.</span><b>6:09 AM</b></li></ul></div>
                         </div>
                     </article>
                     <article class="gx-card" style="--c1:#E0246E;--c2:#FF6F91;--i:1">
                         <div class="gx-copy">
-                            <span class="gx-step"><b>02</b>Renewals &amp; dues</span>
-                            <p class="gx-old"><span>Before</span><s>Calling members to collect dues</s></p>
-                            <h3><small>With Fytsi</small>Reminders go out for you</h3>
-                            <p class="gx-desc">Members are reminded before their plan ends. You stop chasing and start renewing.</p>
-                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Automatic renewal and payment reminders</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Spot expiring plans early</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Freezes and upgrades in a tap</li></ul>
-                        </div>
-                        <div class="gx-visual">
-                            <figure><img src="https://images.pexels.com/photos/3930996/pexels-photo-3930996.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="Member reading a renewal reminder on her phone" loading="lazy" decoding="async" width="1100" height="800"></figure>
-                            <div class="gx-widget" aria-hidden="true"><strong><i></i>Reminders</strong><ul><li class=""><span>Plan ends in 3 days</span><b>Sent</b></li><li class=""><span>Payment due</span><b>Sent</b></li><li class=""><span>Renewed</span><b>Done</b></li></ul></div>
-                        </div>
-                    </article>
-                    <article class="gx-card" style="--c1:#0E8F5C;--c2:#2FCB8A;--i:2">
-                        <div class="gx-copy">
-                            <span class="gx-step"><b>03</b>Fee collection</span>
-                            <p class="gx-old"><span>Before</span><s>Cash written in a diary</s></p>
-                            <h3><small>With Fytsi</small>Every payment on record</h3>
-                            <p class="gx-desc">Record cash or UPI in one tap and the member gets a digital receipt right away.</p>
-                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Fee collection tracking</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Instant digital receipts</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Daily shift summary</li></ul>
+                            <span class="gx-step"><b>02</b>Easy payment management</span>
+                            <p class="gx-old"><span>Before</span><s>Chasing dues in a cash diary</s></p>
+                            <h3><small>With Fytsi</small>Every payment tracked, every due reminded</h3>
+                            <p class="gx-desc">Record cash or UPI in one tap. Members get a digital invoice and a reminder before their plan ends.</p>
+                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Digital invoices sent instantly</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Automatic due and renewal reminders</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Pending dues at a glance</li></ul>
                         </div>
                         <div class="gx-visual">
                             <figure><img src="https://images.pexels.com/photos/6612717/pexels-photo-6612717.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="Member paying at the gym counter with a phone" loading="lazy" decoding="async" width="1100" height="800"></figure>
-                            <div class="gx-widget" aria-hidden="true"><strong><i></i>Receipt</strong><ul><li class=""><span>Quarterly plan</span><b>Paid</b></li><li class=""><span>Mode</span><b>UPI</b></li><li class=""><span>Receipt</span><b>Sent</b></li></ul></div>
+                            <div class="gx-widget" aria-hidden="true"><strong><i></i>Payments</strong><ul><li class=""><span>Quarterly plan</span><b>Paid</b></li><li class=""><span>Invoice</span><b>Sent</b></li><li class=""><span>Due reminder</span><b>Sent</b></li></ul></div>
                         </div>
                     </article>
-                    <article class="gx-card" style="--c1:#5B34E6;--c2:#9B72FF;--i:3">
+                    <article class="gx-card" style="--c1:#5B34E6;--c2:#9B72FF;--i:2">
                         <div class="gx-copy">
-                            <span class="gx-step"><b>04</b>Workout plans</span>
+                            <span class="gx-step"><b>03</b>Member workout tracking</span>
                             <p class="gx-old"><span>Before</span><s>Paper charts nobody follows</s></p>
-                            <h3><small>With Fytsi</small>A plan on every member’s phone</h3>
-                            <p class="gx-desc">Trainers build a plan, members follow it on their phone and watch their own progress.</p>
-                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Custom workout plans and diet targets</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Progress members can see</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Trainers assigned to members</li></ul>
+                            <h3><small>With Fytsi</small>Every workout logged and tracked</h3>
+                            <p class="gx-desc">Members follow their plan on the phone and log each set. Trainers see the progress without asking.</p>
+                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Custom workout plans</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sets, reps and weights logged</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Progress members can see</li></ul>
                         </div>
                         <div class="gx-visual">
                             <figure><img src="https://images.pexels.com/photos/3912952/pexels-photo-3912952.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="Workout being tracked on a phone during training" loading="lazy" decoding="async" width="1100" height="800"></figure>
                             <div class="gx-widget" aria-hidden="true"><strong><i></i>Today’s workout</strong><ul><li class=""><span>Bench press</span><b>4 × 10</b></li><li class=""><span>Squats</span><b>4 × 12</b></li><li class=""><span>Plank</span><b>3 × 45s</b></li></ul></div>
                         </div>
                     </article>
+                    <article class="gx-card" style="--c1:#0F8F9A;--c2:#3DDBD9;--i:3">
+                        <div class="gx-copy">
+                            <span class="gx-step"><b>04</b>Trainer assignment tracking</span>
+                            <p class="gx-old"><span>Before</span><s>Nobody knows which trainer has which member</s></p>
+                            <h3><small>With Fytsi</small>Every member has a trainer on record</h3>
+                            <p class="gx-desc">Assign trainers to members in a tap and see each trainer’s members, sessions and results.</p>
+                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Member–trainer assignments</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Trainer workload at a glance</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Coaching history kept on record</li></ul>
+                        </div>
+                        <div class="gx-visual">
+                            <figure><img src="https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="Personal trainer coaching a client through a dumbbell workout" loading="lazy" decoding="async" width="1100" height="800"></figure>
+                            <div class="gx-widget" aria-hidden="true"><strong><i></i>Assignments</strong><ul><li class=""><span>Ravi K.</span><b>Trainer Ajay</b></li><li class=""><span>Sneha R.</span><b>Trainer Priya</b></li><li class=""><span>Arjun M.</span><b>Trainer Ajay</b></li></ul></div>
+                        </div>
+                    </article>
                     <article class="gx-card" style="--c1:#0667C8;--c2:#22B3EE;--i:4">
                         <div class="gx-copy">
-                            <span class="gx-step"><b>05</b>Your business</span>
+                            <span class="gx-step"><b>05</b>Member app</span>
+                            <p class="gx-old"><span>Before</span><s>Members ask the front desk for everything</s></p>
+                            <h3><small>With Fytsi</small>Members have the gym in their pocket</h3>
+                            <p class="gx-desc">Plan validity, workouts, diet, attendance and payments: members see it all in their own app.</p>
+                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Plan, dues and renewal dates</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Workouts and diet in one place</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Personal attendance streaks</li></ul>
+                        </div>
+                        <div class="gx-visual">
+                            <figure><img src="https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="Gym member checking her workout plan on the member app" loading="lazy" decoding="async" width="1100" height="800"></figure>
+                            <div class="gx-widget" aria-hidden="true"><strong><i></i>Member app</strong><ul><li class=""><span>Plan valid till</span><b>30 Jun</b></li><li class=""><span>Streak</span><b>12 days</b></li><li class=""><span>Today</span><b>Leg day</b></li></ul></div>
+                        </div>
+                    </article>
+                    <article class="gx-card" style="--c1:#4D9A12;--c2:#9BD54A;--i:5">
+                        <div class="gx-copy">
+                            <span class="gx-step"><b>06</b>Nutrition assignment</span>
+                            <p class="gx-old"><span>Before</span><s>Diet plans on loose paper slips</s></p>
+                            <h3><small>With Fytsi</small>Diet plans assigned like workouts</h3>
+                            <p class="gx-desc">Trainers assign meal plans and daily targets. Members see what to eat, right next to their workout.</p>
+                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Personalised diet plans</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Daily calorie and protein targets</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Updated by trainers anytime</li></ul>
+                        </div>
+                        <div class="gx-visual">
+                            <figure><img src="https://images.pexels.com/photos/17763560/pexels-photo-17763560.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="High-protein bars for post-workout nutrition" loading="lazy" decoding="async" width="1100" height="800"></figure>
+                            <div class="gx-widget" aria-hidden="true"><strong><i></i>Today’s diet</strong><ul><li class=""><span>Protein</span><b>140 g</b></li><li class=""><span>Calories</span><b>2,200</b></li><li class=""><span>Meals</span><b>5</b></li></ul></div>
+                        </div>
+                    </article>
+                    <article class="gx-card" style="--c1:#C2185B;--c2:#F06292;--i:6">
+                        <div class="gx-copy">
+                            <span class="gx-step"><b>07</b>Easy gym management</span>
+                            <p class="gx-old"><span>Before</span><s>Registers, diaries and spreadsheets</s></p>
+                            <h3><small>With Fytsi</small>One app runs the whole gym</h3>
+                            <p class="gx-desc">Members, plans, staff, check-ins and billing in one place, with a dedicated app for each of the four roles.</p>
+                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Members and plans in one place</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Owner, trainer, reception and member apps</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Daily shift summary for the front desk</li></ul>
+                        </div>
+                        <div class="gx-visual">
+                            <figure><img src="https://images.pexels.com/photos/8555324/pexels-photo-8555324.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="Front desk staff helping a member check in" loading="lazy" decoding="async" width="1100" height="800"></figure>
+                            <div class="gx-widget" aria-hidden="true"><strong><i></i>Today at the gym</strong><ul><li class=""><span>New members</span><b>4</b></li><li class=""><span>Check-ins</span><b>86</b></li><li class=""><span>Renewals</span><b>7</b></li></ul></div>
+                        </div>
+                    </article>
+                    <article class="gx-card" style="--c1:#1E4FD8;--c2:#6C8CFF;--i:7">
+                        <div class="gx-copy">
+                            <span class="gx-step"><b>08</b>View your business from anywhere</span>
                             <p class="gx-old"><span>Before</span><s>You must be at the counter to know anything</s></p>
                             <h3><small>With Fytsi</small>Your whole gym in your pocket</h3>
-                            <p class="gx-desc">Revenue, dues, attendance and renewals in one dashboard, from home or from another branch.</p>
-                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Real-time revenue dashboard</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Pending dues at a glance</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Multi-branch from one login</li></ul>
+                            <p class="gx-desc">Revenue, dues, attendance and renewals on one dashboard, from home, on the road or at another branch.</p>
+                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Real-time revenue dashboard</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Live view of every branch</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Multi-branch from one login</li></ul>
                         </div>
                         <div class="gx-visual">
                             <figure><img src="https://images.pexels.com/photos/6476589/pexels-photo-6476589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="Owner checking a revenue chart on a tablet" loading="lazy" decoding="async" width="1100" height="800"></figure>
                             <div class="gx-widget" aria-hidden="true"><strong><i></i>Owner dashboard</strong><ul><li class=""><span>Collections</span><b>Live</b></li><li class=""><span>Pending dues</span><b>Tracked</b></li><li class=""><span>Branches</span><b>One login</b></li></ul></div>
                         </div>
                     </article>
-                    <article class="gx-card" style="--c1:#C85A00;--c2:#F7A600;--i:5">
+                    <article class="gx-card" style="--c1:#9D2BD1;--c2:#E077FF;--i:8">
                         <div class="gx-copy">
-                            <span class="gx-step"><b>06</b>Setup</span>
+                            <span class="gx-step"><b>09</b>Reports &amp; invoices</span>
+                            <p class="gx-old"><span>Before</span><s>Hours spent adding up the month</s></p>
+                            <h3><small>With Fytsi</small>Reports ready in one tap</h3>
+                            <p class="gx-desc">Member reports, revenue and attendance reports and invoices, ready to download and share as PDFs.</p>
+                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Member reports as PDF</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Revenue and attendance reports</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Professional invoices for every payment</li></ul>
+                        </div>
+                        <div class="gx-visual">
+                            <figure><img src="https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="Gym owner standing on his gym floor" loading="lazy" decoding="async" width="1100" height="800"></figure>
+                            <div class="gx-widget" aria-hidden="true"><strong><i></i>Reports</strong><ul><li class=""><span>Monthly revenue</span><b>PDF</b></li><li class=""><span>Member report</span><b>PDF</b></li><li class=""><span>Invoices</span><b>PDF</b></li></ul></div>
+                        </div>
+                    </article>
+                    <article class="gx-card" style="--c1:#C85A00;--c2:#F7A600;--i:9">
+                        <div class="gx-copy">
+                            <span class="gx-step"><b>10</b>Setup</span>
                             <p class="gx-old"><span>Before</span><s>Costly scanners that keep breaking</s></p>
                             <h3><small>With Fytsi</small>Nothing new to buy</h3>
                             <p class="gx-desc">Fytsi runs on the phones you and your members already have. Setup and onboarding are free.</p>
-                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No hardware to buy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free setup and onboarding</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Owner, trainer, reception and member apps</li></ul>
+                            <ul class="gx-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No hardware to buy</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free setup and onboarding</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Live in a day</li></ul>
                         </div>
                         <div class="gx-visual">
                             <figure><img src="https://images.pexels.com/photos/6298479/pexels-photo-6298479.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="Fitness app open on a smartphone" loading="lazy" decoding="async" width="1100" height="800"></figure>
@@ -1289,7 +1342,7 @@
             <div class="wrap">
                 <div class="shp-head">
                     <div>
-                        <span class="shp-badge"><i aria-hidden="true"></i>The Fytsi Store<b>Coming soon</b></span>
+                        <span class="shp-badge"><i aria-hidden="true"></i>Fytsi Store<b>Coming soon</b></span>
                         <h2 class="shp-title" id="shpTitle"><span class="shp-words"><span>Everything</span> <span>You</span> <span>Need.</span></span> <span class="shp-line">One Fitness Destination.</span></h2>
                     </div>
                     <p class="shp-sub">Premium fitness essentials, nutrition and training gear — all within the FYTSI ecosystem.</p>
@@ -1703,7 +1756,7 @@
     <!-- Scripts: GSAP (animations) first, then our script -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script defer src="script.js?v=202612043000"></script>
+    <script defer src="script.js?v=202612044700"></script>
 </body>
 
 </html>

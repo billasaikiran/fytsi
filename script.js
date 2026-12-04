@@ -561,6 +561,18 @@ function initWhySection() {
         if (!on) winScroll(fxRailEl, 'start');
     });
 
+    /* desktop: "View all features" lays every card out in 2 rows; "Close" goes back to the moving row */
+    const fxAll = document.getElementById('fxAll');
+    fxAll?.addEventListener('click', () => {
+        const on = fxRailEl.classList.toggle('fx-open');
+        fxAll.setAttribute('aria-expanded', String(on));
+        fxAll.classList.toggle('is-on', on);
+        fxAll.querySelector('span').textContent = on ? 'Close' : 'View all features';
+        fxAll.querySelector('svg').innerHTML = on ? '<path d="M6 6l12 12M18 6 6 18"/>' : '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>';
+        window.dispatchEvent(new Event('resize'));           // re-measure the moving row
+        if (!on) document.getElementById('why')?.querySelector('.fx-head')?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    });
+
     /* phones: swap to the next 2 cards every 2 seconds while the section is on screen */
     const real = [...grid.querySelectorAll('.fx-card:not([aria-hidden="true"])')];
     const phone = window.matchMedia('(max-width: 640px)');
