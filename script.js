@@ -1496,7 +1496,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initRolesAndPlatform();
     initCompare();
     initPricing();
-    { const ts = document.getElementById('reviews'); if (ts) onceVisible(ts, el => el.classList.add('is-in'), 0.15); }
     initOrbitPhone();
     initFounder();
     initFooter();

@@ -3733,44 +3733,6 @@ body.lc-on .whatsapp-float { bottom: 98px; transition: bottom .4s; }
 body.lc-on .go-top { bottom: 168px; }
 
 
-/* ===== Navbar logo: extra sparkles + motion (header only, .bm wrapper) ===== */
-.bm { position: relative; display: grid; place-items: center; flex-shrink: 0; isolation: isolate; }
-.bm > .brand-mark { position: relative; z-index: 2; animation: bmFloat 4.2s ease-in-out infinite; }
-@keyframes bmFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2px; } }
-/* fiery halo that breathes and turns */
-.bm-halo { position: absolute; inset: -6px; z-index: 0; border-radius: 50%; pointer-events: none;
-    background: conic-gradient(from 0deg, rgba(255, 106, 0, .0), rgba(255, 140, 30, .55), rgba(255, 61, 0, .0), rgba(255, 190, 60, .5), rgba(255, 106, 0, .0));
-    filter: blur(7px); animation: bmSpin 5s linear infinite, bmBreathe 2.6s ease-in-out infinite; }
-@keyframes bmSpin { to { rotate: 360deg; } }
-@keyframes bmBreathe { 0%, 100% { opacity: .55; scale: .92; } 50% { opacity: 1; scale: 1.08; } }
-/* thin dashed ring */
-.bm-ring { position: absolute; inset: -5px; z-index: 1; border-radius: 50%; pointer-events: none; border: 1px dashed rgba(255, 170, 70, .45); animation: bmSpin 12s linear infinite reverse; }
-/* two comets circling the mark */
-.bm-orbit { position: absolute; inset: -7px; z-index: 3; border-radius: 50%; pointer-events: none; animation: bmSpin 3.2s linear infinite; }
-.bm-orbit.o2 { inset: -3px; animation-duration: 4.6s; animation-direction: reverse; }
-.bm-orbit i { position: absolute; left: 50%; top: -2px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #FFF6DA;
-    box-shadow: 0 0 6px 2px #FFB020, 0 0 12px 4px rgba(255, 90, 0, .7); }
-.bm-orbit i::after { content: ""; position: absolute; right: 2px; top: 1px; width: 14px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(255, 170, 60, .8)); }
-.bm-orbit.o2 i { width: 3px; height: 3px; box-shadow: 0 0 5px 2px #FF7A18, 0 0 10px 3px rgba(255, 40, 0, .6); }
-.bm-orbit.o2 i::after { left: 2px; right: auto; background: linear-gradient(270deg, transparent, rgba(255, 120, 40, .8)); }
-/* twinkling 4-point stars around the logo, slowly drifting round */
-.bm-stars { position: absolute; inset: 0; z-index: 3; pointer-events: none; animation: bmSpin 18s linear infinite; }
-.bm-stars i { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; opacity: 0;
-    transform: rotate(var(--a)) translateY(calc(-34px * var(--r))) scale(var(--z));
-    background: radial-gradient(circle, #fff 0 18%, transparent 22%), linear-gradient(0deg, transparent 42%, #FFE7B0 50%, transparent 58%), linear-gradient(90deg, transparent 42%, #FFE7B0 50%, transparent 58%);
-    filter: drop-shadow(0 0 3px #FFB020) drop-shadow(0 0 6px rgba(255, 106, 0, .8));
-    animation: bmTwinkle 2.4s var(--d) ease-in-out infinite; }
-@keyframes bmTwinkle { 0%, 100% { opacity: 0; scale: .2; rotate: 0deg; } 45% { opacity: 1; scale: 1; rotate: 45deg; } 60% { opacity: .9; } }
-/* embers rising off the logo */
-.bm-embers { position: absolute; inset: -4px; z-index: 1; pointer-events: none; }
-.bm-embers i { position: absolute; left: var(--x); bottom: 10%; width: 3px; height: 3px; border-radius: 50%; background: #FFC46A; box-shadow: 0 0 6px 2px rgba(255, 106, 0, .8); opacity: 0; animation: bmEmber 3.4s var(--d) ease-out infinite; }
-@keyframes bmEmber { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -38px) scale(.3); } }
-/* hover: everything speeds up and the stars burst outward */
-.brand:hover .bm-halo { animation-duration: 1.6s, 1.2s; }
-.brand:hover .bm-orbit { animation-duration: 1.4s; }
-.brand:hover .bm-stars i { animation-duration: 1s; transform: rotate(var(--a)) translateY(calc(-44px * var(--r))) scale(calc(var(--z) * 1.3)); transition: transform .4s var(--ease-spring); }
-@media (max-width: 600px) { .bm-stars i { transform: rotate(var(--a)) translateY(calc(-29px * var(--r))) scale(calc(var(--z) * .85)); } .bm-orbit { inset: -5px; } }
-@media (prefers-reduced-motion: reduce) { .bm *, .bm > .brand-mark { animation: none !important; } .bm-stars, .bm-embers, .bm-orbit { display: none; } }
 
 
 /* INTRO v4 (light): no bomb blast, no sparkles; mark + letters animation only, tuned for phones */
@@ -3798,128 +3760,6 @@ body.lc-on .go-top { bottom: 168px; }
 @media (max-width: 340px) { .gx-cta .gx-btn { font-size: 12.5px; padding: 11px 8px; } }
 
 
-/* ---------- 6a. TESTIMONIALS (ts-) — sample content until real customers are added ---------- */
-.ts { position: relative; isolation: isolate; overflow: hidden; padding: 100px 0 80px; background: radial-gradient(900px 420px at 50% 0%, rgba(255, 106, 0, .14), transparent 70%), #0B0A0E; color: #fff; border-top: 1px solid rgba(255, 255, 255, .06); }
-.ts-head { max-width: 860px; margin: 0 auto 46px; text-align: center; }
-.ts-label { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #FFD9B3; background: rgba(255, 106, 0, .14); border: 1px solid rgba(255, 106, 0, .45); }
-.ts-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--fire); }
-.ts-title { margin: 18px 0 18px; font-family: var(--ff-head); font-weight: 800; font-size: clamp(28px, 4vw, 50px); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
-.ts-title em { display: block; font-style: normal; background: var(--grad-fire); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.ts-score { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); font-size: 14.5px; color: rgba(255, 255, 255, .75); }
-.ts-score b { color: #fff; }
-.ts-stars { display: inline-flex; gap: 2px; }
-.ts-stars svg { width: 15px; height: 15px; fill: #FFB020; }
-.ts-stars.big svg { width: 18px; height: 18px; }
-
-.ts-rail { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding: 0 max(24px, calc(50% - 620px)); }
-.ts-rail::-webkit-scrollbar { display: none; }
-.ts-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
-.ts-card { position: relative; display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 26px 24px 22px; border-radius: 22px; background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025)); border: 1px solid rgba(255, 255, 255, .09); scroll-snap-align: start; transition: transform .4s var(--ease-spring, ease), border-color .3s, box-shadow .3s;
-    opacity: 0; transform: translateY(26px); }
-.ts.is-in .ts-card { opacity: 1; transform: none; transition: opacity .7s calc(var(--i) * 80ms) ease-out, transform .7s calc(var(--i) * 80ms) cubic-bezier(.16, 1, .3, 1), border-color .3s, box-shadow .3s; }
-.ts-card::before { content: "”"; position: absolute; right: 18px; bottom: 34px; font: 900 88px/1 Georgia, serif; color: rgba(255, 106, 0, .16); pointer-events: none; }
-.ts-card:hover { border-color: rgba(255, 106, 0, .5); box-shadow: 0 20px 50px -24px rgba(255, 106, 0, .55); }
-.ts.is-in .ts-card:hover { transform: translateY(-5px); }
-.ts-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.ts-res { padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: #FFB020; background: rgba(255, 176, 32, .12); border: 1px solid rgba(255, 176, 32, .3); white-space: nowrap; }
-.ts-card blockquote { flex: 1; margin: 0; font-size: 15.5px; line-height: 1.65; color: rgba(255, 255, 255, .86); }
-.ts-card blockquote b { color: #FFB020; font-weight: 600; }
-.ts-card figcaption { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .08); }
-.ts-av { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; font-weight: 800; font-size: 15px; color: #fff; background: var(--grad-fire); box-shadow: 0 0 0 2px #0B0A0E, 0 0 0 3.5px rgba(255, 106, 0, .6); }
-.ts-av img { width: 100%; height: 100%; object-fit: cover; }
-.ts-card figcaption b { display: block; font-size: 15px; }
-.ts-card figcaption small { display: block; margin-top: 2px; font-size: 12.5px; color: rgba(255, 255, 255, .55); }
-.ts-note { margin-top: 28px; text-align: center; font-size: 12.5px; color: rgba(255, 255, 255, .45); }
-
-@media (max-width: 980px) { .ts-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) {
-    .ts { padding: 70px 0 56px; }
-    .ts-head { margin-bottom: 30px; padding: 0 4px; }
-    .ts-score { font-size: 13px; padding: 9px 14px; gap: 8px; flex-wrap: wrap; justify-content: center; }
-    .ts-track { display: flex; width: max-content; gap: 14px; padding: 4px 20px 10px; margin: 0; }
-    .ts-card { width: min(82vw, 330px); padding: 22px 20px 18px; }
-    .ts-card blockquote { font-size: 14.5px; }
-}
-@media (prefers-reduced-motion: reduce) { .ts-card, .ts.is-in .ts-card { opacity: 1; transform: none; transition: none; } }
-
-
-/* ---------- TESTIMONIALS v2: fire background, white review cards, big gold stars ---------- */
-.ts { background:
-        radial-gradient(700px 380px at 12% 8%, rgba(255, 196, 64, .45), transparent 70%),
-        radial-gradient(800px 500px at 92% 100%, rgba(120, 10, 60, .65), transparent 70%),
-        linear-gradient(135deg, #FF7A12 0%, #F0451F 38%, #D41F4A 72%, #9C1446 100%);
-    color: #fff; border-top: 0; }
-.ts::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .18; background-image: radial-gradient(rgba(255, 255, 255, .7) 1px, transparent 1.4px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
-.ts-label { color: #fff; background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .45); }
-.ts-label i { background: #FFE27A; box-shadow: 0 0 0 4px rgba(255, 226, 122, .25); }
-.ts-title { text-shadow: 0 4px 24px rgba(90, 0, 20, .35); }
-.ts-title em { background: none; -webkit-text-fill-color: #FFE7A8; color: #FFE7A8; }
-.ts-score .ts-dup { display: none; }
-.ts-score { gap: 12px; padding: 10px 20px 10px 12px; background: #fff; border: 0; color: #4B4550; box-shadow: 0 18px 40px -18px rgba(70, 0, 20, .6); }
-.ts-score b { color: #17121F; }
-.ts-num { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; font-size: 18px; font-weight: 900; color: #fff !important; background: linear-gradient(135deg, #FFB020, #FF6A00); }
-.ts-stars svg { width: 19px; height: 19px; fill: #FFB400; filter: drop-shadow(0 1px 0 rgba(160, 90, 0, .35)); }
-.ts-stars.big svg { width: 22px; height: 22px; }
-
-.ts-card { background: #fff; color: #1B1620; border: 0; box-shadow: 0 24px 50px -24px rgba(70, 0, 25, .6), 0 2px 0 rgba(255, 255, 255, .6) inset; }
-.ts-card::before { color: rgba(255, 106, 0, .12); }
-.ts-card:hover { border-color: transparent; box-shadow: 0 34px 60px -24px rgba(70, 0, 25, .75); }
-.ts-when { font-size: 12.5px; color: #8A8290; }
-.ts-card blockquote { color: #2E2833; font-size: 15.5px; }
-.ts-card blockquote b { color: #E2461A; font-weight: 600; }
-.ts-res { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 6px 12px; font-size: 12.5px; color: #0F7A3D; background: #E7F8EE; border: 1px solid #BFEBD1; }
-.ts-res svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.ts-card figcaption { border-top-color: #F0EBEE; }
-.ts-card figcaption b { display: flex; align-items: center; gap: 6px; color: #17121F; }
-.ts-card figcaption small { color: #7C7480; }
-.ts-av { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(255, 106, 0, .55); }
-.ts-ok { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #1D9BF0; }
-.ts-ok svg { width: 11px; height: 11px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-
-/* stars light up one by one when the section comes in */
-.ts-card .ts-stars svg { opacity: .2; transform: scale(.6); transition: opacity .3s, transform .4s cubic-bezier(.34, 1.56, .64, 1); }
-.ts.is-in .ts-card .ts-stars svg { opacity: 1; transform: none; }
-.ts.is-in .ts-card .ts-stars svg:nth-child(1) { transition-delay: calc(var(--i) * 80ms + .35s); }
-.ts.is-in .ts-card .ts-stars svg:nth-child(2) { transition-delay: calc(var(--i) * 80ms + .45s); }
-.ts.is-in .ts-card .ts-stars svg:nth-child(3) { transition-delay: calc(var(--i) * 80ms + .55s); }
-.ts.is-in .ts-card .ts-stars svg:nth-child(4) { transition-delay: calc(var(--i) * 80ms + .65s); }
-.ts.is-in .ts-card .ts-stars svg:nth-child(5) { transition-delay: calc(var(--i) * 80ms + .75s); }
-
-.ts-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 40px; text-align: center; }
-.ts-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 999px; background: #fff; color: #17121F; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 18px 40px -16px rgba(70, 0, 20, .7); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
-.ts-btn svg { width: 20px; height: 20px; fill: #16A34A; }
-.ts-btn:hover { transform: translateY(-3px) scale(1.03); }
-.ts-cta span { font-size: 14px; color: rgba(255, 255, 255, .85); }
-.ts-note { margin-top: 18px; color: rgba(255, 255, 255, .6); }
-@media (max-width: 640px) {
-    .ts-score { padding: 8px 14px 8px 8px; }
-    .ts-num { width: 40px; height: 40px; font-size: 16px; }
-    .ts-stars.big svg { width: 18px; height: 18px; }
-    .ts-btn { padding: 15px 24px; font-size: 15px; }
-}
-@media (prefers-reduced-motion: reduce) { .ts-card .ts-stars svg { opacity: 1; transform: none; transition: none; } }
-
-/* ---------- TESTIMONIALS v3: emerald green (same as the Member Management card) + black. Delete this block to go back to fire ---------- */
-.ts { background:
-        radial-gradient(720px 400px at 15% 0%, rgba(52, 211, 153, .26), transparent 70%),
-        radial-gradient(680px 440px at 90% 100%, rgba(16, 185, 129, .2), transparent 70%),
-        linear-gradient(160deg, #0B1A15 0%, #08100D 50%, #050706 100%); }
-.ts::before { opacity: .08; }
-.ts-label { color: #A7F3D0; background: rgba(52, 211, 153, .12); border-color: rgba(52, 211, 153, .45); }
-.ts-label i { background: #34D399; box-shadow: 0 0 0 4px rgba(52, 211, 153, .22); }
-.ts-title { text-shadow: 0 4px 24px rgba(0, 0, 0, .5); }
-.ts-title em { -webkit-text-fill-color: transparent; color: transparent; background: linear-gradient(90deg, #6EE7B7, #34D399 50%, #10B981); -webkit-background-clip: text; background-clip: text; }
-.ts-num { background: linear-gradient(135deg, #34D399, #059669); }
-.ts-score { box-shadow: 0 0 0 1.5px rgba(52, 211, 153, .6), 0 20px 44px -20px rgba(16, 185, 129, .55); }
-.ts-card { box-shadow: 0 0 0 1.5px rgba(52, 211, 153, .55), 0 24px 50px -24px rgba(0, 0, 0, .9); }
-.ts-card:hover { box-shadow: 0 0 0 2.5px #34D399, 0 30px 60px -22px rgba(16, 185, 129, .65); }
-.ts-card::before { color: rgba(16, 185, 129, .16); }
-.ts-card blockquote b { color: #047857; }
-.ts-av { background: linear-gradient(135deg, #34D399, #047857); box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(52, 211, 153, .7); }
-.ts-btn { box-shadow: 0 0 0 2px #34D399, 0 18px 44px -16px rgba(16, 185, 129, .7); }
-.ts-cta span { color: rgba(167, 243, 208, .85); }
-.ts-note { color: rgba(167, 243, 208, .5); }
-
 /* ---------- SAMSUNG / ALL PHONES: look the same everywhere ----------
    Samsung Internet (and Chrome "auto dark") repaint sites that do not declare their own dark support.
    Declaring "light dark" + a prefers-color-scheme rule tells them we handle it, so they leave our colours alone.
@@ -3931,8 +3771,14 @@ html { -webkit-text-size-adjust: 100%; -moz-text-size-adjust: 100%; text-size-ad
     input, select, textarea, button { color-scheme: light; }
 }
 
-/* testimonials: clearer heading + text colours on the green-black background */
-.ts-title { color: #fff; }
-.ts-cta span { color: #fff; font-weight: 600; font-size: 15px; }
-.ts-note { color: rgba(255, 255, 255, .55); }
-.ts-title em { text-shadow: none; }
+/* footer: tighter link lists */
+.ft-col { gap: 6px; }
+.ft-col a { line-height: 1.45; }
+.ft-h { margin-bottom: 6px; }
+@media (max-width: 600px) { .ft-col { gap: 5px; } }
+
+/* footer: 4 link columns (Product, Solutions, Get in touch, Legal) */
+.ft-top { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); gap: 36px; }
+@media (max-width: 900px) { .ft-top { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; } }
+@media (max-width: 600px) { .ft-top { grid-template-columns: 1fr 1fr; gap: 28px 18px; } .ft-top > :last-child { grid-column: auto; } }
+.ft-soon { white-space: nowrap; }
