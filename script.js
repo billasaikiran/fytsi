@@ -173,25 +173,25 @@ const APP_VIDEOS = [
         role: 'Reception', color: '#00B8F0',
         title: 'Check members in with one QR scan',
         desc: 'Members scan at the door, the front desk sees it live and attendance records itself — no registers.',
-        src: 'videos/samples/sample-1-check-in.mp4', youtube: ''
+        src: '', youtube: '8rHk1YobTKc'
     },
     {
         role: 'Owner', color: '#FF6A00',
         title: 'Your whole gym on one live dashboard',
         desc: 'Revenue, attendance and renewals update in real time, so you know how your gym is doing from anywhere.',
-        src: 'videos/samples/sample-2-gym-floor.mp4', youtube: ''
+        src: '', youtube: 'nqmzykfr4OY'
     },
     {
         role: 'Trainer', color: '#7C4DFF',
         title: 'Coach every client with a clear plan',
         desc: 'Assign workouts and diet targets in under a minute and follow every client’s progress over time.',
-        src: 'videos/samples/sample-3-trainer.mp4', youtube: ''
+        src: '', youtube: 'Ih3NZ_IO8RA'
     },
     {
         role: 'Member', color: '#19B36B',
         title: 'Today’s workout, ready on your phone',
         desc: 'Members open the app, follow their plan and log every set, weight and personal record.',
-        src: 'videos/samples/sample-4-member-workout.mp4', youtube: ''
+        src: '', youtube: 'dGMtPamxxJQ'
     },
 ];
 
@@ -962,7 +962,11 @@ function initVideoGallery() {
             video.pause();
             video.hidden = true;
             yt.hidden = false;
-            yt.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0&modestbranding=1${autoplay ? '&autoplay=1' : ''}" title="${v.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+            // Light until clicked: only a cover image loads; the YouTube player
+            // is added (and plays here on the page) when Play is pressed.
+            yt.innerHTML = autoplay
+                ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0&modestbranding=1&playsinline=1&autoplay=1" title="${v.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+                : `<img class="vg-cover" src="https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg" alt="${v.title}" decoding="async">`;
             root.classList.toggle('has-started', autoplay);
         } else {
             yt.hidden = true;
@@ -1597,14 +1601,14 @@ const LEAD_SHEET_URL = '';
     // "Book a free demo" links open the form first (until the visitor has submitted once)
     document.addEventListener('click', e => {
         const a = e.target.closest('a[href*="wa.me"]');
-        if (!a || pop.contains(a) || store.get() === 'done') return;
+        if (!a || pop.contains(a) || a.classList.contains('whatsapp-float') || store.get() === 'done') return;
         if (!/demo/i.test(a.textContent + ' ' + decodeURIComponent(a.href))) return;
         e.preventDefault();
         open('demo-button');
     }, true);
 
-    // Auto-open only near the end of the page (90% scroll), once per visit
-    if (store.get() !== 'done') {
+    // Auto-open only near the end of the homepage (90% scroll), once per visit; never on security / legal pages
+    if (store.get() !== 'done' && !document.body.classList.contains('is-subpage')) {
         const onScroll = () => {
             if (!pop.hidden) return;
             const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -1669,4 +1673,151 @@ const LEAD_SHEET_URL = '';
     const update = () => btn.classList.toggle('is-on', window.scrollY > 600);
     window.addEventListener('scroll', update, { passive: true });
     update();
+})();
+
+// Shop heading: play the word reveal when the section scrolls into view
+(() => {
+    const shop = document.getElementById('shop');
+    if (!shop || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { shop.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(shop);
+})();
+
+// Security section: staggered reveal, cursor glow, and live mini-visuals (cipher, OTP)
+(() => {
+    const sec = document.getElementById('security');
+    if (!sec) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    sec.querySelectorAll('.sc-card').forEach(card => card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }));
+
+    const cipher = sec.querySelector('[data-sc-cipher]');
+    const otpWrap = sec.querySelector('.sc-otp');
+    const otp = sec.querySelector('[data-sc-otp]');
+    const boxes = otp ? [...otp.children] : [];
+    const hex = '0123456789abcdef';
+    const rnd = n => Array.from({ length: n }, () => hex[Math.random() * 16 | 0]).join('');
+
+    let timers = [];
+    const every = (fn, ms) => timers.push(setInterval(fn, ms));
+    let digit = 0;
+
+    function otpStep() {
+        if (!otp) return;
+        if (digit === 0) { otp.classList.remove('done'); otpWrap.classList.remove('done'); boxes.forEach(b => { b.textContent = ''; b.classList.remove('on'); }); }
+        if (digit < boxes.length) { boxes[digit].textContent = Math.random() * 10 | 0; boxes[digit].classList.add('on'); digit++; }
+        else if (digit === boxes.length) { otp.classList.add('done'); otpWrap.classList.add('done'); digit++; }
+        else if (digit > boxes.length + 4) { digit = 0; }
+        else { digit++; }
+    }
+    function start() {
+        if (reduce || timers.length) return;
+        if (cipher) every(() => { cipher.textContent = `${rnd(4)}·${rnd(4)}·${rnd(4)}·${rnd(2)}`; }, 140);
+        every(otpStep, 380);
+    }
+    function stop() { timers.forEach(clearInterval); timers = []; }
+
+    if (!('IntersectionObserver' in window)) { sec.classList.add('is-in'); start(); return; }
+    new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { sec.classList.add('is-in'); start(); } else stop();
+    }, { threshold: 0 }).observe(sec);
+    if (reduce && otp) { boxes.forEach((b, i) => { b.textContent = '482913'[i]; }); otp.classList.add('done'); otpWrap.classList.add('done'); }
+})();
+
+// Security / privacy pages: "Close" button.
+// Opened in a new tab (e.g. from the demo form) -> close that tab; came from our site -> go back; otherwise -> homepage.
+(() => {
+    document.querySelectorAll('[data-lg-close]').forEach(btn => btn.addEventListener('click', e => {
+        e.preventDefault();
+        let fromSite = false;
+        try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
+        if (history.length <= 1) {
+            window.close();
+            setTimeout(() => { location.href = btn.getAttribute('href'); }, 250); // still open: browser refused to close
+        } else if (fromSite) history.back();
+        else location.href = btn.getAttribute('href');
+    }));
+})();
+
+/* Legal pages: reveal, TOC scrollspy, reading progress */
+(() => {
+    const secs = [...document.querySelectorAll('.lg-sec')];
+    if (!secs.length && !document.querySelector('.lg-progress')) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const links = new Map([...document.querySelectorAll('.lg-toc a')].map(a => [a.getAttribute('href').slice(1), a]));
+    secs.forEach(s => {
+        const a = links.get(s.id);
+        if (a) { a.style.setProperty('--c1', s.style.getPropertyValue('--c1')); a.style.setProperty('--c2', s.style.getPropertyValue('--c2')); }
+    });
+    const rv = document.querySelectorAll('.lg-rv');
+    if (!reduce && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('lg-js');
+        const io = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+        rv.forEach(el => io.observe(el));
+    }
+    const bar = document.querySelector('.lg-progress');
+    let ticking = false, cur = null;
+    const update = () => {
+        ticking = false;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        if (bar) bar.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max) : 0);
+        let on = null;
+        secs.forEach(s => { if (s.getBoundingClientRect().top < 160) on = s; });
+        if (on !== cur) {
+            if (cur && links.get(cur.id)) links.get(cur.id).classList.remove('is-on');
+            if (on && links.get(on.id)) links.get(on.id).classList.add('is-on');
+            cur = on;
+        }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+})();
+
+
+/* Security page zigzag: row reveal, scroll spine, active node, 3D tilt */
+(() => {
+    const wrap = document.querySelector('[data-sz]');
+    if (!wrap) return;
+    const rows = [...wrap.querySelectorAll('.sz-row')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) {
+        wrap.classList.add('sz-js', 'sz-on');
+        const io = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }), { threshold: .2 });
+        rows.forEach(r => io.observe(r));
+    } else rows.forEach(r => r.classList.add('is-in'));
+
+    let ticking = false;
+    const update = () => {
+        ticking = false;
+        const r = wrap.getBoundingClientRect();
+        const mid = innerHeight * .55;
+        wrap.style.setProperty('--fill', Math.max(0, Math.min(1, (mid - r.top) / r.height)).toFixed(4));
+        rows.forEach(row => {
+            const b = row.getBoundingClientRect();
+            row.classList.toggle('is-on', b.top + b.height / 2 < mid + b.height / 2 && b.bottom > innerHeight * .2);
+        });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+
+    if (reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    wrap.querySelectorAll('.sz-card').forEach(card => {
+        card.addEventListener('pointermove', e => {
+            const b = card.getBoundingClientRect();
+            const x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+            card.style.setProperty('--ry', `${x * 10}deg`);
+            card.style.setProperty('--rx', `${-y * 8}deg`);
+        });
+        card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+    });
 })();
