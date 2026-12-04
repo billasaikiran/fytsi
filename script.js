@@ -1496,6 +1496,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initRolesAndPlatform();
     initCompare();
     initPricing();
+    { const ts = document.getElementById('reviews'); if (ts) onceVisible(ts, el => el.classList.add('is-in'), 0.15); }
     initOrbitPhone();
     initFounder();
     initFooter();
@@ -1615,8 +1616,7 @@ const LEAD_SHEET_URL = '';
         open('demo-button');
     }, true);
 
-    /* Auto prompt (homepage only). Shows when the visitor has understood Fytsi:
-       they scrolled past the Features section (#why) AND spent 20s+ on the page.
+    /* Auto prompt (homepage only). Shows 30 seconds after the visitor opens the site.
        Desktop: the popup. Phones: a small card slides up from the bottom; tapping it opens the form.
        Rules: once per visit; never after submitting or after tapping a "Book demo" button;
        if closed, wait 3 days before auto-showing again. */
@@ -1637,25 +1637,18 @@ const LEAD_SHEET_URL = '';
         card.querySelector('[data-lc-close]').addEventListener('click', () => { hideCard(); markClosed(); });
     }
 
-    const features = document.getElementById('why');
-    if (features && store.get() !== 'done' && !document.body.classList.contains('is-subpage') && !ss.get('fyLeadAuto') && !closedRecently()) {
+    if (store.get() !== 'done' && !document.body.classList.contains('is-subpage') && !ss.get('fyLeadAuto') && !closedRecently()) {
         const start = Date.now();
-        let readFeatures = false, fired = false, timer = 0;
+        let timer = 0;
         const tryShow = () => {
-            if (fired || !readFeatures || Date.now() - start < 20000) return;
-            if (store.get() === 'done' || ss.get('fyLeadAuto') || !pop.hidden) return;
-            fired = true; ss.set('fyLeadAuto', 'shown');
-            window.removeEventListener('scroll', onScroll); clearInterval(timer);
+            if (Date.now() - start < 30000) return;
+            if (store.get() === 'done' || ss.get('fyLeadAuto')) { clearInterval(timer); return; }
+            if (!pop.hidden) return;                       // form already open: wait until it closes
+            clearInterval(timer); ss.set('fyLeadAuto', 'shown');
             if (window.innerWidth <= 640 && card) { card.hidden = false; document.body.classList.add('lc-on'); requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('is-in'))); }
             else open('auto');
         };
-        const onScroll = () => {
-            if (!readFeatures && features.getBoundingClientRect().bottom < window.innerHeight * 0.55) readFeatures = true;
-            tryShow();
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        timer = setInterval(tryShow, 1000); // fires once 20s pass if they already scrolled past Features
-        onScroll();
+        timer = setInterval(tryShow, 1000);
     }
 
     form.phone.addEventListener('input', () => { form.phone.value = form.phone.value.replace(/\D/g, '').slice(0, 10); });
@@ -1804,7 +1797,10 @@ const LEAD_SHEET_URL = '';
         const max = document.documentElement.scrollHeight - innerHeight;
         if (bar) bar.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max) : 0);
         let on = null;
-        secs.forEach(s => { if (s.getBoundingClientRect().top < 160) on = s; });
+        // the section crossing a line 35% down the screen is the one being read; at the very bottom, the last one
+        const line = innerHeight * 0.35;
+        secs.forEach(s => { if (s.getBoundingClientRect().top < line) on = s; });
+        if (max > 0 && scrollY >= max - 4 && secs.length) on = secs[secs.length - 1];
         if (on !== cur) {
             if (cur && links.get(cur.id)) links.get(cur.id).classList.remove('is-on');
             if (on && links.get(on.id)) links.get(on.id).classList.add('is-on');
