@@ -3660,3 +3660,131 @@ html.fy-intro .fyi { background: radial-gradient(ellipse 70% 60% at 50% 46%, #16
 .fyi.go .fym-sweep { animation: fymSweep 1s 1.6s cubic-bezier(.45, 0, .2, 1) both, fymSweep 1s 2.55s cubic-bezier(.45, 0, .2, 1) both; }
 .fyi-tagrow { justify-content: center; }
 .fyi-tagrow img { width: 100%; }
+
+
+/* ==========================================================================
+   Mobile + legal-page fixes (2026-12-04)
+   ========================================================================== */
+:root { color-scheme: only light; }
+
+/* call button in the mobile header: always a perfect circle */
+@media (max-width: 560px) {
+    .nav-demo { width: 40px; height: 40px; min-width: 40px; flex: 0 0 40px; padding: 0; justify-content: center; gap: 0; aspect-ratio: 1; border-radius: 50%; }
+    .nav-demo svg { width: 17px; height: 17px; flex: none; }
+}
+
+/* ecosystem orbits on phones: role planets clearly smaller than the centre */
+@media (max-width: 640px) {
+    .sx-planet { gap: 5px; transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 21px)) scale(var(--s, 1)); }
+    .sx-ball { width: 42px; height: 42px; border-width: 1.2px; }
+    .sx-ball svg { width: 17px; height: 17px; }
+    .sx-ball::after { inset: -6px; }
+    .sx-name { font-size: 10.5px; padding: 3px 9px; }
+}
+@media (max-width: 380px) { .sx-ball { width: 38px; height: 38px; } .sx-planet { transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 19px)) scale(var(--s, 1)); } }
+
+/* footer legal links: same fire underline animation as the other footer links */
+.ft-legal a { position: relative; width: fit-content; opacity: 1; color: inherit; text-decoration: none !important; transition: color .3s, transform .3s; }
+.ft-legal a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: -3px; height: 1.5px; background: var(--grad-fire); transition: right .35s var(--ease-out-expo); }
+.ft-legal a:hover { color: #fff; transform: translateX(3px); }
+.ft-legal a:hover::after { right: 0; }
+
+/* security page, phones: Fytsi app -> secure cloud stays side by side */
+@media (max-width: 480px) {
+    .sc-a .sc-stage { padding-top: 48px; }
+    .sc-flow { grid-template-columns: auto 1fr auto; justify-items: stretch; gap: 8px; margin-top: 6px; }
+    .sc-node { min-width: 0; gap: 5px; }
+    .sc-node b { font-size: 11.5px; white-space: nowrap; }
+    .sc-node small { font-size: 9.5px; padding: 3px 6px; }
+    .sc-node-ic { width: 42px; height: 42px; border-radius: 12px; }
+    .sc-node-ic svg { width: 20px; height: 20px; }
+    .sc-pipe { width: auto; height: 44px; min-width: 56px; }
+    .sc-pipe-line { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 2px; translate: 0 -50%; background: repeating-linear-gradient(90deg, rgba(23, 16, 25, .22) 0 6px, transparent 6px 12px); }
+    .sc-packet { left: 0; top: 50%; width: 16px; height: 5px; translate: 0 -50%; background: linear-gradient(90deg, transparent, var(--sc-o)); animation-name: scPacket; }
+    .sc-pipe-lock { width: 28px; height: 28px; }
+    .sc-pipe-lock svg { width: 13px; height: 13px; }
+    .sc-pipe-tag { left: 50%; top: calc(50% + 19px); translate: -50% 0; font-size: 9px; }
+    .sc-flow-legend { font-size: 11px; }
+}
+
+
+/* ===== Mobile lead card (lc-): small bottom slide-up instead of a full-screen popup ===== */
+.lc { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 9998; display: flex; align-items: stretch;
+    border-radius: 18px; background: #FFF9F0; color: #221A10; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 106, 0, .25);
+    transform: translateY(140%); transition: transform .5s cubic-bezier(.16, 1, .3, 1); overflow: hidden; }
+.lc[hidden] { display: none; }
+.lc.is-in { transform: none; }
+.lc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #FF6A00, #FF3D81, #FFB020); }
+.lc-main { flex: 1; display: flex; align-items: center; gap: 12px; padding: 14px 6px 14px 14px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.lc-ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #FF8A1A, #F43F5E); box-shadow: 0 8px 18px -8px rgba(244, 63, 94, .8); }
+.lc-ic svg { width: 19px; height: 19px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lc-txt { display: grid; gap: 2px; min-width: 0; }
+.lc-txt b { font-size: 15px; font-weight: 800; line-height: 1.2; }
+.lc-txt small { font-size: 12.5px; color: #7A6A5C; }
+.lc-go { margin-left: auto; font-size: 20px; font-weight: 800; color: #FF6A00; animation: lcNudge 1.6s ease-in-out infinite; }
+@keyframes lcNudge { 50% { transform: translateX(4px); } }
+.lc-x { flex: none; width: 44px; border: 0; border-left: 1px solid rgba(34, 26, 16, .08); background: none; font-size: 22px; color: #8A7A6C; cursor: pointer; }
+body.ld-open .lc { display: none; }
+@media (prefers-reduced-motion: reduce) { .lc { transition: none; } .lc-go { animation: none; } }
+
+/* while the lead card is up: hide the app bar, lift the floating buttons above the card */
+body.lc-on .get-bar { display: none !important; }
+body.lc-on .whatsapp-float { bottom: 98px; transition: bottom .4s; }
+body.lc-on .go-top { bottom: 168px; }
+
+
+/* ===== Navbar logo: extra sparkles + motion (header only, .bm wrapper) ===== */
+.bm { position: relative; display: grid; place-items: center; flex-shrink: 0; isolation: isolate; }
+.bm > .brand-mark { position: relative; z-index: 2; animation: bmFloat 4.2s ease-in-out infinite; }
+@keyframes bmFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2px; } }
+/* fiery halo that breathes and turns */
+.bm-halo { position: absolute; inset: -6px; z-index: 0; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(from 0deg, rgba(255, 106, 0, .0), rgba(255, 140, 30, .55), rgba(255, 61, 0, .0), rgba(255, 190, 60, .5), rgba(255, 106, 0, .0));
+    filter: blur(7px); animation: bmSpin 5s linear infinite, bmBreathe 2.6s ease-in-out infinite; }
+@keyframes bmSpin { to { rotate: 360deg; } }
+@keyframes bmBreathe { 0%, 100% { opacity: .55; scale: .92; } 50% { opacity: 1; scale: 1.08; } }
+/* thin dashed ring */
+.bm-ring { position: absolute; inset: -5px; z-index: 1; border-radius: 50%; pointer-events: none; border: 1px dashed rgba(255, 170, 70, .45); animation: bmSpin 12s linear infinite reverse; }
+/* two comets circling the mark */
+.bm-orbit { position: absolute; inset: -7px; z-index: 3; border-radius: 50%; pointer-events: none; animation: bmSpin 3.2s linear infinite; }
+.bm-orbit.o2 { inset: -3px; animation-duration: 4.6s; animation-direction: reverse; }
+.bm-orbit i { position: absolute; left: 50%; top: -2px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #FFF6DA;
+    box-shadow: 0 0 6px 2px #FFB020, 0 0 12px 4px rgba(255, 90, 0, .7); }
+.bm-orbit i::after { content: ""; position: absolute; right: 2px; top: 1px; width: 14px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(255, 170, 60, .8)); }
+.bm-orbit.o2 i { width: 3px; height: 3px; box-shadow: 0 0 5px 2px #FF7A18, 0 0 10px 3px rgba(255, 40, 0, .6); }
+.bm-orbit.o2 i::after { left: 2px; right: auto; background: linear-gradient(270deg, transparent, rgba(255, 120, 40, .8)); }
+/* twinkling 4-point stars around the logo, slowly drifting round */
+.bm-stars { position: absolute; inset: 0; z-index: 3; pointer-events: none; animation: bmSpin 18s linear infinite; }
+.bm-stars i { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; opacity: 0;
+    transform: rotate(var(--a)) translateY(calc(-34px * var(--r))) scale(var(--z));
+    background: radial-gradient(circle, #fff 0 18%, transparent 22%), linear-gradient(0deg, transparent 42%, #FFE7B0 50%, transparent 58%), linear-gradient(90deg, transparent 42%, #FFE7B0 50%, transparent 58%);
+    filter: drop-shadow(0 0 3px #FFB020) drop-shadow(0 0 6px rgba(255, 106, 0, .8));
+    animation: bmTwinkle 2.4s var(--d) ease-in-out infinite; }
+@keyframes bmTwinkle { 0%, 100% { opacity: 0; scale: .2; rotate: 0deg; } 45% { opacity: 1; scale: 1; rotate: 45deg; } 60% { opacity: .9; } }
+/* embers rising off the logo */
+.bm-embers { position: absolute; inset: -4px; z-index: 1; pointer-events: none; }
+.bm-embers i { position: absolute; left: var(--x); bottom: 10%; width: 3px; height: 3px; border-radius: 50%; background: #FFC46A; box-shadow: 0 0 6px 2px rgba(255, 106, 0, .8); opacity: 0; animation: bmEmber 3.4s var(--d) ease-out infinite; }
+@keyframes bmEmber { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -38px) scale(.3); } }
+/* hover: everything speeds up and the stars burst outward */
+.brand:hover .bm-halo { animation-duration: 1.6s, 1.2s; }
+.brand:hover .bm-orbit { animation-duration: 1.4s; }
+.brand:hover .bm-stars i { animation-duration: 1s; transform: rotate(var(--a)) translateY(calc(-44px * var(--r))) scale(calc(var(--z) * 1.3)); transition: transform .4s var(--ease-spring); }
+@media (max-width: 600px) { .bm-stars i { transform: rotate(var(--a)) translateY(calc(-29px * var(--r))) scale(calc(var(--z) * .85)); } .bm-orbit { inset: -5px; } }
+@media (prefers-reduced-motion: reduce) { .bm *, .bm > .brand-mark { animation: none !important; } .bm-stars, .bm-embers, .bm-orbit { display: none; } }
+
+
+/* INTRO v4 (light): no bomb blast, no sparkles; mark + letters animation only, tuned for phones */
+.fyi-blast, .fyi-burst-rays, .fyi-flash, .fyi-shock, .fym-orbit, .fym-hit, .fym-sweep, .fyi-shine, .fyi-fx { display: none !important; }
+.fyi-l::after { display: none; }
+.fyi.go .fyi-scene { animation: none; }
+.fym-p img.fym-face { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(0); opacity: 0; }
+.fyi.go .fym-p img.fym-face { animation: fymFade .3s calc(.3s + var(--d)) ease-out forwards; }
+.fyi-l img { filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .8)); }
+@media (max-width: 700px) {
+    .fym-p svg:nth-child(even) { display: none; }          /* half the depth layers */
+    .fyi-mark3d { --step: 1.8px; }
+    .fym-face { filter: none !important; }
+    .fym-ring.glow, .fyi-halo { display: none; }
+    .fyi-l img { filter: none; }
+    .fyi-tagrow img { filter: none; }
+}

@@ -349,7 +349,15 @@ function initHeroVideo() {
             }, { once: true });
             video.load(); update();
         }, 400);
-        if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+        // Wait for page load AND for the intro to finish, so the phone is not downloading video during the animation.
+        const afterIntro = (fn) => {
+            const root = document.documentElement;
+            if (!root.classList.contains('fy-intro')) return fn();
+            const mo = new MutationObserver(() => { if (!root.classList.contains('fy-intro')) { mo.disconnect(); fn(); } });
+            mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+        };
+        const kick = () => afterIntro(start);
+        if (document.readyState === 'complete') kick(); else window.addEventListener('load', kick, { once: true });
     }
 
     function update() {
@@ -1589,7 +1597,7 @@ const LEAD_SHEET_URL = '';
         if (src !== 'auto' || window.innerWidth > 640) setTimeout(() => form.name.focus(), 350);
         const s = store.get();
         if (!s) store.set('shown');
-        else if (s === 'shown' && src === 'auto-end') store.set('shown2');
+        
     };
     const close = () => {
         pop.hidden = true; document.body.classList.remove('ld-open');
@@ -1607,19 +1615,47 @@ const LEAD_SHEET_URL = '';
         open('demo-button');
     }, true);
 
-    // Auto-open only near the end of the homepage (90% scroll), once per visit; never on security / legal pages
-    if (store.get() !== 'done' && !document.body.classList.contains('is-subpage')) {
+    /* Auto prompt (homepage only). Shows when the visitor has understood Fytsi:
+       they scrolled past the Features section (#why) AND spent 20s+ on the page.
+       Desktop: the popup. Phones: a small card slides up from the bottom; tapping it opens the form.
+       Rules: once per visit; never after submitting or after tapping a "Book demo" button;
+       if closed, wait 3 days before auto-showing again. */
+    const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+                 set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+    const CLOSED = 'fytsiLeadClosed', DAYS3 = 3 * 864e5;
+    const closedRecently = () => { try { return Date.now() - (+localStorage.getItem(CLOSED) || 0) < DAYS3; } catch (e) { return false; } };
+    const markClosed = () => { try { localStorage.setItem(CLOSED, String(Date.now())); } catch (e) {} };
+    const card = document.getElementById('leadCard');
+    const hideCard = () => { if (card && !card.hidden) { card.classList.remove('is-in'); document.body.classList.remove('lc-on'); setTimeout(() => { card.hidden = true; }, 400); } };
+
+    // closing the popup (or the card) counts as "not now"
+    pop.addEventListener('click', e => { if (e.target.closest('[data-ld-close]') && source !== 'demo-button') markClosed(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden && source !== 'demo-button') markClosed(); });
+    document.addEventListener('click', e => { const a = e.target.closest('a[href*="wa.me"]'); if (a && /demo/i.test(a.textContent)) { ss.set('fyLeadAuto', 'skip'); hideCard(); } }, true);
+    if (card) {
+        card.querySelector('[data-lc-open]').addEventListener('click', () => { hideCard(); open('auto-card'); });
+        card.querySelector('[data-lc-close]').addEventListener('click', () => { hideCard(); markClosed(); });
+    }
+
+    const features = document.getElementById('why');
+    if (features && store.get() !== 'done' && !document.body.classList.contains('is-subpage') && !ss.get('fyLeadAuto') && !closedRecently()) {
+        const start = Date.now();
+        let readFeatures = false, fired = false, timer = 0;
+        const tryShow = () => {
+            if (fired || !readFeatures || Date.now() - start < 20000) return;
+            if (store.get() === 'done' || ss.get('fyLeadAuto') || !pop.hidden) return;
+            fired = true; ss.set('fyLeadAuto', 'shown');
+            window.removeEventListener('scroll', onScroll); clearInterval(timer);
+            if (window.innerWidth <= 640 && card) { card.hidden = false; document.body.classList.add('lc-on'); requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('is-in'))); }
+            else open('auto');
+        };
         const onScroll = () => {
-            if (!pop.hidden) return;
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            const pct = max > 0 ? window.scrollY / max : 0;
-            if (store.get() === 'done') return window.removeEventListener('scroll', onScroll);
-            if (pct >= 0.9) {
-                window.removeEventListener('scroll', onScroll);
-                open('auto-end');
-            }
+            if (!readFeatures && features.getBoundingClientRect().bottom < window.innerHeight * 0.55) readFeatures = true;
+            tryShow();
         };
         window.addEventListener('scroll', onScroll, { passive: true });
+        timer = setInterval(tryShow, 1000); // fires once 20s pass if they already scrolled past Features
+        onScroll();
     }
 
     form.phone.addEventListener('input', () => { form.phone.value = form.phone.value.replace(/\D/g, '').slice(0, 10); });
