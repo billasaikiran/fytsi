@@ -76,7 +76,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css?v=202612040010">
-    <link rel="stylesheet" href="redesign.css?v=202612042900">
+    <link rel="stylesheet" href="redesign.css?v=202612043000">
     <link rel="icon" type="image/svg+xml" href="images/fytsi-mark.svg">
     <script>try{if(!sessionStorage.getItem('fyIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fy-intro');['images/intro-l0.webp','images/intro-l1.webp','images/intro-l2.webp','images/intro-l3.webp','images/intro-l4.webp','images/intro-tag.webp'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=h;document.head.appendChild(l)})}}catch(e){}</script>
 </head>
@@ -252,7 +252,8 @@
         function leave(fast) {
             if (leaving || done) return; leaving = true;
             timers.forEach(clearTimeout);
-            try { dissolve(fast ? 750 : 1500); } catch (err) { el.classList.add('is-out'); setTimeout(cleanup, 800); }
+            // clean, sharp fade-out (no blur / melt effect)
+            el.classList.add('is-out'); setTimeout(cleanup, fast ? 450 : 800);
         }
         var markImg = null;
         function prepMark() {
@@ -351,7 +352,6 @@
         function go() {
             if (started || leaving) return; started = true;
             el.classList.add('go');
-            prepMark();
             later(function () { el.classList.add('pre-out'); }, 3700);
             later(function () { leave(false); }, 4000);
         }
@@ -1703,7 +1703,7 @@
     <!-- Scripts: GSAP (animations) first, then our script -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script defer src="script.js?v=202612042900"></script>
+    <script defer src="script.js?v=202612043000"></script>
 </body>
 
 </html>

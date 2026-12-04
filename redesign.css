@@ -3782,3 +3782,6 @@ html { -webkit-text-size-adjust: 100%; -moz-text-size-adjust: 100%; text-size-ad
 @media (max-width: 900px) { .ft-top { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; } }
 @media (max-width: 600px) { .ft-top { grid-template-columns: 1fr 1fr; gap: 28px 18px; } .ft-top > :last-child { grid-column: auto; } }
 .ft-soon { white-space: nowrap; }
+
+/* intro exit: plain sharp fade, quicker when skipped */
+.fyi.is-out { filter: none !important; transform: none !important; transition: opacity .7s ease; }
