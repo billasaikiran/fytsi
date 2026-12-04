@@ -2312,7 +2312,7 @@ body { overflow-x: clip; }
     .gx-stack { display: block; height: 580px; overflow-y: auto; padding: 0 24px; margin: 0 -24px; scrollbar-width: none; }
     .gx-card { top: calc(var(--i) * 12px); margin-bottom: 40px; }
     .gx-card:last-child { margin-bottom: 0; }
-    .gx-note::before { content: 'Scroll on the cards to see all six. '; font-weight: 700; }
+    .gx-note::before { content: 'Scroll on the cards to see all ten. '; font-weight: 700; }
 }
 
 /* ---------- Transformation cards: deep night background, moving colour glows, entry animations ---------- */
@@ -2389,10 +2389,10 @@ body { overflow-x: clip; }
 /* ---------- Transformation on phones: one compact "story" card at a time (swipe, tap a bar, or let it play) ---------- */
 .gx-bars { display: none; }
 @media (max-width: 640px) {
-    .gx-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 4px; }
+    .gx-bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin-bottom: 4px; }
     .gx-bars button { height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-    .gx-bars button::before { content: ''; display: block; height: 5px; border-radius: 99px; background: rgba(23, 18, 31, .16); }
-    .gx-bars i { display: block; width: 0; height: 5px; margin-top: -5px; border-radius: 99px; background: linear-gradient(90deg, #FF6A00, #E0246E, #5B34E6); }
+    .gx-bars button::before { content: ''; display: block; height: 4px; border-radius: 99px; background: rgba(23, 18, 31, .16); }
+    .gx-bars i { display: block; width: 0; height: 4px; margin-top: -4px; border-radius: 99px; background: linear-gradient(90deg, #FF6A00, #E0246E, #5B34E6); }
     .gx-bars .is-done i, .gx-bars .is-on i { width: 100%; }
     .gx-bars.is-playing .is-on i { animation: gxBar 5s linear both; }
     .gx-bars.is-held .is-on i { animation-play-state: paused; }
@@ -2416,7 +2416,7 @@ body { overflow-x: clip; }
     .gx-stack .gx-points { gap: 12px; }
     .gx-stack .gx-points li { font-size: 13.5px; }
     .gx-stack .gx-points svg { width: 18px; height: 18px; padding: 3px; }
-    .gx-note::before { content: 'Swipe to see all six. '; font-weight: 700; }
+    .gx-note::before { content: 'Swipe to see all ten. '; font-weight: 700; }
 }
 @keyframes gxBar { from { width: 0; } to { width: 100%; } }
 
