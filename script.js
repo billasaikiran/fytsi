@@ -1606,12 +1606,16 @@ const LEAD_SHEET_URL = '';
     pop.addEventListener('click', e => { if (e.target.closest('[data-ld-close]')) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
 
-    // "Book a free demo" links open the form first (until the visitor has submitted once)
+    // Every demo / plan button opens the form, on desktop and phones, every time.
+    // Only real WhatsApp buttons go straight to WhatsApp: the floating WhatsApp icon, "WhatsApp us",
+    // the shop "Notify me" links, and "Chat now on WhatsApp" inside the form.
+    const DIRECT_WA = '.whatsapp-float, .shp-btn, .shp-foot a, .ld-wa, [data-wa-direct]';
     document.addEventListener('click', e => {
         const a = e.target.closest('a[href*="wa.me"]');
-        if (!a || pop.contains(a) || a.classList.contains('whatsapp-float') || store.get() === 'done') return;
-        if (!/demo/i.test(a.textContent + ' ' + decodeURIComponent(a.href))) return;
+        if (!a || pop.contains(a) || a.matches(DIRECT_WA)) return;
+        if (/^\s*whatsapp us\s*$/i.test(a.textContent)) return;
         e.preventDefault();
+        if (!done.hidden) { done.hidden = true; wrap.hidden = false; form.reset(); }   // fresh form if they submitted before
         open('demo-button');
     }, true);
 
