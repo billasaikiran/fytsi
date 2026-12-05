@@ -793,11 +793,11 @@
 .gx-btn.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .7); }
 
 /* short desktop screens and tablets: cards scroll normally so nothing is cut off */
-@media (max-width: 900px), (max-height: 700px) {
+@media (max-width: 767px), (max-height: 700px) {
     .gx-card { position: relative; top: auto; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 767px) {
     .gx-card { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding: 26px; }
     .gx-card .gx-visual, .gx-card:nth-child(even) .gx-visual { order: -1; min-height: 0; aspect-ratio: 4 / 3; margin-bottom: 30px; }
     .gx-widget, .gx-card:nth-child(even) .gx-widget { left: auto; right: 10px; bottom: -34px; }
@@ -828,7 +828,7 @@
 
 /* Desktop: the cards have their own scroll box. Scrolling on the cards flips through them;
    scrolling beside them moves the page straight to the next / previous section. */
-@media (min-width: 901px) and (min-height: 701px) {
+@media (min-width: 768px) and (min-height: 701px) {
     .gx-stack { display: block; height: 580px; overflow-y: auto; padding: 0 24px; margin: 0 -24px; scrollbar-width: none; }
     .gx-card { top: calc(var(--i) * 12px); margin-bottom: 40px; }
     .gx-card:last-child { margin-bottom: 0; }
