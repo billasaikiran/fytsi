@@ -3,3 +3,6 @@
 memory-bank/
 CLAUDE.md
 .DS_Store
+node_modules/
+.next/
+out/

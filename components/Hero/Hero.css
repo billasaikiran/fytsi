@@ -1,0 +1,238 @@
+/* Hero (video + moving feature strip) — styles */
+
+@keyframes hxRise { from { opacity: 0; transform: translateY(34px); filter: blur(6px); } }
+
+@keyframes hxWord { from { transform: translateY(110%) rotate(4deg); } }
+
+@keyframes hxLine { from { transform: scaleX(0); } }
+
+@keyframes hxPop { from { opacity: 0; transform: scale(.4) rotate(-12deg); } }
+
+/* ---------- 4. HERO (background gym video, prefix hx-) ---------- */
+.hx { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: 72px; padding-bottom: 0; color: #fff; background: #0E0A08; }
+
+/* Full-screen video behind the text; the dark overlay keeps the text readable */
+.hx-video, .hx-overlay { position: absolute; inset: 0; }
+
+/* Black & white video: grayscale + a little extra contrast for a premium, cinematic look.
+   To go back to colour, delete the "filter" line. */
+.hx-video { z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12) brightness(.95); }
+
+/* A soft shadow keeps white text readable now that the overlay is lighter */
+.hx-inner { text-shadow: 0 2px 18px rgba(0, 0, 0, .45); }
+
+.hx-overlay {
+    z-index: -1;
+    background:
+        /* dark only behind the text on the left, video fully clear on the right */
+        linear-gradient(90deg, rgba(10, 8, 6, .8) 0%, rgba(10, 8, 6, .55) 40%, rgba(10, 8, 6, 0) 70%),
+        /* soft fade at the bottom behind the three cards */
+        linear-gradient(0deg, rgba(10, 8, 6, .75) 0%, rgba(10, 8, 6, 0) 32%);
+}
+
+/* Headline block */
+.hx-inner { flex: 1; width: 100%; max-width: 1160px; margin: 0 auto; padding: 56px 40px 40px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+
+.hx-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
+
+.hx-eyebrow::before { content: ''; width: 36px; height: 2px; background: var(--accent1); flex-shrink: 0; }
+
+.hx-title { max-width: 780px; margin-bottom: 18px; font-family: var(--ff-body); font-weight: 800; font-size: clamp(38px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+
+.hx-tagline { margin-bottom: 18px; font-size: clamp(17px, 2vw, 22px); font-weight: 600; color: var(--accent2); }
+
+.hx-sub { max-width: 600px; margin-bottom: 32px; font-size: clamp(16px, 1.6vw, 18px); line-height: 1.7; font-weight: 400; color: rgba(255, 255, 255, .82); text-wrap: pretty; }
+
+.hx-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hx-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px; border-radius: 10px; border: 1px solid transparent; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .25s, border-color .25s, transform .25s, box-shadow .25s; }
+
+.hx-btn-primary { color: #fff; background: var(--accent1); box-shadow: 0 10px 24px -10px rgba(255, 106, 0, .7); }
+
+.hx-btn-primary:hover { background: #FF7A1A; transform: translateY(-2px); }
+
+.hx-btn-ghost { color: #fff; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .4); backdrop-filter: blur(6px); }
+
+.hx-btn-ghost:hover { background: rgba(255, 255, 255, .16); border-color: #fff; }
+
+.hx-trust { margin-top: 18px; font-size: 13.5px; color: rgba(255, 255, 255, .66); }
+
+/* Bottom strip: three key points + video pause button */
+.hx-bottom { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 40px 28px; }
+
+.hx-proof { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0 0 22px; }
+
+.hx-card { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(14, 10, 8, .55); backdrop-filter: blur(14px); transition: transform .35s var(--ease-out-expo), border-color .35s, background .35s, box-shadow .35s; }
+
+.hx-card:hover { transform: translateY(-5px); border-color: rgba(255, 154, 61, .55); background: rgba(14, 10, 8, .7); box-shadow: 0 18px 34px -18px rgba(255, 106, 0, .55); }
+
+.hx-card:hover .hx-ico { background: var(--accent1); color: #fff; border-color: var(--accent1); }
+
+.hx-ico { transition: background .3s, color .3s, border-color .3s; width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; color: var(--accent2); border: 1px solid rgba(255, 154, 61, .4); background: rgba(255, 106, 0, .1); }
+
+.hx-ico svg { width: 20px; height: 20px; }
+
+.hx-proof h2 { margin-bottom: 2px; font-size: 15px; font-weight: 600; line-height: 1.3; color: #fff; }
+
+.hx-proof p { font-size: 13.5px; line-height: 1.5; font-weight: 400; color: rgba(255, 255, 255, .68); }
+
+.hx-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .12); }
+
+.hx-stores { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.hx-controls { display: flex; align-items: center; gap: 14px; }
+
+.hx-toggle { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; transition: background .25s; }
+
+.hx-toggle:hover { background: rgba(255, 255, 255, .2); }
+
+.hx-toggle svg { width: 14px; height: 14px; fill: currentColor; }
+
+.hx-toggle .i-play, .hx.is-paused .hx-toggle .i-pause { display: none; }
+
+.hx.is-paused .hx-toggle .i-play { display: block; }
+
+.hx-controls[hidden] { display: none; }
+
+.hx-toggle-label { font-size: 12.5px; color: rgba(255, 255, 255, .6); }
+
+/* Entrance animations (fill-mode "backwards" so hover effects still work afterwards) */
+.hx-in { animation: hxRise .9s var(--ease-out-expo) backwards; animation-delay: var(--d, 0s); }
+
+.hx-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .14em; margin-bottom: -.14em; }
+
+.hx-w > span { display: inline-block; animation: hxWord .95s var(--ease-out-expo) backwards; animation-delay: calc(.3s + var(--i, 0) * .09s); }
+
+.hx-eyebrow::before { transform-origin: left; animation: hxLine .9s var(--ease-out-expo) .1s backwards; }
+
+.hx-btn-primary { animation: hxPulse 3s ease-out 2.6s infinite; }
+
+.hx-card .hx-ico { animation: hxPop .7s var(--ease-spring) backwards; animation-delay: calc(var(--d, 0s) + .35s); }
+
+@media (max-width: 860px) {
+    .hx-inner, .hx-bottom { padding-left: 24px; padding-right: 24px; }
+    .hx-proof { grid-template-columns: 1fr; gap: 12px; }
+}
+
+@media (max-width: 560px) {
+    .hx { padding-top: 62px; padding-bottom: 0; }
+    .hx-overlay { background: linear-gradient(180deg, rgba(10, 8, 6, .5), rgba(10, 8, 6, .4) 50%, rgba(10, 8, 6, .85)); }
+    .hx-inner { padding-top: 40px; }
+    .hx-eyebrow { font-size: 10.5px; letter-spacing: .12em; }
+    .hx-eyebrow::before { width: 22px; }
+    .hx-btn { width: 100%; }
+    .hx-foot { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hx-btn-primary { animation: none; }
+}
+
+/* ---------- 4b. HERO MOVING FEATURE STRIP (prefix hx-marquee / hx-pill) ----------
+   Dark glass strip at the bottom of the video hero, same colours as the hero:
+   white text, glass pills, Fytsi orange for icons and one accent pill. */
+.hx-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    background: rgba(10, 8, 6, .55);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    /* pills fade in/out softly at the left and right edges */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.hx-marquee-track {
+    list-style: none;
+    display: flex;
+    width: max-content;
+    animation: hxMarquee var(--hx-marquee-speed, 40s) linear infinite;
+    will-change: transform;
+}
+
+/* Stops moving on hover, and when the visitor presses the hero pause button */
+.hx-marquee:hover .hx-marquee-track,
+.hx.is-paused .hx-marquee-track { animation-play-state: paused; }
+
+.hx-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 14px; /* margin (not gap) keeps the loop seamless */
+    padding: 9px 20px 9px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .05);
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    cursor: default;
+    transition: border-color .3s, background .3s, transform .3s var(--ease-out-expo);
+}
+
+.hx-pill:hover { border-color: rgba(255, 154, 61, .6); background: rgba(255, 106, 0, .12); transform: translateY(-2px); }
+
+.hx-pill-ico {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--accent2);
+    border: 1px solid rgba(255, 154, 61, .35);
+    background: rgba(255, 106, 0, .14);
+}
+
+.hx-pill-ico svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* One solid orange pill to draw the eye */
+.hx-pill.is-accent { border-color: var(--accent1); background: var(--accent1); }
+
+.hx-pill.is-accent:hover { background: #FF7A1A; }
+
+.hx-pill.is-accent .hx-pill-ico { color: #fff; border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .18); }
+
+/* Slightly tighter hero spacing so the strip fits on the first screen */
+.hx-inner { padding-top: 36px; padding-bottom: 24px; }
+
+.hx-bottom { padding-bottom: 18px; }
+
+.hx-proof { padding-bottom: 16px; }
+
+.hx-foot { padding-top: 14px; }
+
+@media (max-width: 560px) {
+    .hx-marquee { padding: 14px 0; }
+    .hx-pill { margin-right: 10px; padding: 7px 16px 7px 7px; font-size: 13.5px; }
+    .hx-pill-ico { width: 26px; height: 26px; }
+    .hx-pill-ico svg { width: 13px; height: 13px; }
+}
+
+/* Visitors who turn off motion: no animation, they can swipe the strip instead */
+@media (prefers-reduced-motion: reduce) {
+    .hx-marquee { overflow-x: auto; }
+    .hx-marquee-track { animation: none; }
+}
+
+/* Phones & tablets: no video toggle, and the hero is only as tall as its content */
+@media (max-width: 1020px) {
+    .hx { min-height: 0; }
+    .hx-bottom { display: none; }
+    .hx-inner { flex: none; padding-top: 32px; padding-bottom: 28px; }
+}
+
+/* Hero video: full colour with a warm, cinematic grade (style.css made it greyscale) */
+.hx-video { filter: saturate(1.25) contrast(1.1) brightness(.92); }
+
+.hx-overlay {
+    background:
+        radial-gradient(900px 500px at 85% 30%, rgba(255, 106, 0, .22), transparent 60%),
+        linear-gradient(90deg, rgba(10, 8, 6, .82) 0%, rgba(10, 8, 6, .5) 42%, rgba(10, 8, 6, .05) 72%),
+        linear-gradient(0deg, rgba(10, 8, 6, .8) 0%, rgba(10, 8, 6, 0) 34%);
+}

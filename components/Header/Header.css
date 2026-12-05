@@ -1,0 +1,211 @@
+/* Header & navigation — styles */
+
+@keyframes gradShift { 0%, 100% { background-position: 0 50%; } 50% { background-position: 100% 50%; } }
+
+@keyframes navRing { 0%, 70%, 100% { rotate: 0deg; } 74% { rotate: -14deg; } 78% { rotate: 12deg; } 82% { rotate: -10deg; } 86% { rotate: 8deg; } 90% { rotate: 0deg; } }
+
+/* ---------- 2. REVEAL-ON-SCROLL HELPERS (class "in-view" is added by script.js) ---------- */
+.scroll-progress {
+    position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 9999;
+    background: var(--grad-rainbow); background-size: 300% 100%;
+    animation: flow 6s linear infinite; transition: width .08s linear;
+}
+
+/* ---------- 3. HEADER & NAV (fixed at the top) ---------- */
+.header {
+    position: fixed; top: 0; width: 100%; z-index: 200;
+    background: rgba(32, 24, 17, .94); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    transition: background .3s, box-shadow .3s;
+}
+
+.header.scrolled { background: rgba(21, 16, 11, .98); box-shadow: 0 12px 30px -15px rgba(0, 0, 0, .45); }
+
+nav { max-width: 1160px; margin: 0 auto; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; }
+
+@media (max-width: 760px) {
+    nav { padding: 15px 24px; }
+}
+
+@media (max-width: 560px) {
+    nav { padding: 13px 18px; }
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.brand-badge { width: 34px; height: 34px; border-radius: 9px; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, .15); transition: transform .3s var(--ease-spring); }
+
+.brand:hover .brand-badge { transform: rotate(-8deg) scale(1.12); }
+
+.brand-text { font-family: var(--ff-display); font-weight: 400; font-size: 19px; letter-spacing: .02em; color: #FBF7EF; }
+
+.brand-spaced { letter-spacing: .32em; margin-right: -.32em; font-weight: 500; }
+
+.brand-y { color: var(--accent1); }
+
+.nav-links { display: flex; gap: 30px; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; }
+
+.nav-links a { position: relative; padding-bottom: 4px; color: rgba(251, 247, 239, .72); transition: color .3s; }
+
+.nav-links a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--grad-brand); transition: right .3s var(--ease-out-expo); }
+
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+
+.nav-links a:hover::after, .nav-links a.active::after { right: 0; }
+
+@media (max-width: 960px) {
+    .nav-links { display: none; }
+}
+
+.nav-right { display: flex; align-items: center; gap: 14px; }
+
+.nav-cta {
+    border: 0; color: #fff; font-weight: 700; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
+    padding: 11px 22px; border-radius: 999px; cursor: pointer;
+    background: var(--grad-brand); background-size: 200% 100%; animation: gradShift 4s ease infinite;
+    transition: transform .3s var(--ease-spring);
+}
+
+.nav-cta:hover { transform: translateY(-2px) scale(1.04); }
+
+@media (max-width: 560px) {
+    .nav-cta { display: none; }
+}
+
+/* Hamburger (visible below 960px) */
+.menu-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+
+.menu-toggle span { width: 22px; height: 2px; background: #FBF7EF; display: block; transition: transform .3s, opacity .3s; }
+
+@media (max-width: 960px) {
+    .menu-toggle { display: flex; }
+}
+
+.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+
+.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu { display: none; flex-direction: column; background: #201811; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+
+.mobile-menu.open { display: flex; animation: fadeUpIn .3s ease forwards; }
+
+.mobile-menu a { padding: 16px 24px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: rgba(251, 247, 239, .8); }
+
+.mobile-menu a.mobile-highlight { color: var(--accent2); font-weight: 700; }
+
+/* ---------- 1. HEADER, LOGO & NAV ---------- */
+.header {
+    background: linear-gradient(180deg, rgba(7, 7, 10, .78), rgba(7, 7, 10, .55));
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, rgba(255, 106, 0, .55), rgba(225, 29, 72, .45), transparent) 1;
+}
+
+.header.scrolled { background: rgba(7, 7, 10, .93); box-shadow: 0 14px 40px -18px rgba(0, 0, 0, .8); }
+
+nav { padding: 14px 40px; }
+
+.brand { gap: 11px; }
+
+.brand-mark { width: 50px; height: 50px; flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(255, 106, 0, .45)); transition: transform .45s var(--ease-spring), filter .3s; }
+
+.brand:hover .brand-mark { transform: rotate(-10deg) scale(1.1); filter: drop-shadow(0 8px 20px rgba(255, 106, 0, .75)); }
+
+.brand-word { font-family: var(--ff-head); font-weight: 900; font-style: italic; font-size: 21px; letter-spacing: .14em; color: #fff; line-height: 1; }
+
+.brand-word .brand-y { background: var(--grad-fire); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+.nav-links { gap: 28px; font-weight: 500; }
+
+.nav-links a { color: rgba(255, 255, 255, .7); }
+
+.nav-links a::after { background: var(--grad-fire); }
+
+.nav-demo {
+    position: relative; display: inline-flex; align-items: center; gap: 8px; overflow: hidden;
+    padding: 11px 20px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 12.5px; letter-spacing: .04em;
+    background: var(--grad-fire); background-size: 180% 100%;
+    box-shadow: 0 10px 26px -10px rgba(255, 106, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .35);
+    transition: transform .3s var(--ease-spring), box-shadow .3s, background-position .5s;
+}
+
+.nav-demo svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.nav-demo::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-20deg); animation: navShine 3.6s ease-in-out infinite; }
+
+.nav-demo:hover { transform: translateY(-2px) scale(1.03); background-position: 100% 0; box-shadow: 0 16px 34px -10px rgba(225, 29, 72, .9); }
+
+@media (max-width: 1100px) {
+    .nav-links { gap: 20px; font-size: 11.5px; }
+}
+
+@media (max-width: 560px) {
+    .nav-demo span { display: none; }
+    .nav-demo { padding: 10px 12px; }
+    nav { padding: 12px 18px; }
+}
+
+.mobile-menu { background: rgba(7, 7, 10, .97); }
+
+.mobile-menu a.mobile-highlight { color: var(--fire-2); }
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-demo::after { animation: none !important; }
+}
+
+/* ---------- Brand: "Forged Fire" logo with FYTSI lettering and tagline ---------- */
+.brand-mark { width: 54px; height: 54px; }
+
+.brand-lock { display: block; width: 112px; flex-shrink: 0; }
+
+.brand-lock svg { display: block; width: 100%; height: auto; }
+
+.brand-lock em { display: block; margin-top: 5px; font-style: italic; font-weight: 800; font-size: 7.6px; line-height: 1; letter-spacing: .46em; white-space: nowrap; color: #D9D2D0; }
+
+@media (max-width: 600px) {
+    .brand { gap: 8px; }
+    .brand-mark { width: 46px; height: 46px; }
+    .brand-lock { width: 96px; }
+    .brand-lock em { font-size: 6.5px; }
+}
+
+/* Slimmer navbar */
+.header nav { box-sizing: border-box; height: 70px; padding-top: 0; padding-bottom: 0; }
+
+.brand-mark { width: 48px; height: 48px; }
+
+@media (max-width: 600px) {
+    .brand-mark { width: 42px; height: 42px; }
+}
+
+/* Wordmark: FYTSI + FIT YOURSELF with side dashes (drawn in #fy-word) */
+.brand-lock { width: 138px; }
+
+.brand-lock svg { overflow: visible; }
+
+@media (max-width: 600px) {
+    .brand-lock { width: 112px; }
+}
+
+.brand-lock svg { transition: filter .4s, translate .4s; }
+
+.brand:hover .brand-lock svg { filter: drop-shadow(0 0 12px rgba(255, 140, 40, .55)); translate: 0 -1px; }
+
+/* Navbar demo button: phone icon with a gentle ring */
+.nav-phone { transform-origin: 50% 50%; animation: navRing 3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-phone { animation: none; }
+}
+
+/* ===== Sub-pages: security.html, privacy-policy.html (lg-) ===== */
+.is-subpage .header { background: rgba(14, 11, 16, .96); }
+
+/* call button in the mobile header: always a perfect circle */
+@media (max-width: 560px) {
+    .nav-demo { width: 40px; height: 40px; min-width: 40px; flex: 0 0 40px; padding: 0; justify-content: center; gap: 0; aspect-ratio: 1; border-radius: 50%; }
+    .nav-demo svg { width: 17px; height: 17px; flex: none; }
+}

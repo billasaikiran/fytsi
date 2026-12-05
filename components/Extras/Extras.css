@@ -1,0 +1,319 @@
+/* Extras: mobile install bar, WhatsApp button, lead popup, toasts, back-to-top — styles */
+
+@keyframes barIn { from { transform: translateY(120%); } to { transform: none; } }
+
+@keyframes ldFade { from { opacity: 0; } }
+
+@keyframes ldUp { from { opacity: 0; transform: translateY(30px) scale(.96); } }
+
+@keyframes ldPop { from { transform: scale(0); } }
+
+@media (max-width: 640px) {
+    @keyframes ldSheet { from { transform: translateY(100%); } }
+}
+
+@keyframes ldIn { from { opacity: 0; transform: perspective(900px) translateY(40px) rotateX(10deg) scale(.94); } to { opacity: 1; transform: none; } }
+
+@keyframes ldFlow { to { background-position: 300% 0; } }
+
+@keyframes ldOrbs { from { background-position: 0 0; } to { background-position: 100% 100%; } }
+
+@keyframes ldRise { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+@keyframes ldDot { to { box-shadow: 0 0 0 9px rgba(255, 106, 0, 0); } }
+
+@keyframes ldShimmer { 0%, 55% { translate: -120% 0; } 85%, 100% { translate: 120% 0; } }
+
+@keyframes ldLine { to { transform: scaleX(1); } }
+
+@keyframes ldShake { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+
+@keyframes ldGlow { 0%, 100% { box-shadow: 0 10px 24px rgba(255, 106, 0, .3); } 50% { box-shadow: 0 14px 34px rgba(255, 61, 129, .45); } }
+
+@keyframes ldShine { 0%, 60% { translate: -150% 0; } 90%, 100% { translate: 300% 0; } }
+
+@keyframes ldRipple { from { transform: scale(1); opacity: .8; } to { transform: scale(2); opacity: 0; } }
+
+@keyframes ldSheetIn { from { transform: translateY(100%); } to { transform: none; } }
+
+@keyframes lcNudge { 50% { transform: translateX(4px); } }
+
+/* ---------- 16. FOOTER, MOBILE BAR, WHATSAPP, TOAST, CONFETTI ---------- */
+/* Sticky install bar (phones only) */
+.get-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 950; display: none; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 18px; background: rgba(21, 16, 11, .96); backdrop-filter: blur(12px); color: #fff; box-shadow: 0 18px 40px -10px rgba(0, 0, 0, .6); border: 1px solid rgba(255, 255, 255, .12); animation: barIn .5s var(--ease-spring) both; }
+
+.get-bar[hidden] { display: none !important; }
+
+.gb-text { flex: 1; line-height: 1.25; }
+
+.gb-text b { display: block; font-size: 13.5px; }
+
+.gb-text span { font-size: 11px; color: rgba(255, 255, 255, .65); }
+
+.gb-btn { padding: 10px 22px; border-radius: 999px; background: linear-gradient(135deg, #0F9D58, #00B8F0); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+
+.gb-close { background: none; border: 0; color: rgba(255, 255, 255, .6); font-size: 14px; cursor: pointer; padding: 6px; }
+
+@media (max-width: 760px) {
+    .get-bar { display: flex; }
+    body.has-bar .whatsapp-float { bottom: 92px; }
+}
+
+.whatsapp-float { position: fixed; right: 22px; bottom: 22px; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #25D366; color: #fff; z-index: 900; box-shadow: 0 14px 30px rgba(0, 0, 0, .2), 0 4px 12px rgba(37, 211, 102, .35); transition: transform .3s var(--ease-spring), bottom .3s; }
+
+.whatsapp-float::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; animation: ring 2.4s ease-out infinite; }
+
+.whatsapp-float:hover { transform: translateY(-4px) scale(1.08); }
+
+.whatsapp-float svg { width: 28px; height: 28px; fill: currentColor; }
+
+.toast-container { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; width: max-content; max-width: calc(100vw - 32px); }
+
+.toast-msg { background: #15100b; color: #FBF7EF; border: 1px solid rgba(255, 154, 61, .45); padding: 13px 22px; border-radius: 999px; font-size: 13px; font-weight: 500; box-shadow: 0 18px 36px -12px rgba(0, 0, 0, .45); animation: fadeUpIn .35s var(--ease-out-expo) forwards; }
+
+.confetti { position: fixed; z-index: 9998; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; }
+
+/* Hide the mobile "Get the app" bar text overlap on top of footer CTA */
+.whatsapp-float { z-index: 150; }
+
+/* Floating "back to top" button, above the WhatsApp button */
+.go-top { position: fixed; right: 28px; bottom: 92px; z-index: 899; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(255, 140, 60, .7); background: rgba(20, 14, 10, .82); color: #fff; cursor: pointer; box-shadow: 0 10px 24px -10px rgba(255, 106, 0, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .3s, visibility .3s, bottom .3s; }
+
+.go-top.is-on { opacity: 1; visibility: visible; transform: none; }
+
+.go-top:hover { background: #FF6A00; }
+
+.go-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 760px) {
+    body.has-bar .go-top { bottom: 162px; }
+}
+
+/* ===== Lead popup (Google Sheets) ===== */
+.ld { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; }
+
+.ld[hidden] { display: none; }
+
+.ld-back { position: absolute; inset: 0; background: rgba(20, 14, 9, .62); backdrop-filter: blur(4px); animation: ldFade .3s ease; }
+
+.ld-box { position: relative; width: 100%; max-width: 420px; max-height: calc(100vh - 32px); overflow-y: auto; background: #FFF9F0; color: #221A10; border-radius: 20px; padding: 30px 28px 24px; box-shadow: 0 30px 80px rgba(0,0,0,.35); border-top: 5px solid #FF6A00; animation: ldUp .4s cubic-bezier(.2,.9,.3,1.2); }
+
+.ld-x { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(34,26,16,.07); color: #221A10; font-size: 22px; line-height: 1; cursor: pointer; }
+
+.ld-x:hover { background: rgba(34,26,16,.14); }
+
+.ld-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #C24E00; background: #FFE8D6; padding: 5px 10px; border-radius: 99px; margin-bottom: 12px; }
+
+.ld-box h3 { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 6px; }
+
+.ld-box h3 em { font-style: normal; color: #FF6A00; }
+
+.ld-sub { font-size: 14.5px; color: #6E6355; margin: 0 0 18px; }
+
+.ld-form { display: grid; gap: 12px; }
+
+.ld-form label { display: grid; gap: 5px; }
+
+.ld-form label > span { font-size: 12.5px; font-weight: 700; color: #4A3F33; }
+
+.ld-form input { width: 100%; height: 46px; padding: 0 14px; font: inherit; font-size: 15px; color: #221A10; background: #fff; border: 1.5px solid rgba(34,26,16,.16); border-radius: 11px; outline: none; transition: border-color .2s, box-shadow .2s; }
+
+.ld-form input:focus { border-color: #FF6A00; box-shadow: 0 0 0 4px rgba(255,106,0,.14); }
+
+.ld-form input.is-bad { border-color: #D93025; }
+
+.ld-phone { display: flex; }
+
+.ld-phone b { display: grid; place-items: center; padding: 0 12px; font-size: 15px; font-weight: 700; background: #F3EBDF; border: 1.5px solid rgba(34,26,16,.16); border-right: 0; border-radius: 11px 0 0 11px; }
+
+.ld-phone input { border-radius: 0 11px 11px 0; }
+
+.ld-err { min-height: 0; margin: 0; font-size: 13px; color: #D93025; }
+
+.ld-err:empty { display: none; }
+
+.ld-send { height: 50px; margin-top: 4px; border: 0; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 800; color: #fff; background: linear-gradient(120deg, #FF6A00, #FF8A3D); box-shadow: 0 10px 24px rgba(255,106,0,.32); cursor: pointer; transition: transform .2s, box-shadow .2s; }
+
+.ld-send:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(255,106,0,.4); }
+
+.ld-send:disabled { opacity: .7; cursor: wait; transform: none; }
+
+.ld-note { margin: 0; text-align: center; font-size: 12px; color: #8A7F72; }
+
+.ld-done { text-align: center; padding: 10px 0 4px; }
+
+.ld-done[hidden], .ld-form-wrap[hidden] { display: none; }
+
+.ld-tick { width: 64px; height: 64px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; background: #19B36B; color: #fff; font-size: 32px; font-weight: 800; animation: ldPop .5s cubic-bezier(.2,.9,.3,1.4); }
+
+.ld-done p { color: #6E6355; margin: 0 0 18px; }
+
+.ld-wa { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; border-radius: 12px; background: #25D366; color: #fff; font-weight: 800; text-decoration: none; }
+
+.ld-close-txt { display: block; margin: 12px auto 0; border: 0; background: none; font: inherit; font-size: 14px; color: #6E6355; text-decoration: underline; cursor: pointer; }
+
+body.ld-open { overflow: hidden; }
+
+@media (max-width: 640px) {
+    .ld { align-items: end; padding: 0; }
+    .ld-box { max-width: none; border-radius: 20px 20px 0 0; padding: 26px 20px 20px; max-height: 92vh; animation-name: ldSheet; }
+    .ld-box h3 { font-size: 23px; }
+    .ld-sub { margin-bottom: 14px; }
+    .ld-form { gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ld-back, .ld-box, .ld-tick { animation: none; }
+}
+
+/* ===== Lead popup: animated, polished (same cream background) ===== */
+.ld-back { background: radial-gradient(circle at 50% 40%, rgba(60, 24, 6, .55), rgba(12, 8, 6, .78)); -webkit-backdrop-filter: blur(8px) saturate(1.2); backdrop-filter: blur(8px) saturate(1.2); animation: ldFade .45s ease both; }
+
+.ld-box { border-top: 0; isolation: isolate; box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 106, 0, .12), 0 0 60px -10px rgba(255, 106, 0, .35); animation: ldIn .7s cubic-bezier(.16, 1, .3, 1) both; }
+
+/* flowing fire bar on top */
+.ld-box::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, #FF6A00, #FF3D81, #FFB020, #FF6A00) 0 0 / 300% 100%; animation: ldFlow 4s linear infinite; z-index: 2; }
+
+/* soft warm orbs drifting behind the content */
+.ld-box::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background-size: 160% 160% !important; z-index: 0; pointer-events: none;
+    background: radial-gradient(circle at 20% 15%, rgba(255, 138, 30, .16), transparent 32%), radial-gradient(circle at 85% 70%, rgba(255, 61, 129, .10), transparent 30%), radial-gradient(circle at 60% 30%, rgba(255, 176, 32, .12), transparent 28%);
+    animation: ldOrbs 12s ease-in-out infinite alternate; }
+
+/* moves inside the card: no overflow, no scroll bar */
+.ld-form-wrap, .ld-done { position: relative; z-index: 1; }
+
+.ld-x { z-index: 3; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background .25s, color .25s; }
+
+.ld-x:hover { transform: rotate(90deg) scale(1.08); background: #FF6A00; color: #fff; }
+
+/* staggered entrance of every piece */
+.ld-form-wrap > *, .ld-form > * { animation: ldRise .6s cubic-bezier(.16, 1, .3, 1) both; }
+
+.ld-tag { animation-delay: .12s !important; }
+
+.ld-form-wrap > h3 { animation-delay: .2s !important; }
+
+.ld-sub { animation-delay: .28s !important; }
+
+.ld-form { animation: none !important; }
+
+.ld-form > :nth-child(1) { animation-delay: .34s; }
+
+.ld-form > :nth-child(2) { animation-delay: .4s; }
+
+.ld-form > :nth-child(3) { animation-delay: .46s; }
+
+.ld-form > :nth-child(4) { animation-delay: .52s; }
+
+.ld-form > :nth-child(6) { animation-delay: .6s; }
+
+.ld-form > :nth-child(7) { animation-delay: .68s; }
+
+/* tag with live dot + shimmer */
+.ld-tag { position: relative; overflow: hidden; padding-left: 26px; background: linear-gradient(90deg, #FFE8D6, #FFDCC2); box-shadow: inset 0 0 0 1px rgba(255, 106, 0, .18); }
+
+.ld-tag::before { content: ""; position: absolute; left: 11px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #FF6A00; box-shadow: 0 0 0 0 rgba(255, 106, 0, .6); animation: ldDot 1.8s ease-out infinite; }
+
+.ld-tag::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .8) 50%, transparent 70%); translate: -120% 0; animation: ldShimmer 3.5s ease-in-out 1s infinite; }
+
+/* "your gym" — living fire gradient with a drawn underline */
+.ld-box h3 em { position: relative; background: linear-gradient(90deg, #FF6A00, #FF3D81, #FF9A1A, #FF6A00) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: ldFlow 5s linear infinite; }
+
+.ld-box h3 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #FF6A00, #FF3D81); transform: scaleX(0); transform-origin: left; animation: ldLine .8s cubic-bezier(.65, 0, .35, 1) .75s forwards; }
+
+/* fields: lift + glow + label lights up */
+.ld-form input { transition: border-color .25s, box-shadow .25s, transform .25s, background .25s; }
+
+.ld-form input:hover { border-color: rgba(255, 106, 0, .45); }
+
+.ld-form input:focus { transform: translateY(-1px); background: #FFFDF9; box-shadow: 0 0 0 4px rgba(255, 106, 0, .14), 0 10px 22px -12px rgba(255, 106, 0, .55); }
+
+.ld-form label > span { transition: color .25s, letter-spacing .25s; }
+
+.ld-form label:focus-within > span { color: #FF6A00; letter-spacing: .01em; }
+
+.ld-phone b { transition: background .25s, color .25s, border-color .25s; }
+
+.ld-phone:focus-within b { background: #FF6A00; color: #fff; border-color: #FF6A00; }
+
+.ld-form input.is-bad { animation: ldShake .4s; }
+
+/* button: flowing gradient, periodic shine, arrow nudge, breathing glow */
+.ld-send { position: relative; overflow: hidden; background: linear-gradient(110deg, #FF6A00, #FF3D81, #FF8A1E, #FF6A00) 0 0 / 300% 100%; animation: ldRise .6s cubic-bezier(.16, 1, .3, 1) .6s both, ldFlow 6s linear infinite, ldGlow 2.6s ease-in-out infinite; }
+
+.ld-send::before { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: 0; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); translate: -150% 0; animation: ldShine 3.2s ease-in-out 1.4s infinite; }
+
+.ld-send::after { content: "→"; display: inline-block; margin-left: 8px; transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+
+.ld-send:hover::after { transform: translateX(5px); }
+
+.ld-send:active { transform: scale(.98); }
+
+/* success: tick with ripple rings, staggered text */
+.ld-tick { position: relative; background: linear-gradient(135deg, #19B36B, #0E8F5C); box-shadow: 0 12px 30px -8px rgba(25, 179, 107, .6); }
+
+.ld-tick::before, .ld-tick::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #19B36B; animation: ldRipple 1.8s ease-out .3s infinite; }
+
+.ld-tick::after { animation-delay: 1.2s; }
+
+.ld-done > :not(.ld-tick) { animation: ldRise .6s cubic-bezier(.16, 1, .3, 1) both; }
+
+.ld-done > h3 { animation-delay: .25s; }
+
+.ld-done > p { animation-delay: .35s; }
+
+.ld-done > .ld-wa { animation-delay: .45s; transition: transform .2s, box-shadow .2s; }
+
+.ld-done > .ld-wa:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -8px rgba(37, 211, 102, .6); }
+
+.ld-done > .ld-close-txt { animation-delay: .55s; }
+
+@media (max-width: 640px) {
+    .ld-box { animation: ldSheetIn .6s cubic-bezier(.16, 1, .3, 1) both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ld-box, .ld-box::before, .ld-box::after, .ld-form-wrap > *, .ld-form > *, .ld-tag::before, .ld-tag::after, .ld-box h3 em, .ld-send, .ld-send::before, .ld-tick::before, .ld-tick::after, .ld-done > * { animation: none !important; }
+    .ld-box h3 em::after { animation: none; transform: none; }
+}
+
+/* ===== Mobile lead card (lc-): small bottom slide-up instead of a full-screen popup ===== */
+.lc { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 9998; display: flex; align-items: stretch;
+    border-radius: 18px; background: #FFF9F0; color: #221A10; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 106, 0, .25);
+    transform: translateY(140%); transition: transform .5s cubic-bezier(.16, 1, .3, 1); overflow: hidden; }
+
+.lc[hidden] { display: none; }
+
+.lc.is-in { transform: none; }
+
+.lc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #FF6A00, #FF3D81, #FFB020); }
+
+.lc-main { flex: 1; display: flex; align-items: center; gap: 12px; padding: 14px 6px 14px 14px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+
+.lc-ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #FF8A1A, #F43F5E); box-shadow: 0 8px 18px -8px rgba(244, 63, 94, .8); }
+
+.lc-ic svg { width: 19px; height: 19px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.lc-txt { display: grid; gap: 2px; min-width: 0; }
+
+.lc-txt b { font-size: 15px; font-weight: 800; line-height: 1.2; }
+
+.lc-txt small { font-size: 12.5px; color: #7A6A5C; }
+
+.lc-go { margin-left: auto; font-size: 20px; font-weight: 800; color: #FF6A00; animation: lcNudge 1.6s ease-in-out infinite; }
+
+.lc-x { flex: none; width: 44px; border: 0; border-left: 1px solid rgba(34, 26, 16, .08); background: none; font-size: 22px; color: #8A7A6C; cursor: pointer; }
+
+body.ld-open .lc { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .lc { transition: none; }
+    .lc-go { animation: none; }
+}
+
+/* while the lead card is up: hide the app bar, lift the floating buttons above the card */
+body.lc-on .get-bar { display: none !important; }
+
+body.lc-on .whatsapp-float { bottom: 98px; transition: bottom .4s; }
+
+body.lc-on .go-top { bottom: 168px; }

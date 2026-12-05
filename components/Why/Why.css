@@ -1,0 +1,532 @@
+/* Why gyms choose Fytsi — styles */
+
+@property --fx-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* all cards same height; margin (not gap) keeps the loop seamless */
+@keyframes fxMarquee { to { transform: translateX(-50%); } }
+
+@keyframes fxSpinBorder { to { --fx-angle: 360deg; } }
+
+@keyframes fxFloat { 50% { transform: translateY(-7px); } }
+
+@keyframes fxRipple { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(2.1); opacity: 0; } }
+
+@keyframes fxRot { to { transform: rotate(360deg); } }
+
+@keyframes fxBar { 50% { transform: scaleY(.6); } }
+
+@keyframes fxScan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(76px); } }
+
+@keyframes fxSweep { 0%, 100% { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateX(196px); } }
+
+@keyframes fxMarch { to { stroke-dashoffset: -20; } }
+
+@keyframes fxPop { 0%, 12% { transform: scale(0); opacity: 0; } 22% { transform: scale(1.2); opacity: 1; } 30%, 86% { transform: scale(1); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
+
+@keyframes fxTick { 0% { stroke-dashoffset: 1; } 18%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+
+@keyframes fxNudge { 50% { transform: translateY(4px); } }
+
+@keyframes fxRun { 0% { left: calc(50% + 34px); opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(150% - 42px); opacity: 0; } }
+
+@keyframes fxPop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+
+@keyframes fxUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@keyframes fxRing { 0% { opacity: .9; transform: scale(.85); } 70%, 100% { opacity: 0; transform: scale(1.5); } }
+
+@keyframes fxSide { 50% { transform: translateX(5px); } }
+
+@keyframes fxDown { 50% { transform: translateY(4px); } }
+
+@media (max-width: 640px) {
+    @keyframes fxRunV { 0% { top: 46px; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: calc(100% + 16px); opacity: 0; } }
+}
+
+@keyframes fxAllFlow { to { background-position: 0 0, 300% 0; } }
+
+@keyframes fxAllGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); } 50% { box-shadow: 0 8px 26px -8px rgba(255, 106, 0, .7); } }
+
+@keyframes fxAllShine { 0%, 60% { translate: -160% 0; } 90%, 100% { translate: 320% 0; } }
+
+/* QR is pointless on phones */
+/* eye button toggles amounts vs dots */
+/* ---------- 7. WHY GYMS CHOOSE FYTSI (10 animated cards, prefix fx-) ---------- */
+.why { position: relative; overflow: hidden; padding: 90px 0; background: linear-gradient(180deg, #0E0A08 0%, #16100B 50%, #0E0A08 100%); }
+
+/* same dark as the hero */
+@media (max-width: 560px) {
+    .why { padding: 64px 0; }
+}
+
+.why .wrap { position: relative; z-index: 1; }
+
+.why-wide { max-width: 1480px; }
+
+.why-orb { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; animation: ambientDrift 13s ease-in-out infinite; }
+
+.why-orb.w1 { width: 420px; height: 420px; top: -140px; left: -120px; background: rgba(255, 122, 26, .20); }
+
+.why-orb.w2 { width: 380px; height: 380px; bottom: -140px; right: -100px; background: rgba(56, 189, 248, .14); animation-delay: -5s; }
+
+.why-orb.w3 { width: 300px; height: 300px; top: 40%; left: 45%; background: rgba(167, 139, 250, .12); animation-delay: -9s; }
+
+.fx-head { max-width: 880px; margin: 0 auto 56px; text-align: center; }
+
+.fx-title { font-family: var(--ff-display); font-weight: 400; font-size: clamp(28px, 4.2vw, 56px); line-height: 1.08; letter-spacing: .015em; text-transform: uppercase; color: #fff; margin-bottom: 18px; text-wrap: balance; }
+
+.fx-title em { display: block; font-style: italic; background: linear-gradient(90deg, #FF7A1A, #A78BFA, #38BDF8, #34D399, #FF7A1A); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 7s linear infinite; }
+
+.fx-sub { max-width: 660px; margin: 0 auto; font-size: 16px; font-weight: 400; line-height: 1.65; color: rgba(255, 255, 255, .78); }
+
+/* Cards in ONE moving row: they slide right-to-left, one after another, in a seamless loop.
+   .fx-rail = full-width window with soft faded edges, .fx-grid = the moving row.
+   Pauses on hover / tap. script.js (initWhySection) copies the cards once and sets the speed. */
+.fx-rail {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);     /* full screen width, even inside .wrap */
+    padding: 28px 0 56px;              /* room for the hover lift + glow */
+    margin-top: -28px;
+    margin-bottom: -56px;
+    /* scrolling + faded edges come from .rail in shared/base.css */
+}
+
+.fx-grid {
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    animation: fxMarquee var(--fx-speed, 80s) linear infinite;
+}
+
+.fx-rail:hover .fx-grid,
+.fx-rail:focus-within .fx-grid,
+.fx-rail:active .fx-grid { animation-play-state: paused; }
+
+.fx-grid > .fx-card { flex: 0 0 330px; height: auto; margin-right: 22px; }
+
+@media (max-width: 640px) {
+    .fx-grid > .fx-card { flex-basis: 280px; margin-right: 16px; }
+}
+
+/* Visitors who turn off motion: no sliding, they can swipe the row instead */
+@media (prefers-reduced-motion: reduce) {
+    .fx-rail { overflow-x: auto; }
+    .fx-grid { animation: none; }
+}
+
+.fx-card { position: relative; height: 100%; }
+
+.fx-card::before { content: ''; position: absolute; inset: 10% 6% -4%; border-radius: 40px; background: linear-gradient(135deg, var(--c1), var(--c3)); filter: blur(34px); opacity: 0; transition: opacity .5s; pointer-events: none; }
+
+/* hover glow */
+.fx-card:hover::before { opacity: .38; }
+
+/* .fx-tilt = spinning gradient border + 3D tilt (script.js sets --rx --ry --mx --my) */
+.fx-tilt {
+    position: relative; height: 100%; padding: 1.5px; border-radius: 26px; transform-style: preserve-3d;
+    transform: perspective(900px) translate3d(0, var(--ty, 0px), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .28s ease-out, box-shadow .4s;
+    background: conic-gradient(from var(--fx-angle), rgba(255, 255, 255, .13) 0 48%, var(--c1) 70%, var(--c2) 86%, rgba(255, 255, 255, .13) 100%);
+    animation: fxSpinBorder 8s linear infinite; box-shadow: 0 26px 44px -32px var(--c1);
+}
+
+.fx-card:nth-child(2n) .fx-tilt { animation-delay: -2.5s; }
+
+.fx-card:nth-child(3n) .fx-tilt { animation-delay: -5s; }
+
+.fx-card:hover .fx-tilt { --ty: -8px; animation-duration: 2.8s; box-shadow: 0 44px 70px -30px var(--c1), 0 0 44px -12px var(--c2); }
+
+.fx-face { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: 24.5px; transform-style: preserve-3d; background: radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c1) 28%, transparent), transparent 62%), radial-gradient(90% 60% at 100% 100%, color-mix(in srgb, var(--c3) 22%, transparent), transparent 60%), linear-gradient(165deg, #18161C, #0F0E12); }
+
+/* neutral dark card; its colour comes from --c1/--c3 */
+.fx-bg { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.2px); background-size: 18px 18px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%); }
+
+.fx-bg::before, .fx-bg::after { content: ''; position: absolute; }
+
+.fx-bg::before { inset: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .22), transparent 60%); opacity: 0; transition: opacity .3s; }
+
+/* cursor spotlight */
+.fx-card:hover .fx-bg::before { opacity: 1; }
+
+.fx-bg::after { top: -20%; bottom: -20%; left: 0; width: 38%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .16), transparent); transform: translateX(-170%) skewX(-18deg); }
+
+.fx-card:hover .fx-bg::after { transition: transform 1.1s var(--ease-out-expo); transform: translateX(400%) skewX(-18deg); }
+
+/* hover sheen */
+.fx-art { position: relative; padding: 20px 18px 0; transform: translateZ(36px); }
+
+.fx-art svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 14px 16px color-mix(in srgb, var(--c1) 38%, transparent)); transition: transform .5s var(--ease-spring); }
+
+.fx-card:hover .fx-art svg { transform: scale(1.06); }
+
+.fx-body { display: flex; flex-direction: column; flex: 1; padding: 4px 22px 24px; transform: translateZ(22px); }
+
+.fx-meta { margin-bottom: 12px; }
+
+.fx-label { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c2); padding: 5px 11px; border-radius: 999px; background: color-mix(in srgb, var(--c1) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent); }
+
+.fx-body h3 { font-family: var(--ff-display); font-weight: 500; font-size: 21px; line-height: 1.18; color: #fff; margin-bottom: 8px; }
+
+.fx-body p { font-size: 13.5px; line-height: 1.6; font-weight: 400; color: rgba(255, 255, 255, .76); margin-bottom: 16px; }
+
+.fx-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+
+.fx-tags li { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 9px; color: color-mix(in srgb, var(--c2) 80%, #fff); background: color-mix(in srgb, var(--c1) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c1) 36%, transparent); }
+
+/* SVG illustration motion: runs only while the card is on screen (.is-live set by script.js) */
+.fx-a { transform-box: fill-box; transform-origin: center; }
+
+.fx-tick { stroke-dasharray: 1; }
+
+.fx-card.is-live .fx-float { animation: fxFloat 4.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+.fx-card.is-live .fx-ripple { animation: fxRipple 2.8s ease-out infinite; animation-delay: var(--d, 0s); }
+
+.fx-card.is-live .fx-spin { animation: fxRot 22s linear infinite; }
+
+.fx-card.is-live .fx-bar { transform-origin: 50% 100%; animation: fxBar 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+.fx-card.is-live .fx-scan { animation: fxScan 2.6s ease-in-out infinite; }
+
+.fx-card.is-live .fx-sweep { animation: fxSweep 4.2s ease-in-out infinite; }
+
+.fx-card.is-live .fx-march { animation: fxMarch 1.6s linear infinite; }
+
+.fx-card.is-live .fx-blink { animation: fxBlink 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+.fx-card.is-live .fx-pop { animation: fxPop 3.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+.fx-card.is-live .fx-tick { animation: fxTick 4.8s ease infinite; animation-delay: var(--d, 0s); }
+
+.fx-card:hover .fx-float { animation-duration: 2.4s; }
+
+.fx-card:hover .fx-spin { animation-duration: 9s; }
+
+/* Call-to-action box under the cards */
+.fx-cta { position: relative; max-width: 860px; margin: 64px auto 0; padding: 38px 30px 40px; text-align: center; border-radius: 30px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .16); background: linear-gradient(135deg, rgba(255, 122, 26, .16), rgba(167, 139, 250, .10) 50%, rgba(56, 189, 248, .10)), rgba(255, 255, 255, .03); backdrop-filter: blur(14px); }
+
+.fx-cta::before { content: ''; position: absolute; inset: -60% -10% auto; height: 120%; background: radial-gradient(closest-side, rgba(255, 154, 61, .28), transparent); pointer-events: none; }
+
+.fx-cta h3 { position: relative; font-family: var(--ff-display); font-weight: 400; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.15; color: #fff; margin-bottom: 8px; }
+
+.fx-cta p { position: relative; font-size: 14.5px; font-weight: 400; color: rgba(255, 255, 255, .75); margin-bottom: 24px; }
+
+.fx-cta-btn { position: relative; padding: 18px 40px; font-size: 13.5px; background: var(--accent1); animation: none; box-shadow: 0 16px 32px -12px rgba(255, 106, 0, .7); }
+
+/* solid Fytsi orange, like the hero button */
+.fx-cta-btn:hover { background: #FF7A1A; }
+
+#why .label.light { color: var(--accent2); }
+
+.fx-cta-btn::before { content: ''; position: absolute; inset: -5px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .6); animation: ring 2.4s ease-out infinite; pointer-events: none; }
+
+@media (max-width: 640px) {
+    .fx-head { margin-bottom: 36px; }
+    .fx-art { padding: 16px 28px 0; }
+    .fx-cta { margin-top: 44px; padding: 30px 20px 32px; }
+    .fx-cta-btn { padding: 16px 28px; }
+}
+
+@media (hover: none) {
+    .fx-art,
+.fx-body { transform: none; }
+}
+
+/* ---------- 4. WHY GYMS CHOOSE FYTSI (smaller cards on a draggable rail) ---------- */
+.fx-head { margin-bottom: 26px; }
+
+.fx-title { font-family: var(--ff-head); font-weight: 800; text-transform: none; letter-spacing: -.025em; font-size: clamp(30px, 4.2vw, 54px); line-height: 1.06; }
+
+.fx-title em { font-style: normal; }
+
+.fx-controls { max-width: 1240px; margin: 0 auto 6px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+.fx-hint { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: rgba(255, 255, 255, .55); }
+
+.fx-hint i { width: 26px; height: 2px; border-radius: 2px; background: var(--grad-fire); }
+
+.fx-rail { width: 100vw; margin-left: calc(50% - 50vw); margin-top: 0; margin-bottom: 0; padding: 0; }
+
+.fx-grid { animation: none; }
+
+.fx-grid > .fx-card { flex: 0 0 272px; margin-right: 18px; }
+
+.fx-rail .rail-track { padding: 22px 4vw 30px; }
+
+.fx-art { padding: 16px 16px 0; }
+
+.fx-body { padding: 2px 18px 20px; }
+
+.fx-body h3 { font-family: var(--ff-head); font-weight: 700; font-size: 17.5px; letter-spacing: -.01em; }
+
+.fx-body p { font-size: 13px; margin-bottom: 12px; }
+
+.fx-card { animation: fxIn .8s var(--ease-out-expo) both; }
+
+@media (max-width: 640px) {
+    .fx-grid > .fx-card { flex-basis: 240px; }
+    .fx-hint { display: none; }
+}
+
+.why { padding-top: 64px; padding-bottom: 64px; }
+
+@media (max-width: 760px) {
+    .why { padding-top: 44px; padding-bottom: 44px; }
+}
+
+@media (max-width: 640px) {
+    .fx-rail.is-snap { scroll-snap-type: x mandatory; -webkit-mask-image: none; mask-image: none; padding-bottom: 36px; margin-bottom: -20px; }
+    .fx-rail.is-snap .rail-track { padding: 18px 9vw 24px; }
+    .fx-rail.is-snap .fx-grid > .fx-card { flex: 0 0 82vw; max-width: 340px; margin-right: 14px; scroll-snap-align: center; transform: scale(.9); opacity: .45; transition: transform .5s var(--ease-out-expo), opacity .5s; }
+    .fx-rail.is-snap .fx-grid > .fx-card.is-center { transform: none; opacity: 1; }
+    .fx-head { margin-bottom: 8px; }
+    .fx-sub { font-size: 14.5px; line-height: 1.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-rail.is-snap .fx-grid > .fx-card { transition: none; }
+}
+
+.why { padding-top: 52px; padding-bottom: 52px; }
+
+.fx-head { margin-bottom: 34px; }
+
+.fx-title { margin-bottom: 10px; }
+
+@media (max-width: 760px) {
+    .why { padding-top: 34px; padding-bottom: 34px; }
+    .fx-head { margin-bottom: 22px; }
+    .fx-title { margin-bottom: 8px; }
+}
+
+.why { padding-top: 40px; padding-bottom: 40px; }
+
+.fx-head { margin-bottom: 26px; }
+
+.fx-rail .rail-track { padding: 16px 4vw 20px; }
+
+.fx-cta { margin-top: 28px; padding: 30px 28px 32px; }
+
+.fx-cta p { margin-bottom: 18px; }
+
+@media (max-width: 760px) {
+    .why { padding-top: 28px; padding-bottom: 28px; }
+    .fx-head { margin-bottom: 18px; }
+    .fx-cta { margin-top: 18px; padding: 24px 18px 26px; }
+    .fx-rail .rail-track { padding-top: 12px; padding-bottom: 16px; }
+    .fx-rail.is-snap .rail-track { padding: 12px 9vw 16px; }
+}
+
+/* ---------- Features on phones: two compact cards side by side ---------- */
+@media (max-width: 640px) {
+    .fx-rail.is-snap .rail-track { padding: 12px 16px 18px; }
+    .fx-rail.is-snap { scroll-padding-left: 16px; }
+    .fx-rail.is-snap .fx-grid > .fx-card { flex: 0 0 calc((100vw - 42px) / 2); max-width: none; margin-right: 10px; scroll-snap-align: start; transform: none; opacity: 1; }
+    .fx-rail.is-snap .fx-grid > .fx-card.is-center { transform: none; }
+    .fx-tilt { border-radius: 18px; padding: 1.2px; }
+    .fx-face { border-radius: 17px; }
+    .fx-art { padding: 10px 10px 0; }
+    .fx-art svg { max-height: 92px; margin: 0 auto; }
+    .fx-body { padding: 2px 11px 13px; }
+    .fx-meta { margin-bottom: 6px; }
+    .fx-label { font-size: 8px; padding: 3px 7px; letter-spacing: .08em; }
+    .fx-body h3 { font-size: 14px; line-height: 1.2; margin-bottom: 5px; }
+    .fx-body p { font-size: 11px; line-height: 1.45; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .fx-tags { gap: 4px; }
+    .fx-tags li { font-size: 9px; padding: 3px 6px; border-radius: 6px; }
+    .fx-tags li:nth-child(n+2) { display: none; }
+    .fx-card::before { display: none; }
+}
+
+/* ---------- Features on phones: 2x2 grid of 4 cards + arrow to show the other 6 ---------- */
+.fx-more { display: none; }
+
+@media (max-width: 640px) {
+    .fx-rail { overflow: visible; -webkit-mask-image: none; mask-image: none; width: auto; margin-left: 0; }
+    .fx-rail .rail-track.fx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: auto; padding: 10px 0 4px; }
+    .fx-grid > .fx-card { flex: none; width: auto; margin: 0; max-width: none; transform: none; opacity: 1; }
+    .fx-grid > .fx-card[aria-hidden="true"] { display: none; }
+    /* loop copies not needed here */
+    .fx-rail:not(.fx-open) .fx-grid > .fx-card:nth-child(n+5) { display: none; }
+    .fx-rail.fx-open .fx-grid > .fx-card:nth-child(n+5):not([aria-hidden="true"]) { animation: fxIn .6s var(--ease-out-expo) both; }
+    .fx-tilt { border-radius: 18px; padding: 1.2px; }
+    .fx-face { border-radius: 17px; }
+    .fx-art { padding: 10px 10px 0; }
+    .fx-art svg { max-height: 86px; margin: 0 auto; }
+    .fx-body { padding: 2px 11px 13px; }
+    .fx-meta { margin-bottom: 6px; }
+    .fx-label { font-size: 8px; padding: 3px 7px; letter-spacing: .08em; }
+    .fx-body h3 { font-size: 13.5px; line-height: 1.2; margin-bottom: 5px; }
+    .fx-body p { font-size: 11px; line-height: 1.45; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .fx-tags li { font-size: 9px; padding: 3px 6px; border-radius: 6px; }
+    .fx-tags li:nth-child(n+2) { display: none; }
+    .fx-card::before { display: none; }
+    .fx-more { display: grid; place-items: center; width: 42px; height: 42px; margin: 14px auto 0; padding: 0; border-radius: 50%; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 140, 60, .7); box-shadow: 0 8px 22px -10px rgba(255, 106, 0, .9); animation: fxNudge 2.2s ease-in-out infinite; }
+    .fx-more svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s; }
+    .fx-rail.fx-open + .fx-more svg { transform: rotate(180deg); }
+    .fx-rail.fx-open + .fx-more { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-more { animation: none; }
+}
+
+/* Features on phones: show 2 cards that change every 2 seconds (script.js); the arrow reveals all */
+@media (max-width: 640px) {
+    .fx-rail:not(.fx-open) .fx-grid > .fx-card:nth-child(n+3) { display: none; }
+    .fx-rail.fx-auto:not(.fx-open) .fx-grid > .fx-card:nth-child(n) { display: none; }
+    .fx-rail.fx-auto:not(.fx-open) .fx-grid > .fx-card.fx-pick { display: block; animation: fxIn .6s var(--ease-out-expo) both; }
+}
+
+/* Features: three-step block (replaces the old "Ready to transform" box) */
+#why .fx-cta { max-width: 980px; margin-left: auto; margin-right: auto; padding: 8px 0 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; }
+
+#why .fx-cta::before, #why .fx-cta::after { display: none; }
+
+#why .fx-cta h3 { margin: 0 0 26px; font-family: Inter, sans-serif; font-size: clamp(22px, 2.6vw, 34px); font-weight: 800; letter-spacing: -.02em; color: #fff; }
+
+.fx-steps { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 28px; padding: 0; list-style: none; }
+
+.fx-steps li { position: relative; padding: 0 22px; }
+
+.fx-steps li:not(:last-child)::after { content: ''; position: absolute; top: 21px; left: calc(50% + 34px); width: calc(100% - 68px); height: 1px; background: rgba(255, 255, 255, .22); }
+
+.fx-steps i { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 50%; background: #FF6A00; color: #fff; font-style: normal; font-weight: 800; font-size: 17px; }
+
+.fx-steps b { display: block; margin-bottom: 6px; font-size: 17px; color: #fff; }
+
+.fx-steps span { display: block; font-size: 14px; line-height: 1.55; color: rgba(255, 255, 255, .65); }
+
+.fx-steps-btns { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; }
+
+.fx-steps-link { border: 0; background: none; color: #fff; font: 700 14px/1 Inter, sans-serif; cursor: pointer; }
+
+.fx-steps-link:hover { color: #FF8A3D; }
+
+@media (max-width: 640px) {
+    #why .fx-cta h3 { margin-bottom: 18px; }
+    .fx-steps { grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; text-align: left; }
+    .fx-steps li { display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; padding: 0 6px; }
+    .fx-steps li::after { display: none; }
+    .fx-steps i { grid-row: span 2; width: 36px; height: 36px; margin: 0; font-size: 14px; }
+    .fx-steps b { margin-bottom: 2px; font-size: 15px; }
+    .fx-steps span { font-size: 13px; }
+    .fx-steps-btns { flex-direction: column; gap: 14px; }
+}
+
+#why .fx-steps-btns .btn-primary { background: #FF6A00; color: #fff; box-shadow: none; }
+
+/* Three steps: colours and motion */
+.fx-steps li:nth-child(1) { --c: #FF6A00; --n: #8B5CF6; --d: .2s; }
+
+.fx-steps li:nth-child(2) { --c: #8B5CF6; --n: #14B8A6; --d: .9s; }
+
+.fx-steps li:nth-child(3) { --c: #14B8A6; --d: 1.6s; }
+
+.fx-invite { display: inline-block; margin-bottom: 12px; padding: 7px 16px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #FFB37A; }
+
+#why .fx-cta h3 em { font-style: normal; background: linear-gradient(90deg, #FF8A3D, #B794FF, #3FDCC5, #FF8A3D); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: fxHue 6s linear infinite; }
+
+.fx-steps i { position: relative; background: var(--c); box-shadow: 0 0 26px -4px var(--c); }
+
+.fx-steps i::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; }
+
+.fx-steps li:not(:last-child)::after { height: 2px; background: linear-gradient(90deg, var(--c), var(--n)); transform: scaleX(0); transform-origin: left; transition: transform .7s ease calc(var(--d) + .25s); }
+
+.fx-steps li:not(:last-child)::before { content: ''; position: absolute; z-index: 1; top: 18px; left: calc(50% + 34px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px var(--n); opacity: 0; }
+
+.fx-cta.is-live .fx-steps li::after { transform: scaleX(1); }
+
+.fx-cta.is-live .fx-steps li::before { animation: fxRun 2.4s ease-in-out calc(var(--d) + 1s) infinite; }
+
+.fx-cta .fx-steps li i, .fx-cta .fx-steps li b, .fx-cta .fx-steps li span { opacity: 0; }
+
+.fx-cta.is-live .fx-steps li i { animation: fxPop .6s cubic-bezier(.3, 1.6, .5, 1) var(--d) forwards; }
+
+.fx-cta.is-live .fx-steps li i::after { animation: fxRing 2.4s ease-out calc(var(--d) + .6s) infinite; }
+
+.fx-cta.is-live .fx-steps li b, .fx-cta.is-live .fx-steps li span { animation: fxUp .6s ease calc(var(--d) + .15s) forwards; }
+
+#why .fx-steps-btns .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(90deg, #FF6A00, #F43F5E, #FF6A00); background-size: 200% 100%; animation: fxHue 4s linear infinite; }
+
+.fx-steps-link { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; }
+
+.fx-steps-btns svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.fx-steps-btns .btn-primary svg { animation: fxSide 1.2s ease-in-out infinite; }
+
+.fx-steps-link svg { animation: fxDown 1.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    #why .fx-cta *, #why .fx-cta *::before, #why .fx-cta *::after { animation: none !important; transition: none !important; }
+    #why .fx-cta .fx-steps li i, #why .fx-cta .fx-steps li b, #why .fx-cta .fx-steps li span { opacity: 1; }
+}
+
+/* Phones: three steps joined by an animated vertical line; buttons side by side */
+@media (max-width: 640px) {
+    .fx-steps { gap: 30px; }
+    .fx-steps li:not(:last-child)::after { display: block; top: 46px; bottom: -26px; left: 23px; width: 2px; height: auto; background: linear-gradient(180deg, var(--c), var(--n)); transform: scaleY(0); transform-origin: top; }
+    .fx-cta.is-live .fx-steps li:not(:last-child)::after { transform: scaleY(1); }
+    .fx-steps li:not(:last-child)::before { top: 46px; left: 20px; }
+    .fx-cta.is-live .fx-steps li:not(:last-child)::before { animation-name: fxRunV; }
+    .fx-steps-btns { flex-direction: row; flex-wrap: nowrap; justify-content: center; gap: 10px; }
+    #why .fx-steps-btns .btn-primary, .fx-steps-link { flex: 0 1 auto; justify-content: center; gap: 6px; padding: 13px 14px; font-size: 12px; letter-spacing: .02em; white-space: nowrap; }
+    .fx-steps-btns svg { width: 14px; height: 14px; }
+}
+
+/* ---------- Features (desktop): "View all features" opens all cards in 2 rows, "Close" goes back ---------- */
+.fx-all-row { display: flex; justify-content: flex-end; max-width: 1400px; margin: -6px auto 10px; padding: 0 4vw; }
+
+.fx-all { display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px; border-radius: 999px; cursor: pointer; font: 700 14px Inter, sans-serif; color: #fff; background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 140, 60, .65); transition: background .3s, transform .3s var(--ease-spring, ease), box-shadow .3s; }
+
+.fx-all svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.fx-all:hover { background: rgba(255, 106, 0, .18); transform: translateY(-2px); box-shadow: 0 10px 26px -12px rgba(255, 106, 0, .8); }
+
+.fx-all.is-on { background: #FF6A00; border-color: #FF6A00; }
+
+@media (min-width: 641px) {
+    .fx-rail.fx-open { overflow: visible; -webkit-mask-image: none; mask-image: none; width: auto; margin-left: 0; scrollbar-width: none; }
+    .fx-rail.fx-open .rail-track.fx-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; width: auto; max-width: 1480px; margin: 0 auto; padding: 18px 2.5vw 26px; transform: none !important; }
+    .fx-rail.fx-open .fx-grid > .fx-card { flex: none; width: auto; margin: 0; animation: fxIn .5s var(--ease-out-expo) both; }
+    .fx-rail.fx-open .fx-grid > .fx-card[aria-hidden="true"] { display: none; }
+    .fx-rail.fx-open ~ [data-rail-prev], .fx-rail.fx-open ~ [data-rail-next] { display: none; }
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+    .fx-rail.fx-open .rail-track.fx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .fx-all-row { display: none; }
+}
+
+/* "View all features": clear space below the cards + living button */
+.fx-all-row { margin: 34px auto 14px; }
+
+.fx-all { position: relative; overflow: hidden; padding: 12px 22px; border: 1.5px solid transparent;
+    background: linear-gradient(#17100C, #17100C) padding-box, linear-gradient(110deg, #FF6A00, #FF3D81, #FFB020, #FF6A00) border-box;
+    background-size: 100% 100%, 300% 100%;
+    animation: fxAllFlow 5s linear infinite, fxAllGlow 2.8s ease-in-out infinite; }
+
+.fx-all::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent); translate: -160% 0; animation: fxAllShine 3.6s ease-in-out 1s infinite; pointer-events: none; }
+
+.fx-all svg { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+
+.fx-all:hover { transform: translateY(-3px); background: linear-gradient(#2A160C, #2A160C) padding-box, linear-gradient(110deg, #FF6A00, #FF3D81, #FFB020, #FF6A00) border-box; background-size: 100% 100%, 300% 100%; }
+
+.fx-all:hover svg { transform: rotate(90deg) scale(1.15); }
+
+.fx-all.is-on { background: linear-gradient(110deg, #FF6A00, #FF3D81) padding-box, linear-gradient(110deg, #FF6A00, #FF3D81) border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-all, .fx-all::before { animation: none; }
+}
+
+/* Tighter spacing around "Go live in three simple steps" (desktop + phone) */
+.fx-all-row { margin-bottom: 0; }
+
+#why .fx-cta { margin-top: 10px; }
+
+#why { padding-bottom: 14px; }

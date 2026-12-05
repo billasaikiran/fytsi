@@ -1,0 +1,561 @@
+/* Ecosystem (solar system) — styles */
+
+@keyframes sxDash { to { stroke-dashoffset: -220; } }
+
+@keyframes sxComet { to { stroke-dashoffset: -1000; } }
+
+@keyframes sxBreathe { 50% { transform: scale(1.1); opacity: .8; } }
+
+@keyframes sxPulse { 50% { box-shadow: 0 0 100px 22px rgba(255, 160, 40, .8), 0 0 220px 60px rgba(255, 106, 0, .38), inset -14px -18px 40px rgba(110, 28, 4, .6), inset 10px 12px 30px rgba(255, 210, 150, .4); } }
+
+@keyframes sxTwinkle { 50% { filter: brightness(1.6); } }
+
+@keyframes sxPing { 0% { opacity: .9; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.5); } }
+
+@keyframes sxKen { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-1.5%, -1%); } }
+
+@keyframes sxFeatIn { from { opacity: 0; transform: translateY(14px); } }
+
+@keyframes sxIcoPop { from { transform: scale(.3) rotate(-25deg); } }
+
+@keyframes sxPulseSoft { 50% { box-shadow: 0 0 64px 12px rgba(255, 150, 40, .55), 0 0 150px 34px rgba(255, 106, 0, .2), inset -14px -18px 40px rgba(110, 28, 4, .6), inset 10px 12px 30px rgba(255, 210, 150, .4); } }
+
+@keyframes sxWave { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.6); opacity: 0; } }
+
+@keyframes sxShimmer { 50% { stroke: rgba(255, 210, 150, .95); filter: drop-shadow(0 0 9px rgba(255, 130, 30, .95)); } }
+
+@keyframes sxLogo { 50% { transform: translateY(-4px) rotate(-3deg); } }
+
+@keyframes sxIcon { 50% { transform: translateY(-3px) scale(1.06); } }
+
+/* ---------- 3. ECOSYSTEM SOLAR SYSTEM (sx-) ----------
+   One orbit, four planets spaced 90° apart that travel together around the
+   Fytsi core, so they never bunch up or hide behind one another. */
+.sx {
+    --eco-c: #FF6A00;
+    position: relative; isolation: isolate; overflow: hidden; color: #fff;
+    padding: 56px 0 80px;
+    background:
+        radial-gradient(1100px 700px at 28% 60%, #2a1206 0%, transparent 62%),
+        radial-gradient(800px 520px at 92% 8%, #1f0a0e 0%, transparent 60%),
+        #08070A;
+}
+
+.sx-stars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .6; }
+
+.sx-nebula { position: absolute; border-radius: 50%; filter: blur(120px); z-index: -1; pointer-events: none; animation: ambientDrift 20s ease-in-out infinite; }
+
+.sx-nebula.n1 { width: 640px; height: 640px; left: 6%; top: 30%; background: rgba(255, 106, 0, .17); }
+
+.sx-nebula.n2 { width: 520px; height: 520px; right: -8%; top: -12%; background: rgba(225, 29, 72, .12); animation-delay: -8s; }
+
+.sx-wrap { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+
+.sx-head { max-width: 880px; margin: 0 auto 24px; text-align: center; }
+
+.sx-label { display: inline-flex; align-items: center; gap: 10px; padding: 8px 15px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #FFB37A; background: rgba(255, 106, 0, .1); border: 1px solid rgba(255, 106, 0, .32); }
+
+.sx-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--fire); animation: hxPulse 2s infinite; }
+
+.sx-title { margin: 18px 0 16px; font-family: var(--ff-head); font-weight: 800; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
+
+.sx-title em { font-style: normal; background: var(--grad-fire); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+.sx-sub { max-width: 600px; margin: 0 auto; font-size: 17px; line-height: 1.6; font-weight: 400; color: rgba(255, 255, 255, .7); }
+
+.sx-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+
+@media (max-width: 1020px) {
+    .sx-grid { grid-template-columns: 1fr; }
+    .sx-panel { max-width: 640px; width: 100%; margin: 0 auto; }
+}
+
+@media (max-width: 640px) {
+    .sx { padding: 36px 0 56px; }
+    .sx-wrap { padding: 0 20px; }
+    .sx-head { margin-bottom: 8px; }
+    .sx-title { margin: 14px 0 10px; }
+    .sx-sub { font-size: 15px; }
+    .sx-grid { gap: 20px; }
+}
+
+/* the system */
+.sx-system { position: relative; width: 100%; aspect-ratio: 1.12 / 1; min-height: 460px; }
+
+@media (max-width: 640px) {
+    .sx-system { aspect-ratio: 1.05 / 1; min-height: 300px; }
+}
+
+.sx-orbits { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.sx-plane { opacity: .9; }
+
+.sx-orbit { fill: none; vector-effect: non-scaling-stroke; }
+
+.sx-orbit.faint { stroke: rgba(255, 190, 140, .42); stroke-width: 1.3; stroke-dasharray: 4 7; animation: sxDash 14s linear infinite; }
+
+.sx-orbit.faint[data-orbit="2"] { stroke: rgba(255, 120, 150, .38); animation-direction: reverse; animation-duration: 20s; }
+
+.sx-orbit.main { stroke: rgba(255, 180, 110, .75); stroke-width: 1.8; filter: drop-shadow(0 0 5px rgba(255, 106, 0, .7)); }
+
+.sx-orbit.comet.c2 { stroke: #FF5A7A; stroke-dasharray: 60 940; animation-duration: 13s; animation-direction: reverse; filter: drop-shadow(0 0 6px #E11D48); }
+
+.sx-orbit.comet.c3 { stroke: #FFD08A; stroke-dasharray: 50 950; animation-duration: 7s; }
+
+.sx-orbit.comet { stroke: #FFB020; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 90 910; filter: drop-shadow(0 0 6px #FF6A00); animation: sxComet 9s linear infinite; }
+
+/* the core ("sun") */
+.sx-sun { position: absolute; left: 50%; top: 50%; width: clamp(112px, 25%, 210px); aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 5; }
+
+.sx-corona { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 176, 32, .5) 0%, rgba(255, 106, 0, .28) 32%, rgba(225, 29, 72, .1) 52%, transparent 70%); animation: sxBreathe 4.5s ease-in-out infinite; }
+
+.sx-flare { position: absolute; inset: -12%; border-radius: 50%; border: 1px solid rgba(255, 190, 120, .35); border-top-color: transparent; border-left-color: transparent; animation: spinSlow 9s linear infinite; }
+
+.sx-flare::after { content: ''; position: absolute; inset: -9%; border-radius: 50%; border: 1px dashed rgba(255, 190, 120, .22); animation: spinSlow 30s linear infinite reverse; }
+
+.sx-core {
+    position: absolute; inset: 0; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12%; text-align: center;
+    background: radial-gradient(circle at 35% 28%, #FFC46B 0%, #FF9A2E 22%, #FF6A00 50%, #D9480B 78%, #8A2606 100%);
+    box-shadow: 0 0 70px 14px rgba(255, 140, 30, .65), 0 0 160px 40px rgba(255, 106, 0, .3), inset -14px -18px 40px rgba(110, 28, 4, .6), inset 10px 12px 30px rgba(255, 210, 150, .4);
+    animation: sxPulse 4.5s ease-in-out infinite;
+}
+
+.sx-core-logo { width: 36%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 4px 10px rgba(80, 20, 0, .6)); }
+
+.sx-core b { font-weight: 900; font-style: italic; line-height: 1; letter-spacing: .16em; padding-left: .16em; font-size: clamp(14px, 1.35vw, 19px); text-shadow: 0 2px 10px rgba(90, 20, 0, .7); }
+
+.sx-core small { font-size: clamp(7px, .6vw, 9px); font-weight: 800; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; color: rgba(255, 255, 255, .92); }
+
+.sx-core::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 70%, rgba(255, 220, 160, .35) 85%, transparent); mix-blend-mode: soft-light; animation: spinSlow 6s linear infinite; pointer-events: none; }
+
+.sx-core > * { position: relative; }
+
+/* small moons: four on each orbit, positioned by script.js */
+.sx-moon { position: absolute; left: 0; top: 0; z-index: 2; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 35% 30%, #fff, var(--m, #FFB020) 55%); box-shadow: 0 0 10px 2px var(--m, #FFB020), 0 0 22px 4px color-mix(in srgb, var(--m, #FFB020) 40%, transparent); transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 50%)) scale(var(--s, 1)); opacity: var(--o, 1); will-change: transform; animation: sxTwinkle 2.4s ease-in-out infinite; }
+
+.sx-moon.sm { width: 7px; height: 7px; }
+
+/* planets (positioned every frame by script.js via --x --y --s --o) */
+.sx-planet {
+    position: absolute; left: 0; top: 0; z-index: 3; border: 0; background: none; color: #fff; cursor: pointer; padding: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 38px)) scale(var(--s, 1));
+    opacity: var(--o, 1); will-change: transform;
+}
+
+.sx-ball {
+    position: relative; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; color: var(--c);
+    background: radial-gradient(circle at 30% 25%, #3A3437 0%, #1A1619 55%, #0C0A0C 100%);
+    border: 1.5px solid color-mix(in srgb, var(--c) 70%, transparent);
+    box-shadow: inset -10px -12px 20px rgba(0, 0, 0, .6), inset 4px 5px 10px rgba(255, 255, 255, .08), 0 0 0 6px color-mix(in srgb, var(--c) 10%, transparent), 0 14px 30px -10px rgba(0, 0, 0, .8), 0 0 30px -8px var(--c);
+    transition: background .45s, color .45s, box-shadow .45s, transform .45s var(--ease-spring);
+}
+
+.sx-ball svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.sx-ball::after { content: ''; position: absolute; inset: -10px; border-radius: 50%; border: 1.5px solid var(--c); opacity: 0; }
+
+.sx-planet:hover .sx-ball, .sx-planet:focus-visible .sx-ball { transform: scale(1.1); }
+
+.sx-planet.is-active .sx-ball {
+    color: #fff;
+    background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 55%, #fff) 0%, var(--c) 45%, color-mix(in srgb, var(--c) 45%, #000) 100%);
+    box-shadow: inset -10px -12px 20px rgba(0, 0, 0, .35), 0 0 0 6px color-mix(in srgb, var(--c) 22%, transparent), 0 0 50px 4px color-mix(in srgb, var(--c) 65%, transparent);
+}
+
+.sx-planet.is-active .sx-ball::after { animation: sxPing 1.8s ease-out infinite; }
+
+.sx-name { display: flex; flex-direction: column; align-items: center; padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: 13px; line-height: 1.2; white-space: nowrap; background: rgba(12, 10, 12, .74); border: 1px solid rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: border-color .4s; }
+
+.sx-name small { font-size: 10.5px; font-weight: 500; color: rgba(255, 255, 255, .58); }
+
+.sx-planet.is-active .sx-name { border-color: color-mix(in srgb, var(--c) 65%, transparent); }
+
+.sx-planet:focus-visible { outline: none; }
+
+.sx-planet:focus-visible .sx-name { outline: 2px solid var(--c); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+    .sx-planet { gap: 6px; transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 27px)) scale(var(--s, 1)); }
+    .sx-ball { width: 54px; height: 54px; }
+    .sx-ball svg { width: 21px; height: 21px; }
+    .sx-name { font-size: 11px; padding: 4px 10px; }
+    .sx-name small { display: none; }
+}
+
+/* details panel */
+.sx-panel { position: relative; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, #16121A 0%, #0E0C10 100%); border: 1px solid rgba(255, 255, 255, .09); box-shadow: 0 50px 100px -40px rgba(0, 0, 0, .9); }
+
+.sx-panel::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; z-index: 2; background: linear-gradient(90deg, var(--eco-c), color-mix(in srgb, var(--eco-c) 30%, transparent) 70%, transparent); transition: background .5s; }
+
+.sx-photo { position: relative; height: 168px; overflow: hidden; background: #1a1618; }
+
+.sx-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: opacity .35s, transform 5s ease-out; }
+
+.sx-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 18, 26, 0) 25%, #16121A 100%), linear-gradient(90deg, color-mix(in srgb, var(--eco-c) 28%, transparent), transparent 65%); transition: background .5s; }
+
+.sx-tag { position: absolute; left: 24px; bottom: 14px; z-index: 1; padding: 6px 12px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: rgba(10, 8, 10, .6); border: 1px solid color-mix(in srgb, var(--eco-c) 65%, transparent); backdrop-filter: blur(8px); }
+
+.sx-panel-body { padding: 8px 26px 24px; }
+
+.sx-panel-body > *, .sx-photo img { transition: opacity .3s, transform .3s; }
+
+.sx-panel.is-swapping .sx-panel-body > *, .sx-panel.is-swapping .sx-photo img { opacity: 0; transform: translateY(8px); }
+
+.sx-quote { font-family: var(--ff-head); font-weight: 700; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.3; letter-spacing: -.01em; margin-bottom: 8px; }
+
+.sx-desc { font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .72); margin-bottom: 16px; }
+
+.sx-feats { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+
+.sx-feats li { display: flex; gap: 10px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .07); transition: border-color .3s, background .3s, transform .3s; }
+
+.sx-feats li:hover { border-color: color-mix(in srgb, var(--eco-c) 50%, transparent); background: rgba(255, 255, 255, .06); transform: translateY(-2px); }
+
+.sx-feats .fi { flex: 0 0 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--eco-c), color-mix(in srgb, var(--eco-c) 50%, #000)); box-shadow: 0 6px 14px -6px var(--eco-c); }
+
+.sx-feats .fi svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.sx-feats li { align-items: center; }
+
+.sx-feats h4 { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+
+.sx-panel-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+.sx-cta { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 13.5px; color: #fff; background: var(--grad-fire); box-shadow: 0 14px 30px -12px rgba(255, 106, 0, .8); transition: transform .3s var(--ease-spring); }
+
+.sx-cta:hover { transform: translateY(-2px) scale(1.03); }
+
+.sx-hint { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255, 255, 255, .5); }
+
+.sx-hint i { width: 7px; height: 7px; border-radius: 50%; background: var(--eco-c); animation: fxBlink 1.6s infinite; }
+
+/* entrance */
+.sx-head > *, .sx-system, .sx-panel { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease-out-expo), transform .9s var(--ease-out-expo); }
+
+.sx.is-in .sx-head > *, .sx.is-in .sx-system, .sx.is-in .sx-panel { opacity: 1; transform: none; }
+
+.sx.is-in .sx-head > :nth-child(2) { transition-delay: .1s; }
+
+.sx.is-in .sx-head > :nth-child(3) { transition-delay: .2s; }
+
+.sx.is-in .sx-system { transition-delay: .25s; }
+
+.sx.is-in .sx-panel { transition-delay: .4s; }
+
+/* ---------- 11. REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .sx-corona,
+.sx-flare,
+.sx-core,
+.sx-core::before,
+.sx-orbit.faint,
+.sx-moon,
+.sx-nebula,
+.sx-orbit.comet,
+.sx-planet.is-active .sx-ball::after { animation: none !important; }
+    .sx-head > *,
+.sx-system,
+.sx-panel { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ---------- Tighter, even spacing between sections ----------
+   One rule for every section after the hero so the gaps stay consistent. */
+.sx { padding-top: 64px; padding-bottom: 64px; }
+
+.sx { padding-top: 48px; }
+
+@media (max-width: 760px) {
+    .sx { padding-top: 44px; padding-bottom: 44px; }
+    .sx { padding-top: 32px; }
+}
+
+/* ---------- Ecosystem panel: bigger photo, short text, animated swap ---------- */
+.sx-photo { height: 260px; }
+
+.sx-photo img { animation: sxKen 14s ease-in-out infinite alternate; }
+
+.sx-tag { font-size: 11px; padding: 7px 14px; }
+
+.sx-panel-body { padding: 14px 26px 24px; }
+
+.sx-quote { font-size: clamp(22px, 2vw, 26px); margin-bottom: 6px; }
+
+.sx-desc { font-size: 15px; margin-bottom: 18px; color: rgba(255, 255, 255, .7); }
+
+.sx-feats li { padding: 12px 14px; opacity: 1; transform: none; animation: sxFeatIn .55s var(--ease-out-expo) backwards; animation-delay: calc(var(--i, 0) * 90ms + .1s); }
+
+.sx-feats .fi { animation: sxIcoPop .6s var(--ease-spring) backwards; animation-delay: calc(var(--i, 0) * 90ms + .25s); }
+
+.sx-panel.is-swapping .sx-feats li { animation: none; }
+
+.sx-cta { padding: 14px 24px; font-size: 14.5px; }
+
+@media (max-width: 640px) {
+    .sx-photo { height: 200px; }
+    .sx-panel-body { padding: 12px 18px 20px; }
+    .sx-quote { font-size: 20px; }
+    .sx-desc { font-size: 14px; margin-bottom: 14px; }
+    .sx-feats { grid-template-columns: 1fr; gap: 8px; margin-bottom: 18px; }
+    .sx-feats li:nth-child(n+4) { display: none; }
+    /* phones: 3 key features */
+    .sx-feats li { padding: 10px 12px; }
+    .sx-cta { width: 100%; justify-content: center; }
+    .sx-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sx-photo img, .sx-feats li, .sx-feats .fi { animation: none !important; }
+}
+
+/* Demo button takes the selected role's colour (orange / red / yellow / green) */
+.sx-cta { background: linear-gradient(135deg, color-mix(in srgb, var(--eco-c) 78%, #fff), var(--eco-c) 55%, color-mix(in srgb, var(--eco-c) 75%, #000)); box-shadow: 0 14px 30px -12px var(--eco-c); transition: background .5s, box-shadow .5s, color .5s, transform .3s var(--ease-spring); }
+
+.sx[data-role="reception"] .sx-cta, .sx[data-role="member"] .sx-cta { color: #17130A; }
+
+.sx-desc { max-width: 520px; line-height: 1.6; }
+
+/* ---------- Compact rhythm (final): less space between and inside sections ---------- */
+.sx { padding-top: 52px; padding-bottom: 52px; }
+
+.sx { padding-top: 40px; }
+
+.sx-head { margin-bottom: 18px; }
+
+.sx-title { margin: 12px 0 10px; }
+
+@media (max-width: 760px) {
+    .sx { padding-top: 34px; padding-bottom: 34px; }
+    .sx { padding-top: 26px; }
+    .sx-title { margin: 10px 0 8px; }
+}
+
+/* ---------- Extra-compact pass: trims the leftover empty bands ---------- */
+.sx { padding-top: 40px; padding-bottom: 40px; }
+
+.sx { padding-top: 32px; }
+
+@media (max-width: 760px) {
+    .sx { padding-top: 28px; padding-bottom: 28px; }
+    .sx { padding-top: 22px; }
+}
+
+/* ---------- Ecosystem: softer glow behind the core, bigger orbits, more motion ---------- */
+/* 1. calmer background around "Fytsi one platform" */
+.sx-corona { inset: -26%; background: radial-gradient(circle, rgba(255, 176, 32, .26) 0%, rgba(255, 106, 0, .13) 34%, rgba(225, 29, 72, .05) 54%, transparent 70%); }
+
+.sx-core { box-shadow: 0 0 46px 8px rgba(255, 140, 30, .45), 0 0 110px 24px rgba(255, 106, 0, .16), inset -14px -18px 40px rgba(110, 28, 4, .6), inset 10px 12px 30px rgba(255, 210, 150, .4); animation-name: sxPulseSoft; }
+
+.sx-nebula.n1 { background: rgba(255, 106, 0, .09); }
+
+.sx-nebula.n2 { background: rgba(225, 29, 72, .07); }
+
+/* 2. bigger orbit system */
+.sx-wrap { max-width: 1440px; }
+
+.sx-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; }
+
+.sx-system { aspect-ratio: 1.08 / 1; min-height: 560px; }
+
+@media (max-width: 1020px) {
+    .sx-grid { grid-template-columns: 1fr; }
+    .sx-system { min-height: 520px; }
+}
+
+@media (max-width: 640px) {
+    .sx-system { aspect-ratio: 1 / 1; min-height: 340px; }
+}
+
+/* 3. more animation */
+/* energy waves pulsing out of the core */
+.sx-wave { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255, 170, 80, .55); opacity: 0; animation: sxWave 4.2s cubic-bezier(.2, .6, .3, 1) infinite; pointer-events: none; }
+
+.sx-wave.w2 { animation-delay: 1.4s; border-color: rgba(255, 110, 140, .45); }
+
+.sx-wave.w3 { animation-delay: 2.8s; }
+
+/* extra comets racing round the orbits */
+.sx-orbit.comet.c4 { stroke: #FFE3B0; stroke-width: 2; stroke-dasharray: 36 964; animation-duration: 5.5s; filter: drop-shadow(0 0 6px #FFB020); }
+
+.sx-orbit.comet.c5 { stroke: #C084FC; stroke-width: 2; stroke-dasharray: 44 956; animation-duration: 16s; filter: drop-shadow(0 0 6px #7C3AED); }
+
+/* main orbit gently shimmers */
+.sx-orbit.main { animation: sxShimmer 3.6s ease-in-out infinite; }
+
+/* the logo inside the core floats */
+.sx-core-logo { animation: sxLogo 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .sx-wave, .sx-orbit.main, .sx-core-logo, .sx-orbit.comet.c4, .sx-orbit.comet.c5 { animation: none; }
+    .sx-wave { display: none; }
+}
+
+/* Ecosystem: smaller centre core, so the (now larger) orbits get the space */
+.sx-sun { width: clamp(92px, 18%, 160px); }
+
+.sx-core { gap: 4px; }
+
+.sx-core b { font-size: clamp(12px, 1.1vw, 16px); }
+
+.sx-core small { font-size: clamp(6px, .5vw, 8px); }
+
+/* Ecosystem (final sizing): bigger role planets, tighter orbits, compact system */
+.sx-system { aspect-ratio: 1.12 / 1; min-height: 480px; }
+
+@media (max-width: 1020px) {
+    .sx-system { min-height: 440px; }
+}
+
+@media (max-width: 640px) {
+    .sx-system { aspect-ratio: 1.02 / 1; min-height: 310px; }
+}
+
+.sx-planet { transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 48px)) scale(var(--s, 1)); }
+
+.sx-ball { width: 96px; height: 96px; }
+
+.sx-ball svg { width: 36px; height: 36px; animation: sxIcon 3.6s ease-in-out infinite; }
+
+.sx-name { font-size: 14px; }
+
+@media (max-width: 640px) {
+    .sx-planet { transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 32px)) scale(var(--s, 1)); }
+    .sx-ball { width: 64px; height: 64px; }
+    .sx-ball svg { width: 25px; height: 25px; }
+    .sx-name { font-size: 11px; }
+}
+
+/* each planet has its own little spinning ring with a satellite dot */
+.sx-ball::before { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--c) 55%, transparent); background: radial-gradient(circle at 50% 0, var(--c) 0 3px, transparent 4px); animation: spinSlow 7s linear infinite; pointer-events: none; }
+
+.sx-planet:nth-of-type(2n) .sx-ball::before { animation-direction: reverse; animation-duration: 9s; }
+
+.sx-planet.is-active .sx-ball::before { border-style: solid; border-color: color-mix(in srgb, var(--c) 80%, transparent); animation-duration: 3s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .sx-ball::before, .sx-ball svg { animation: none; }
+}
+
+/* Ecosystem: trim the empty space above & below the orbits */
+.sx-system { aspect-ratio: 1.32 / 1; min-height: 440px; }
+
+.sx-grid { align-items: center; }
+
+@media (max-width: 1020px) {
+    .sx-system { aspect-ratio: 1.2 / 1; min-height: 380px; }
+}
+
+@media (max-width: 640px) {
+    .sx-system { aspect-ratio: 1.1 / 1; min-height: 290px; }
+}
+
+/* Ecosystem panel: "Book a free demo" + "Explore <role> app" side by side, both in the role colour */
+.sx-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.sx-explore { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+
+.sx-explore span[aria-hidden] { transition: transform .3s; }
+
+.sx-explore:hover span[aria-hidden] { transform: translateY(3px); }
+
+.sx-panel-foot { row-gap: 12px; }
+
+@media (max-width: 640px) {
+    .sx-btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
+    .sx-btns .sx-cta { width: 100%; justify-content: center; padding: 13px 10px; font-size: 13px; white-space: nowrap; }
+}
+
+/* ---------- Ecosystem panel on phones: narrower, shorter, 2 features + "Show 1 more" ---------- */
+.sx-more { display: none; }
+
+@media (max-width: 640px) {
+    .sx-panel { width: 94%; max-width: 420px; margin: 0 auto; border-radius: 20px; }
+    .sx-photo { height: 140px; }
+    .sx-panel-body { padding: 4px 14px 16px; }
+    .sx-quote { font-size: 16.5px; margin-bottom: 6px; }
+    .sx-desc { font-size: 12.5px; line-height: 1.5; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .sx-feats { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .sx-feats li { padding: 8px; gap: 8px; border-radius: 12px; }
+    .sx-feats .fi { flex-basis: 26px; height: 26px; border-radius: 8px; }
+    .sx-feats .fi svg { width: 13px; height: 13px; }
+    .sx-feats h4 { font-size: 11.5px; }
+    .sx-feats li:nth-child(n+3) { display: none; }
+    .sx-panel.feats-open .sx-feats li:nth-child(3) { display: flex; grid-column: 1 / -1; }
+    .sx-more { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 14px; padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; color: #fff; cursor: pointer; background: rgba(255, 255, 255, .06); border: 1.5px solid color-mix(in srgb, var(--eco-c) 70%, transparent); }
+    .sx-more svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+    .sx-panel.feats-open .sx-more svg { transform: rotate(180deg); }
+    .sx-btns .sx-cta { padding: 11px 8px; font-size: 12px; gap: 5px; }
+}
+
+/* Ecosystem panel (phones): 2 features + a round arrow button beside them; arrow opens the other 2 */
+@media (max-width: 640px) {
+    .sx-feats-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+    .sx-feats-row .sx-feats { flex: 1; min-width: 0; margin-bottom: 0; }
+    .sx-feats li:nth-child(n+3) { display: none; }
+    .sx-panel.feats-open .sx-feats li:nth-child(n+3) { display: flex; grid-column: auto; animation: sxFeatIn .45s var(--ease-out-expo) both; }
+    .sx-more { flex: none; width: 34px; height: 34px; margin: 4px 0 0; padding: 0; justify-content: center; border-radius: 50%; background: color-mix(in srgb, var(--eco-c) 18%, transparent); border: 1.5px solid color-mix(in srgb, var(--eco-c) 75%, transparent); box-shadow: 0 6px 16px -8px var(--eco-c); }
+    .sx-more svg { width: 16px; height: 16px; }
+}
+
+/* Ecosystem panel on phones: short copy, no Explore button, demo button centred */
+.sx-panel .d-short { display: none; }
+
+@media (max-width: 640px) {
+    .sx-panel .d-full { display: none; }
+    .sx-panel .d-short { display: inline; }
+    .sx-desc { -webkit-line-clamp: unset; display: block; }
+    .sx-explore { display: none !important; }
+    .sx-btns { display: flex; justify-content: center; }
+    .sx-btns .sx-cta { width: auto; min-width: 70%; padding: 12px 22px; font-size: 13.5px; }
+    .sx-panel-foot { justify-content: center; }
+}
+
+/* Ecosystem panel (phones): narrower box, taller photo, slimmer demo button */
+@media (max-width: 640px) {
+    .sx-panel { width: 88%; max-width: 380px; }
+    .sx-photo { height: 210px; }
+    .sx-photo img { object-position: center 25%; }
+    .sx-btns .sx-cta { min-width: 0; width: auto; padding: 11px 24px; font-size: 13px; }
+}
+
+/* Phones: orbit only — the role card beside it is hidden (the Roles section below covers each role) */
+@media (max-width: 640px) {
+    .sx-panel { display: none; }
+    .sx-grid { gap: 0; }
+}
+
+/* Orbit: all four roles stay highlighted; the selected one is larger with a ping ring */
+#ecosystem .sx-planet { opacity: 1; }
+
+#ecosystem .sx-planet .sx-ball {
+    color: #fff;
+    background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 55%, #fff) 0%, var(--c) 45%, color-mix(in srgb, var(--c) 45%, #000) 100%);
+    box-shadow: inset -10px -12px 20px rgba(0, 0, 0, .35), 0 0 0 6px color-mix(in srgb, var(--c) 22%, transparent), 0 0 38px 2px color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+#ecosystem .sx-planet .sx-name { border-color: color-mix(in srgb, var(--c) 65%, transparent); }
+
+#ecosystem .sx-planet .sx-name small { color: rgba(255, 255, 255, .8); }
+
+#ecosystem .sx-planet.is-active .sx-ball { transform: scale(1.12); box-shadow: inset -10px -12px 20px rgba(0, 0, 0, .35), 0 0 0 8px color-mix(in srgb, var(--c) 32%, transparent), 0 0 60px 8px color-mix(in srgb, var(--c) 75%, transparent); }
+
+/* TRIAL: ecosystem without the warm background glow (delete this block to restore) */
+#ecosystem.sx { background: #09090B; }
+
+#ecosystem .sx-nebula, #ecosystem .sx-corona { display: none; }
+
+.sx-core-logo { background: #160D0B; border-radius: 50%; padding: 5px; width: 44%; }
+
+/* ecosystem orbits on phones: role planets clearly smaller than the centre */
+@media (max-width: 640px) {
+    .sx-planet { gap: 5px; transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 21px)) scale(var(--s, 1)); }
+    .sx-ball { width: 42px; height: 42px; border-width: 1.2px; }
+    .sx-ball svg { width: 17px; height: 17px; }
+    .sx-ball::after { inset: -6px; }
+    .sx-name { font-size: 10.5px; padding: 3px 9px; }
+}
+
+@media (max-width: 380px) {
+    .sx-ball { width: 38px; height: 38px; }
+    .sx-planet { transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 19px)) scale(var(--s, 1)); }
+}

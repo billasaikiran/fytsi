@@ -1,0 +1,328 @@
+/* Download + get in touch — styles */
+
+@keyframes apFloat { 50% { transform: translateY(-14px); } }
+
+@keyframes apBar { 50% { transform: scaleY(.6); } }
+
+@keyframes apFeed { 0%, 100% { opacity: .45; transform: none; } 8%, 30% { opacity: 1; transform: translateX(3px); background: rgba(255, 255, 255, .11); } }
+
+@keyframes apBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+/* ---------- 8. DOWNLOAD + CONTACT (ap-) ----------
+   Fits one screen on laptops. Phone in the middle of slowly turning rings,
+   with four role cards floating around it at fixed spots (they never collide). */
+.ap {
+    position: relative; isolation: isolate; overflow: hidden; color: #fff;
+    min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 100px 0 50px;
+    background:
+        radial-gradient(760px 620px at 76% 52%, rgba(255, 106, 0, .28), transparent 62%),
+        radial-gradient(620px 520px at 6% 0%, rgba(225, 29, 72, .15), transparent 60%),
+        linear-gradient(180deg, #0B0A0D 0%, #150D0A 100%);
+}
+
+.ap > .wrap { width: 100%; }
+
+.ap-bg i { position: absolute; z-index: -1; border-radius: 50%; filter: blur(90px); animation: ambientDrift 14s ease-in-out infinite; }
+
+.ap-bg i:nth-child(1) { width: 380px; height: 380px; right: 8%; top: 10%; background: rgba(255, 176, 32, .16); }
+
+.ap-bg i:nth-child(2) { width: 320px; height: 320px; right: 26%; bottom: -80px; background: rgba(225, 29, 72, .16); animation-delay: -5s; }
+
+.ap-bg i:nth-child(3) { width: 260px; height: 260px; left: 30%; top: 30%; background: rgba(255, 106, 0, .08); animation-delay: -9s; }
+
+.ap-lines { position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px); background-size: 60px 60px; -webkit-mask-image: radial-gradient(ellipse at 70% 50%, #000 15%, transparent 65%); mask-image: radial-gradient(ellipse at 70% 50%, #000 15%, transparent 65%); }
+
+.ap-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+
+@media (max-width: 960px) {
+    .ap { min-height: 0; padding: 90px 0 70px; }
+    .ap-grid { grid-template-columns: 1fr; }
+}
+
+.ap-label { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #FFC79A; background: rgba(255, 106, 0, .12); border: 1px solid rgba(255, 106, 0, .4); }
+
+.ap-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--fire); animation: hxPulse 2s infinite; }
+
+.ap-title { margin: 18px 0 16px; font-family: var(--ff-head); font-weight: 900; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.03; letter-spacing: -.035em; }
+
+.ap-title em { display: block; font-style: normal; background: var(--grad-fire); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+.ap-sub { max-width: 540px; font-size: 16.5px; line-height: 1.7; color: rgba(255, 255, 255, .74); }
+
+.ap-points { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 22px 0 26px; }
+
+.ap-points li { display: inline-flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 600; color: rgba(255, 255, 255, .88); }
+
+.ap-points li::before { content: '✓'; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 900; color: #FFB37A; background: rgba(255, 106, 0, .16); border: 1px solid rgba(255, 106, 0, .4); }
+
+.ap-stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+.ap-store { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px 12px 18px; border-radius: 16px; color: #fff; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .18); transition: transform .3s var(--ease-spring), background .3s; }
+
+.ap-store.play { background: #fff; color: #14110F; border-color: #fff; box-shadow: 0 18px 36px -14px rgba(0, 0, 0, .6); }
+
+.ap-store svg { width: 26px; height: 26px; fill: currentColor; }
+
+.ap-store.play svg { fill: #01875F; }
+
+.ap-store span { display: flex; flex-direction: column; line-height: 1.1; }
+
+.ap-store small { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+
+.ap-store b { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+
+.ap-store:hover { transform: translateY(-3px); }
+
+.ap-qr { padding: 10px 14px 10px 10px; border-radius: 16px; background: rgba(255, 255, 255, .95); color: #14110F; }
+
+.ap-qr .app-qr-code { width: 60px; height: 60px; }
+
+.ap-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .1); }
+
+.ap-demo { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border-radius: 16px; font-weight: 800; font-size: 15px; color: #fff; background: var(--grad-fire); box-shadow: 0 18px 36px -14px rgba(255, 106, 0, .85); transition: transform .3s var(--ease-spring); }
+
+.ap-demo svg { width: 20px; height: 20px; fill: currentColor; }
+
+.ap-demo:hover { transform: translateY(-3px); }
+
+.ap-chip { display: inline-flex; align-items: center; gap: 11px; padding: 9px 16px 9px 9px; border-radius: 16px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); transition: background .3s, border-color .3s, transform .3s var(--ease-spring); }
+
+.ap-chip svg { width: 36px; height: 36px; padding: 9px; border-radius: 11px; background: rgba(255, 106, 0, .14); stroke: #FFB37A; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ap-chip span { display: flex; flex-direction: column; font-weight: 700; font-size: 14px; line-height: 1.25; }
+
+.ap-chip small { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; opacity: .6; }
+
+.ap-chip:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 106, 0, .5); transform: translateY(-3px); }
+
+/* visual */
+.ap-visual { position: relative; width: 100%; max-width: 580px; margin: 0 auto; display: grid; place-items: center; padding: 10px 0; }
+
+.ap-rings { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+
+.ap-rings span { position: absolute; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .08); animation: spinSlow linear infinite; }
+
+.ap-rings .r1 { width: 100%; animation-duration: 70s; }
+
+.ap-rings .r2 { width: 78%; border-style: dashed; border-color: rgba(255, 170, 110, .22); animation-duration: 45s; animation-direction: reverse; }
+
+.ap-rings .r3 { width: 56%; border-color: rgba(255, 106, 0, .3); box-shadow: inset 0 0 80px rgba(255, 106, 0, .14), 0 0 80px rgba(255, 106, 0, .1); animation-duration: 26s; }
+
+.ap-rings i { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #FFB020; box-shadow: 0 0 14px 4px rgba(255, 140, 40, .8); }
+
+.ap-rings .r2 i { top: auto; bottom: -4px; width: 8px; height: 8px; margin-left: -4px; background: #fff; box-shadow: 0 0 12px 3px rgba(255, 255, 255, .6); }
+
+.ap-rings .r3 i { background: #E11D48; box-shadow: 0 0 14px 4px rgba(225, 29, 72, .8); }
+
+.ap-phone {
+    position: relative; z-index: 2; height: min(680px, calc(100svh - 170px)); min-height: 540px; aspect-ratio: 9 / 19; padding: 10px; border-radius: 48px;
+    background: linear-gradient(145deg, #3a3236, #121014 40%, #2a2226);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 60px 120px -30px rgba(0, 0, 0, .95), 0 0 120px -20px rgba(255, 106, 0, .55);
+    animation: apFloat 7s ease-in-out infinite;
+}
+
+@media (max-width: 960px) {
+    .ap-phone { height: 600px; min-height: 0; }
+}
+
+@media (max-width: 480px) {
+    .ap-phone { height: 560px; }
+}
+
+.ap-screen { position: relative; height: 100%; border-radius: 38px; overflow: hidden; padding: 40px 16px 16px; display: flex; flex-direction: column; gap: 11px; background: radial-gradient(120% 60% at 50% 0%, #3b1509, transparent 60%), linear-gradient(180deg, #120d10, #0a0809); }
+
+.ap-notch { position: absolute; top: 11px; left: 50%; width: 32%; height: 20px; border-radius: 12px; transform: translateX(-50%); background: #000; }
+
+.ap-app-head { display: flex; align-items: center; gap: 8px; font-weight: 900; font-style: italic; letter-spacing: .12em; font-size: 16px; }
+
+.ap-app-head b { color: var(--fire-2); }
+
+.ap-app-logo { width: 26px; height: 26px; }
+
+.ap-live { margin-left: auto; font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; border-radius: 99px; color: #4ADE80; background: rgba(74, 222, 128, .14); }
+
+.ap-hello { font-size: 12px; color: rgba(255, 255, 255, .55); }
+
+.ap-stat { padding: 11px 12px; border-radius: 15px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .08); }
+
+.ap-stat small { display: block; font-size: 10px; color: rgba(255, 255, 255, .55); }
+
+.ap-stat b { font-size: 17px; font-weight: 800; }
+
+.ap-stat.big b { font-size: 34px; letter-spacing: -.03em; background: var(--grad-fire); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+.ap-spark { display: flex; align-items: flex-end; gap: 5px; height: 40px; margin-top: 6px; }
+
+.ap-spark i { flex: 1; border-radius: 3px; background: linear-gradient(180deg, #FFB020, #E11D48); transform-origin: bottom; animation: apBar 2.4s ease-in-out infinite; }
+
+.ap-spark i:nth-child(1) { height: 30%; }
+
+.ap-spark i:nth-child(2) { height: 55%; animation-delay: -.3s; }
+
+.ap-spark i:nth-child(3) { height: 42%; animation-delay: -.6s; }
+
+.ap-spark i:nth-child(4) { height: 70%; animation-delay: -.9s; }
+
+.ap-spark i:nth-child(5) { height: 58%; animation-delay: -1.2s; }
+
+.ap-spark i:nth-child(6) { height: 85%; animation-delay: -1.5s; }
+
+.ap-spark i:nth-child(7) { height: 66%; animation-delay: -1.8s; }
+
+.ap-spark i:nth-child(8) { height: 100%; animation-delay: -2.1s; }
+
+.ap-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+.ap-feed { display: flex; flex-direction: column; gap: 6px; flex: 1 1 0; min-height: 0; overflow: hidden; }
+
+.ap-feed-item { flex-shrink: 0; }
+
+.ap-feed-item { position: relative; padding: 9px 10px 9px 22px; border-radius: 12px; font-size: 11px; font-weight: 600; background: rgba(255, 255, 255, .05); animation: apFeed 6s ease-in-out infinite; }
+
+.ap-feed-item::before { content: ''; position: absolute; left: 10px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+
+.ap-feed-item:nth-child(2) { animation-delay: 2s; }
+
+.ap-feed-item:nth-child(3) { animation-delay: 4s; }
+
+.ap-install { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border-radius: 14px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #fff; background: var(--grad-fire); animation: hxPulse 2.2s infinite; transition: filter .3s; }
+
+.ap-install svg { width: 16px; height: 16px; fill: currentColor; }
+
+.ap-install:hover { filter: brightness(1.12); }
+
+/* floating role cards (fixed spots, gentle bob) */
+.ap-float { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 10px 15px 10px 10px; border-radius: 16px; background: rgba(20, 17, 22, .8); border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: apBob 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.5s); opacity: 0; translate: 0 24px; transition: opacity .8s var(--ease-out-expo), translate .8s var(--ease-out-expo); }
+
+.ap.is-in .ap-float { opacity: 1; translate: 0 0; transition-delay: calc(.6s + var(--i) * .15s); }
+
+.ap-float-ico { flex: 0 0 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--c); box-shadow: 0 8px 18px -8px var(--c); }
+
+.ap-float-ico svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ap-float small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+
+.ap-float b { display: block; font-size: 13px; font-weight: 700; white-space: nowrap; }
+
+.ap-float.f1 { left: -6%; top: 12%; }
+
+.ap-float.f2 { right: -8%; top: 30%; }
+
+.ap-float.f3 { left: -10%; top: 60%; }
+
+.ap-float.f4 { right: -6%; bottom: 14%; }
+
+@media (max-width: 560px) {
+    .ap-float { padding: 7px 11px 7px 7px; gap: 8px; }
+    .ap-float-ico { flex-basis: 28px; height: 28px; }
+    .ap-float b { font-size: 11px; }
+    .ap-float small { font-size: 9px; }
+    .ap-float.f1 { left: -2%; }
+    .ap-float.f3 { left: -3%; }
+    .ap-float.f2, .ap-float.f4 { right: -3%; }
+}
+
+/* entrance */
+.ap-copy > *, .ap-visual { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease-out-expo), transform .9s var(--ease-out-expo); }
+
+.ap.is-in .ap-copy > *, .ap.is-in .ap-visual { opacity: 1; transform: none; }
+
+.ap.is-in .ap-copy > :nth-child(2) { transition-delay: .08s; }
+
+.ap.is-in .ap-copy > :nth-child(3) { transition-delay: .16s; }
+
+.ap.is-in .ap-copy > :nth-child(4) { transition-delay: .24s; }
+
+.ap.is-in .ap-copy > :nth-child(5) { transition-delay: .32s; }
+
+.ap.is-in .ap-copy > :nth-child(6) { transition-delay: .4s; }
+
+.ap.is-in .ap-visual { transition-delay: .2s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .ap-rings span,
+.ap-float,
+.ap,
+.ap-bg i,
+.ap-streaks i,
+.ap-phone,
+.ap-spark i,
+.ap-feed-item,
+.ap-install { animation: none !important; }
+    .ap-copy > *,
+.ap-visual { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .ap-float { opacity: 1 !important; translate: none !important; }
+}
+
+/* Download section: hide demo / mail / call buttons on desktop, keep them on mobile */
+@media (min-width: 961px) {
+    .ap-contact { display: none; }
+}
+
+.ap { padding-top: 64px; padding-bottom: 64px; }
+
+.ap { min-height: 0; }
+
+@media (max-width: 760px) {
+    .ap { padding-top: 44px; padding-bottom: 44px; }
+}
+
+.ap { padding-top: 52px; padding-bottom: 52px; }
+
+.ap-title { margin: 12px 0 10px; }
+
+.ap-grid { gap: 36px; }
+
+@media (max-width: 760px) {
+    .ap { padding-top: 34px; padding-bottom: 34px; }
+    .ap-title { margin: 10px 0 8px; }
+    .ap-grid { gap: 24px; }
+}
+
+.ap { padding-top: 40px; padding-bottom: 40px; }
+
+@media (max-width: 760px) {
+    .ap { padding-top: 28px; padding-bottom: 28px; }
+}
+
+/* ---------- Download: Google Play + App Store side by side, always ---------- */
+.ap-stores { flex-wrap: nowrap; }
+
+@media (max-width: 600px) {
+    .ap-stores { gap: 10px; }
+    .ap-store { flex: 1 1 0; min-width: 0; justify-content: center; gap: 8px; padding: 10px 10px; border-radius: 14px; }
+    .ap-store svg { width: 22px; height: 22px; flex: none; }
+    .ap-store small { font-size: 8.5px; letter-spacing: .06em; white-space: nowrap; }
+    .ap-store b { font-size: 15.5px; white-space: nowrap; }
+}
+
+/* ---------- Download buttons (final): Google Play | App Store in one row, QR card below ---------- */
+.ap-stores { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 14px; align-items: stretch; }
+
+.ap-store { justify-content: flex-start; gap: 14px; padding: 14px 22px 14px 18px; min-height: 68px; border-radius: 18px; }
+
+.ap-store svg { width: 34px; height: 34px; flex: none; }
+
+.ap-store small { font-size: 10.5px; white-space: nowrap; }
+
+.ap-store b { font-size: 21px; white-space: nowrap; }
+
+.ap-stores .ap-qr { grid-column: 1 / -1; justify-self: start; display: flex; align-items: center; gap: 14px; }
+
+.ap-stores .ap-qr[hidden] { display: none; }
+
+@media (max-width: 600px) {
+    .ap-stores { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ap-store { justify-content: center; gap: 8px; padding: 10px; min-height: 56px; border-radius: 14px; }
+    .ap-store svg { width: 24px; height: 24px; }
+    .ap-store small { font-size: 8.5px; }
+    .ap-store b { font-size: 15.5px; }
+}
+
+/* Download section: short description on phones only */
+.ap-sub .d-short { display: none; }
+
+@media (max-width: 600px) {
+    .ap-sub .d-full { display: none; }
+    .ap-sub .d-short { display: inline; }
+}
