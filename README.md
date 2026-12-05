@@ -39,7 +39,7 @@ npm run dev      # http://localhost:3000, updates as you save
 npm run build    # writes the finished static site to out/
 ```
 
-Upload the contents of `out/` to any static host. The pages are served at `/privacy-policy`, `/terms` and `/security`; `privacy-policy.html` and the other `.html` addresses also work.
+Upload the contents of `out/` to any static host. Live site: https://fytsi.vercel.app (Vercel builds it on every push to main). The old `.html` addresses redirect to the new ones (see `vercel.json`).
 
 ## Rules
 

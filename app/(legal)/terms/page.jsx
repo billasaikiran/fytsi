@@ -6,8 +6,8 @@ export default function Page() {
         <>
             <title>Terms &amp; Conditions — Fytsi</title>
             <meta name="description" content="The terms for using Fytsi, the gym management app by Ramagiri Essor Private Limited: accounts, plans and payments, acceptable use, and your responsibilities." />
-            <link rel="canonical" href="https://www.fytsi.com/terms.html" />
-            <meta property="og:url" content="https://www.fytsi.com/terms.html" />
+            <link rel="canonical" href="https://www.fytsi.com/terms" />
+            <meta property="og:url" content="https://www.fytsi.com/terms" />
             <meta property="og:title" content={"Terms & Conditions — Fytsi"} />
             <meta property="og:description" content="The terms for using Fytsi, the gym management app by Ramagiri Essor Private Limited: accounts, plans and payments, acceptable use, and your responsibilities." />
             {/* Logo, drawn once and reused everywhere with <svg><use href="#fy-logo"/></svg> */}

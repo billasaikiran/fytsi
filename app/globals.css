@@ -331,7 +331,7 @@ body { overflow-x: clip; }
     #fwy stop { animation: none !important; }
 }
 
-/* ===== Homepage security strip (scs-) — summary; full detail on security.html ===== */
+/* ===== Homepage security strip (scs-) — summary; full detail on the security page ===== */
 .scs { position: relative; overflow: hidden; padding: 72px 0; background: #FBF7F2; color: #171019; scroll-margin-top: 70px; }
 
 .scs::before { content: ""; position: absolute; right: -160px; top: -200px; width: 520px; height: 520px; border-radius: 50%; background: #FFC3A0; filter: blur(110px); opacity: .5; pointer-events: none; }

@@ -201,7 +201,7 @@ nav { padding: 14px 40px; }
     .nav-phone { animation: none; }
 }
 
-/* ===== Sub-pages: security.html, privacy-policy.html (lg-) ===== */
+/* ===== Sub-pages: security, privacy-policy pages (lg-) ===== */
 .is-subpage .header { background: rgba(14, 11, 16, .96); }
 
 /* call button in the mobile header: always a perfect circle */

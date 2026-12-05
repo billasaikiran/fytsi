@@ -6,8 +6,8 @@ export default function Page() {
         <>
             <title>Security at Fytsi — How We Protect Your Gym’s Data</title>
             <meta name="description" content="How Fytsi protects gym data: encryption in transit and at rest, role-based access, verified sign-in, daily backups and DPDP Act 2023 aligned privacy." />
-            <link rel="canonical" href="https://www.fytsi.com/security.html" />
-            <meta property="og:url" content="https://www.fytsi.com/security.html" />
+            <link rel="canonical" href="https://www.fytsi.com/security" />
+            <meta property="og:url" content="https://www.fytsi.com/security" />
             <meta property="og:title" content="Security at Fytsi — How We Protect Your Gym’s Data" />
             <meta property="og:description" content="How Fytsi protects gym data: encryption in transit and at rest, role-based access, verified sign-in, daily backups and DPDP Act 2023 aligned privacy." />
             {/* Logo, drawn once and reused everywhere with <svg><use href="#fy-logo"/></svg> */}

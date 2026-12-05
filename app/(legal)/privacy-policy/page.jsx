@@ -6,8 +6,8 @@ export default function Page() {
         <>
             <title>Privacy Policy — Fytsi</title>
             <meta name="description" content="How Fytsi, a product of Ramagiri Essor Private Limited, collects, uses and protects personal data, and your rights under India’s DPDP Act, 2023." />
-            <link rel="canonical" href="https://www.fytsi.com/privacy-policy.html" />
-            <meta property="og:url" content="https://www.fytsi.com/privacy-policy.html" />
+            <link rel="canonical" href="https://www.fytsi.com/privacy-policy" />
+            <meta property="og:url" content="https://www.fytsi.com/privacy-policy" />
             <meta property="og:title" content="Privacy Policy — Fytsi" />
             <meta property="og:description" content="How Fytsi, a product of Ramagiri Essor Private Limited, collects, uses and protects personal data, and your rights under India’s DPDP Act, 2023." />
             {/* Logo, drawn once and reused everywhere with <svg><use href="#fy-logo"/></svg> */}
