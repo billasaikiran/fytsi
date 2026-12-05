@@ -332,7 +332,7 @@
     .fx-meta { margin-bottom: 6px; }
     .fx-label { font-size: 8px; padding: 3px 7px; letter-spacing: .08em; }
     .fx-body h3 { font-size: 14px; line-height: 1.2; margin-bottom: 5px; }
-    .fx-body p { font-size: 11px; line-height: 1.45; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .fx-body p { font-size: 11px; line-height: 1.45; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .fx-tags { gap: 4px; }
     .fx-tags li { font-size: 9px; padding: 3px 6px; border-radius: 6px; }
     .fx-tags li:nth-child(n+2) { display: none; }
@@ -358,7 +358,7 @@
     .fx-meta { margin-bottom: 6px; }
     .fx-label { font-size: 8px; padding: 3px 7px; letter-spacing: .08em; }
     .fx-body h3 { font-size: 13.5px; line-height: 1.2; margin-bottom: 5px; }
-    .fx-body p { font-size: 11px; line-height: 1.45; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .fx-body p { font-size: 11px; line-height: 1.45; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .fx-tags li { font-size: 9px; padding: 3px 6px; border-radius: 6px; }
     .fx-tags li:nth-child(n+2) { display: none; }
     .fx-card::before { display: none; }
