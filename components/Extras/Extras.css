@@ -317,3 +317,16 @@ body.lc-on .get-bar { display: none !important; }
 body.lc-on .whatsapp-float { bottom: 98px; transition: bottom .4s; }
 
 body.lc-on .go-top { bottom: 168px; }
+
+/* Small "live" dots next to section labels: the ripple ring is a separate layer that grows and fades
+   (transform + opacity, drawn by the graphics chip) instead of animating box-shadow. */
+main .sx-label i, main .fs-label i, main .ap-label i, main .shp-badge i, main #shop .shp-badge i, main .rl-label i, main .vg-badge i {
+    position: relative; animation: none; box-shadow: none; }
+main .sx-label i::after, main .fs-label i::after, main .ap-label i::after, main .shp-badge i::after, main .rl-label i::after, main .vg-badge i::after {
+    content: ''; position: absolute; inset: 0; border-radius: 50%; background: inherit; pointer-events: none;
+    animation: fyPing 2s ease-out infinite; }
+main .vg-badge i::after, main #shop .shp-badge i::after { animation-duration: 1.8s; }
+@keyframes fyPing { from { transform: scale(1); opacity: .6; } to { transform: scale(4.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    main .sx-label i::after, main .fs-label i::after, main .ap-label i::after, main .shp-badge i::after, main .rl-label i::after, main .vg-badge i::after { animation: none; opacity: 0; }
+}

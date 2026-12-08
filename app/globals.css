@@ -284,3 +284,25 @@ html { -webkit-text-size-adjust: 100%; -moz-text-size-adjust: 100%; text-size-ad
 
 /* Off-screen sections: pause their CSS animations (set by components/SiteScripts.jsx) */
 .is-offscreen, .is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
+
+/* Lower sections are only drawn when they come near the screen (content-visibility).
+   Same look and same animations; the browser just skips work for parts nobody can see yet.
+   The sizes are close guesses so the scroll bar stays steady; "auto" keeps the real size once drawn.
+   Not used on sections with scroll-driven animation (#why) or sticky cards (#compare). */
+#roles, #videos, #shop, #pricing, #download, #story { content-visibility: auto; }
+/* While jumping to a section (menu link or /#section address) everything is drawn, so the jump lands exactly */
+html.cv-all #roles, html.cv-all #videos, html.cv-all #shop, html.cv-all #pricing, html.cv-all #download, html.cv-all #story { content-visibility: visible; }
+#roles { contain-intrinsic-size: auto 1260px; }
+#videos { contain-intrinsic-size: auto 730px; }
+#shop { contain-intrinsic-size: auto 800px; }
+#pricing { contain-intrinsic-size: auto 1290px; }
+#download { contain-intrinsic-size: auto 700px; }
+#story { contain-intrinsic-size: auto 730px; }
+@media (max-width: 767px) {
+    #roles { contain-intrinsic-size: auto 700px; }
+    #videos { contain-intrinsic-size: auto 1050px; }
+    #shop { contain-intrinsic-size: auto 750px; }
+    #pricing { contain-intrinsic-size: auto 1620px; }
+    #download { contain-intrinsic-size: auto 1035px; }
+    #story { contain-intrinsic-size: auto 1050px; }
+}

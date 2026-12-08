@@ -34,6 +34,7 @@ export default function Why() {
                             {/* 1 · Revenue */}
                             <article className="fx-card" style={{ "--c1": "#FF7A1A", "--c2": "#FFB067", "--c3": "#E8590C" }}>
                                 <div className="fx-tilt">
+                                    <span className="fx-ring" aria-hidden="true" />
                                     <div className="fx-face">
                                         <div className="fx-bg" />
                                         <div className="fx-art">
@@ -85,6 +86,7 @@ export default function Why() {
                             {/* 2 · QR check-in */}
                             <article className="fx-card" style={{ "--c1": "#38BDF8", "--c2": "#7DD3FC", "--c3": "#0EA5E9" }}>
                                 <div className="fx-tilt">
+                                    <span className="fx-ring" aria-hidden="true" />
                                     <div className="fx-face">
                                         <div className="fx-bg" />
                                         <div className="fx-art">
@@ -148,6 +150,7 @@ export default function Why() {
                             {/* 3 · Members */}
                             <article className="fx-card" style={{ "--c1": "#34D399", "--c2": "#6EE7B7", "--c3": "#10B981" }}>
                                 <div className="fx-tilt">
+                                    <span className="fx-ring" aria-hidden="true" />
                                     <div className="fx-face">
                                         <div className="fx-bg" />
                                         <div className="fx-art">
@@ -222,6 +225,7 @@ export default function Why() {
                             {/* 4 · Trainers */}
                             <article className="fx-card" style={{ "--c1": "#A78BFA", "--c2": "#C4B5FD", "--c3": "#8B5CF6" }}>
                                 <div className="fx-tilt">
+                                    <span className="fx-ring" aria-hidden="true" />
                                     <div className="fx-face">
                                         <div className="fx-bg" />
                                         <div className="fx-art">
@@ -278,6 +282,7 @@ export default function Why() {
                             {/* 5 · Workout planning */}
                             <article className="fx-card" style={{ "--c1": "#FB7185", "--c2": "#FDA4AF", "--c3": "#E11D48" }}>
                                 <div className="fx-tilt">
+                                    <span className="fx-ring" aria-hidden="true" />
                                     <div className="fx-face">
                                         <div className="fx-bg" />
                                         <div className="fx-art">
@@ -335,6 +340,7 @@ export default function Why() {
                             {/* 6 · Membership & renewals */}
                             <article className="fx-card" style={{ "--c1": "#FBBF24", "--c2": "#FDE68A", "--c3": "#F59E0B" }}>
                                 <div className="fx-tilt">
+                                    <span className="fx-ring" aria-hidden="true" />
                                     <div className="fx-face">
                                         <div className="fx-bg" />
                                         <div className="fx-art">
@@ -386,6 +392,7 @@ export default function Why() {
                             {/* 7 · Attendance analytics */}
                             <article className="fx-card" style={{ "--c1": "#2DD4BF", "--c2": "#99F6E4", "--c3": "#0D9488" }}>
                                 <div className="fx-tilt">
+                                    <span className="fx-ring" aria-hidden="true" />
                                     <div className="fx-face">
                                         <div className="fx-bg" />
                                         <div className="fx-art">
@@ -427,6 +434,7 @@ export default function Why() {
                             {/* 8 · Multi-branch */}
                             <article className="fx-card" style={{ "--c1": "#818CF8", "--c2": "#C7D2FE", "--c3": "#6366F1" }}>
                                 <div className="fx-tilt">
+                                    <span className="fx-ring" aria-hidden="true" />
                                     <div className="fx-face">
                                         <div className="fx-bg" />
                                         <div className="fx-art">
@@ -498,6 +506,7 @@ export default function Why() {
                             {/* 9 · Digital front desk */}
                             <article className="fx-card" style={{ "--c1": "#F87171", "--c2": "#FECACA", "--c3": "#DC2626" }}>
                                 <div className="fx-tilt">
+                                    <span className="fx-ring" aria-hidden="true" />
                                     <div className="fx-face">
                                         <div className="fx-bg" />
                                         <div className="fx-art">
@@ -552,6 +561,7 @@ export default function Why() {
                             {/* 10 · One connected platform */}
                             <article className="fx-card" style={{ "--c1": "#FF6A00", "--c2": "#FB7185", "--c3": "#A78BFA" }}>
                                 <div className="fx-tilt">
+                                    <span className="fx-ring" aria-hidden="true" />
                                     <div className="fx-face">
                                         <div className="fx-bg" />
                                         <div className="fx-art">

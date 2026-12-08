@@ -379,15 +379,7 @@ function setupIntro() {
         function cleanup() {
             done = true; cancelAnimationFrame(raf);
             if (el.parentNode) el.parentNode.removeChild(el);
-            root.classList.remove('fy-intro', 'fy-lite');
-        }
-        /* Phones: a short, light intro (logo + name fade in, about 1 second), no canvas or heavy effects */
-        if (root.classList.contains('fy-lite')) {
-            el.querySelectorAll('canvas').forEach(function (c) { c.remove(); });
-            el.classList.add('go');
-            later(function () { leave(true); }, 1300);
-            setTimeout(function () { if (!done) cleanup(); }, 3000); // hard stop
-            return;
+            root.classList.remove('fy-intro');
         }
     
         /* ---------- canvas: embers, comets, spark bursts ---------- */

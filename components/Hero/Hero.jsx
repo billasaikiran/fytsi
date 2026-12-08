@@ -224,15 +224,7 @@ export function initHeroVideo() {
             mo.observe(root, { attributes: true, attributeFilter: ['class'] });
         };
         const kick = () => afterIntro(start);
-        if (small) {
-            // Phones: the poster photo shows first; the video starts when the visitor touches/scrolls, or after 6 s.
-            // This keeps the first seconds calm (faster on slow phones) and saves data for visitors who leave quickly.
-            let fired = false;
-            const go = () => { if (fired) return; fired = true; ['touchstart', 'scroll', 'pointerdown', 'keydown'].forEach(ev => window.removeEventListener(ev, go)); kick(); };
-            ['touchstart', 'scroll', 'pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, go, { once: true, passive: true }));
-            const later = () => setTimeout(go, 6000);
-            if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
-        } else if (document.readyState === 'complete') kick(); else window.addEventListener('load', kick, { once: true });
+        if (document.readyState === 'complete') kick(); else window.addEventListener('load', kick, { once: true });
     }
 
     function update() {

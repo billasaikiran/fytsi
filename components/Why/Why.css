@@ -1,11 +1,9 @@
 /* Why gyms choose Fytsi — styles */
 
-@property --fx-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 
 /* all cards same height; margin (not gap) keeps the loop seamless */
 @keyframes fxMarquee { to { transform: translateX(-50%); } }
 
-@keyframes fxSpinBorder { to { --fx-angle: 360deg; } }
 
 @keyframes fxFloat { 50% { transform: translateY(-7px); } }
 
@@ -127,15 +125,24 @@
     position: relative; height: 100%; padding: 1.5px; border-radius: 26px; transform-style: preserve-3d;
     transform: perspective(900px) translate3d(0, var(--ty, 0px), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition: transform .28s ease-out, box-shadow .4s;
-    background: conic-gradient(from var(--fx-angle), rgba(255, 255, 255, .13) 0 48%, var(--c1) 70%, var(--c2) 86%, rgba(255, 255, 255, .13) 100%);
-    animation: fxSpinBorder 8s linear infinite; box-shadow: 0 26px 44px -32px var(--c1);
+    background: rgba(255, 255, 255, .13); box-shadow: 0 26px 44px -32px var(--c1);
 }
 
-.fx-card:nth-child(2n) .fx-tilt { animation-delay: -2.5s; }
+/* Spinning gradient border: a big conic-gradient square rotates behind the card face.
+   Rotating (transform) runs on the graphics chip, so it stays smooth and costs the page almost nothing. */
+.fx-ring { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.fx-ring::before { content: ''; position: absolute; left: 50%; top: 50%; width: 260%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    background: conic-gradient(rgba(255, 255, 255, .13) 0 48%, var(--c1) 70%, var(--c2) 86%, rgba(255, 255, 255, .13) 100%);
+    animation: fxRingSpin 8s linear infinite; will-change: transform; }
+@keyframes fxRingSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
 
-.fx-card:nth-child(3n) .fx-tilt { animation-delay: -5s; }
+.fx-card:nth-child(2n) .fx-ring::before { animation-delay: -2.5s; }
 
-.fx-card:hover .fx-tilt { --ty: -8px; animation-duration: 2.8s; box-shadow: 0 44px 70px -30px var(--c1), 0 0 44px -12px var(--c2); }
+.fx-card:nth-child(3n) .fx-ring::before { animation-delay: -5s; }
+
+.fx-card:hover .fx-tilt { --ty: -8px; box-shadow: 0 44px 70px -30px var(--c1), 0 0 44px -12px var(--c2); }
+
+.fx-card:hover .fx-ring::before { animation-duration: 2.8s; }
 
 .fx-face { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: 24.5px; transform-style: preserve-3d; background: radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c1) 28%, transparent), transparent 62%), radial-gradient(90% 60% at 100% 100%, color-mix(in srgb, var(--c3) 22%, transparent), transparent 60%), linear-gradient(165deg, #18161C, #0F0E12); }
 
@@ -517,3 +524,5 @@
 #why .fx-cta { margin-top: 10px; }
 
 #why { padding-bottom: 14px; }
+
+@media (prefers-reduced-motion: reduce) { .fx-ring::before { animation: none; } }
