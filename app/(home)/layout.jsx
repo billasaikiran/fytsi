@@ -47,8 +47,7 @@ export default function RootLayout({ children }) {
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
                 <link rel="preconnect" href="https://images.pexels.com" />
-                <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-                <link rel="preload" as="image" fetchPriority="high" href={"https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1280"} />
+                <link rel="preload" as="image" fetchPriority="high" href={"https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1280"} imageSrcSet={"https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=640 640w, https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=960 960w, https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1280 1280w, https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1920 1920w"} imageSizes="100vw" />
                 {/* Fonts load without holding up the first paint (text shows in a system font for a moment, then swaps) */}
                 <link rel="preload" as="style" href={"https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap"} />
                 <script dangerouslySetInnerHTML={{ __html: "(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap';document.head.appendChild(l)})()" }} />
@@ -60,8 +59,8 @@ export default function RootLayout({ children }) {
                 <SiteScripts />
                 {children}
                 {/* GSAP (scroll animations) loads before the page scripts start */}
-                <Script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" strategy="beforeInteractive" />
-                <Script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" strategy="beforeInteractive" />
+                <Script src="/vendor/gsap-3.12.5/gsap.min.js" strategy="beforeInteractive" />
+                <Script src="/vendor/gsap-3.12.5/ScrollTrigger.min.js" strategy="beforeInteractive" />
             </body>
         </html>
     );

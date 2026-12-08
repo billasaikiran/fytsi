@@ -11,6 +11,7 @@ export default function SiteScripts() {
         if (document.readyState === 'complete') setTimeout(refresh, 0);
         else window.addEventListener('load', refresh, { once: true });
         restoreScrollOnBack();
+        pauseOffscreenAnimations();
     }, []);
     return null;
 }
@@ -36,4 +37,14 @@ function restoreScrollOnBack() {
     const stop = () => { window.removeEventListener('load', go); };
     window.addEventListener('wheel', stop, { once: true, passive: true });
     window.addEventListener('touchstart', stop, { once: true, passive: true });
+}
+
+/* CSS animations in sections that are off screen are paused (class .is-offscreen, see globals.css).
+   Phones then only run the animations the visitor can actually see. */
+function pauseOffscreenAnimations() {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting));
+    }, { rootMargin: '150px 0px' });
+    document.querySelectorAll('main section, body > section, section[id]').forEach(s => io.observe(s));
 }

@@ -9,18 +9,6 @@
 /* ---------- 6. SHOP — COMING SOON (shp-) ---------- */
 .shp { position: relative; isolation: isolate; overflow: hidden; padding: 110px 0 90px; color: #fff; background: linear-gradient(160deg, #0B0A10 0%, #151021 50%, #0B0A10 100%); }
 
-.shp-aurora i { position: absolute; border-radius: 50%; filter: blur(100px); z-index: -1; animation: ambientDrift 14s ease-in-out infinite; }
-
-.shp-aurora i:nth-child(1) { width: 560px; height: 380px; left: -120px; top: 10%; background: rgba(255, 106, 0, .30); }
-
-.shp-aurora i:nth-child(2) { width: 520px; height: 380px; right: -140px; top: 30%; background: rgba(225, 29, 72, .26); animation-delay: -4s; }
-
-.shp-aurora i:nth-child(3) { width: 460px; height: 320px; left: 40%; bottom: -160px; background: rgba(139, 92, 246, .26); animation-delay: -8s; }
-
-.shp-giant { position: absolute; left: 0; top: 52px; z-index: -1; display: flex; width: max-content; white-space: nowrap; font-family: var(--ff-head); font-weight: 900; font-size: clamp(70px, 11vw, 150px); letter-spacing: -.04em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .07); animation: hxMarquee 60s linear infinite; pointer-events: none; }
-
-.shp-giant span { padding-right: .3em; }
-
 .shp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 10px; }
 
 .shp-head > div:first-child { max-width: 700px; }
@@ -34,8 +22,6 @@
 .shp-title em { font-style: normal; background: linear-gradient(90deg, #FFB020, #FF6A00, #FB7185, #C084FC); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 
 .shp-sub { font-size: 16px; line-height: 1.7; font-weight: 400; color: rgba(255, 255, 255, .7); }
-
-.shp-controls { flex-shrink: 0; }
 
 @media (max-width: 760px) {
     .shp-head { flex-direction: column; align-items: flex-start; }
@@ -73,10 +59,6 @@
 
 .shp-body p { font-size: 13.5px; line-height: 1.55; color: rgba(255, 255, 255, .65); min-height: 42px; }
 
-.shp-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .1); }
-
-.shp-launch { font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--pc) 70%, #fff); }
-
 .shp-btn { border: 0; cursor: pointer; padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #fff; background: color-mix(in srgb, var(--pc) 85%, #000); transition: transform .3s var(--ease-spring), background .3s; }
 
 .shp-btn:hover { transform: scale(1.06); background: var(--pc); }
@@ -85,19 +67,12 @@
 
 .shp-foot a { color: var(--fire-2); font-weight: 700; }
 
-@media (prefers-reduced-motion: reduce) {
-    .shp-giant,
-.shp-aurora i { animation: none !important; }
-}
-
 /* ---------- 14. SHOP HEADING: centred, one line each ---------- */
 .shp-head { flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; margin: 0 auto 26px; }
 
 .shp-title { margin: 18px 0 12px; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.15; }
 
 .shp-sub { font-size: 16.5px; }
-
-.shp-controls { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
 
 @media (min-width: 1100px) {
     .shp-title, .shp-sub { white-space: nowrap; }
@@ -122,14 +97,6 @@
 .shp-title em {
     font-style: normal;
     background: linear-gradient(90deg, #FFB020 0%, #FF6A00 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-/* "right inside the app." : red */
-.shp-title .shp-accent {
-    background: linear-gradient(90deg, #FF4D4D 0%, #E11D48 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -222,11 +189,7 @@
 
 .shp-body p { font-size: 12.5px; line-height: 1.5; min-height: 0; }
 
-.shp-bottom { margin-top: 12px; padding-top: 12px; }
-
 .shp-btn { padding: 8px 13px; font-size: 11.5px; }
-
-.shp-launch { font-size: 11.5px; }
 
 @media (max-width: 640px) {
     .shp-card { flex-basis: 220px; }
@@ -237,8 +200,6 @@
    Shop: light editorial layout (warm paper, ink text, scrolling cards)
    ========================================================================== */
 .shp { background: #EFEBE4; color: #141210; }
-
-.shp-aurora, .shp-giant { display: none; }
 
 .shp .shp-head { display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 40px; text-align: left; margin: 0 0 28px; }
 

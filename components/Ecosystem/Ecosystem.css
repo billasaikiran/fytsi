@@ -452,12 +452,6 @@
 /* Ecosystem panel: "Book a free demo" + "Explore <role> app" side by side, both in the role colour */
 .sx-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
-.sx-explore { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
-
-.sx-explore span[aria-hidden] { transition: transform .3s; }
-
-.sx-explore:hover span[aria-hidden] { transform: translateY(3px); }
-
 .sx-panel-foot { row-gap: 12px; }
 
 @media (max-width: 640px) {
@@ -504,7 +498,7 @@
     .sx-panel .d-full { display: none; }
     .sx-panel .d-short { display: inline; }
     .sx-desc { -webkit-line-clamp: unset; line-clamp: unset; display: block; }
-    .sx-explore { display: none !important; }
+    
     .sx-btns { display: flex; justify-content: center; }
     .sx-btns .sx-cta { width: auto; min-width: 70%; padding: 12px 22px; font-size: 13.5px; }
     .sx-panel-foot { justify-content: center; }

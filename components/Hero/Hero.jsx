@@ -18,7 +18,9 @@ export default function Hero() {
                The poster photo shows while the video loads, or if it can't play.
                ===================================================== */}
             <section className="hx" id="hero" aria-labelledby="heroTitle">
-                <video className="hx-video" id="heroVideo" autoPlay muted loop playsInline preload="none" poster={"https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1280"} aria-hidden="true">
+                {/* Poster photo (sized for each screen); the video plays on top of it once loaded */}
+                <img className="hx-poster" src={"https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1280"} srcSet={"https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=640 640w, https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=960 960w, https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1280 1280w, https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1920 1920w"} sizes="100vw" fetchPriority="high" alt="" aria-hidden="true" />
+                <video className="hx-video" id="heroVideo" autoPlay muted loop playsInline preload="none" aria-hidden="true">
                     {/* Stock clip: "Man Doing Battle Ropes", Pexels video 6390166 (free license), 1920×1080, 4.2 MB. */}
                     {/* Served from Cloudinary (auto quality, resized, no audio): ~1.2 MB on laptops, ~0.6 MB on phones.
                        Local fallback: videos/hero-battle-ropes.mp4 */}
@@ -222,7 +224,15 @@ export function initHeroVideo() {
             mo.observe(root, { attributes: true, attributeFilter: ['class'] });
         };
         const kick = () => afterIntro(start);
-        if (document.readyState === 'complete') kick(); else window.addEventListener('load', kick, { once: true });
+        if (small) {
+            // Phones: the poster photo shows first; the video starts when the visitor touches/scrolls, or after 6 s.
+            // This keeps the first seconds calm (faster on slow phones) and saves data for visitors who leave quickly.
+            let fired = false;
+            const go = () => { if (fired) return; fired = true; ['touchstart', 'scroll', 'pointerdown', 'keydown'].forEach(ev => window.removeEventListener(ev, go)); kick(); };
+            ['touchstart', 'scroll', 'pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, go, { once: true, passive: true }));
+            const later = () => setTimeout(go, 6000);
+            if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+        } else if (document.readyState === 'complete') kick(); else window.addEventListener('load', kick, { once: true });
     }
 
     function update() {
