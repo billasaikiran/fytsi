@@ -40,7 +40,10 @@ export default function RootLayout({ children }) {
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
                 <link rel="preconnect" href="https://images.pexels.com" />
                 <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-                <link href={"https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap"} rel="stylesheet" />
+                {/* Fonts load without holding up the first paint (text shows in a system font for a moment, then swaps) */}
+                <link rel="preload" as="style" href={"https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap"} />
+                <script dangerouslySetInnerHTML={{ __html: "(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap';document.head.appendChild(l)})()" }} />
+                <noscript><link href={"https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap"} rel="stylesheet" /></noscript>
                 <link rel="icon" type="image/svg+xml" href="/images/fytsi-mark.svg" />
             </head>
             <body className="is-subpage">

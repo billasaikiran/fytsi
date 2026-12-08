@@ -71,7 +71,7 @@ export default function FounderStory() {
                         </div>
                     </div>
                     <figure className="fs-visual">
-                        <img src={"https://images.pexels.com/photos/13863730/pexels-photo-13863730.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Modern gym floor ready for members, the kind of gym Fytsi is built for" width="1100" height="1200" loading="lazy" />
+                        <img src={"https://images.pexels.com/photos/13863730/pexels-photo-13863730.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="Modern gym floor ready for members, the kind of gym Fytsi is built for" width="1100" height="1200" loading="lazy" />
                         {' '}
                         <span className="fs-badge">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -115,7 +115,7 @@ export function StoryPopup() {
                 <div className="story-modal-backdrop" id="closeStoryBackdrop" />
                 <div className="story-modal-box">
                     <div className="sm-hero">
-                        <img src={"https://images.pexels.com/photos/13863730/pexels-photo-13863730.jpeg?auto=compress&cs=tinysrgb&w=900"} alt="" width="900" height="400" />
+                        <img src={"https://images.pexels.com/photos/13863730/pexels-photo-13863730.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=900"} alt="" width="900" height="400" />
                         {' '}
                         <span className="sm-label">The story behind Fytsi</span>
                         {' '}

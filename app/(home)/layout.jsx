@@ -48,10 +48,13 @@ export default function RootLayout({ children }) {
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
                 <link rel="preconnect" href="https://images.pexels.com" />
                 <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-                <link rel="preload" as="image" fetchPriority="high" href={"https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&w=1280"} />
-                <link href={"https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap"} rel="stylesheet" />
+                <link rel="preload" as="image" fetchPriority="high" href={"https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1280"} />
+                {/* Fonts load without holding up the first paint (text shows in a system font for a moment, then swaps) */}
+                <link rel="preload" as="style" href={"https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap"} />
+                <script dangerouslySetInnerHTML={{ __html: "(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap';document.head.appendChild(l)})()" }} />
+                <noscript><link href={"https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap"} rel="stylesheet" /></noscript>
                 <link rel="icon" type="image/svg+xml" href="/images/fytsi-mark.svg" />
-                <script dangerouslySetInnerHTML={{ __html: "try{if(!sessionStorage.getItem('fyIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fy-intro');['/images/intro-l0.webp','/images/intro-l1.webp','/images/intro-l2.webp','/images/intro-l3.webp','/images/intro-l4.webp','/images/intro-tag.webp'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=h;document.head.appendChild(l)});setTimeout(function(){if(!window.fyIntroStarted)document.documentElement.classList.remove('fy-intro')},4000)}}catch(e){}" }} />
+                <script dangerouslySetInnerHTML={{ __html: "try{if(!sessionStorage.getItem('fyIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var lite=matchMedia('(max-width: 767px)').matches;document.documentElement.classList.add('fy-intro');if(lite)document.documentElement.classList.add('fy-lite');['/images/intro-l0.webp','/images/intro-l1.webp','/images/intro-l2.webp','/images/intro-l3.webp','/images/intro-l4.webp'].concat(lite?['/images/fytsi-mark-256.webp']:['/images/intro-tag.webp']).forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=h;document.head.appendChild(l)});setTimeout(function(){if(!window.fyIntroStarted)document.documentElement.classList.remove('fy-intro','fy-lite')},lite?2500:4000)}}catch(e){}" }} />
             </head>
             <body>
                 <SiteScripts />

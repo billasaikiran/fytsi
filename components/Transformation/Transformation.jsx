@@ -62,7 +62,7 @@ export default function Transformation() {
                             </div>
                             <div className="gx-visual">
                                 <figure>
-                                    <img src={"https://images.pexels.com/photos/16345589/pexels-photo-16345589.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Member scanning a QR code with her phone" loading="lazy" decoding="async" width="1100" height="800" />
+                                    <img src={"https://images.pexels.com/photos/16345589/pexels-photo-16345589.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="Member scanning a QR code with her phone" loading="lazy" decoding="async" width="1100" height="800" />
                                 </figure>
                                 <div className="gx-widget" aria-hidden="true">
                                     <strong><i />Live attendance</strong>
@@ -115,7 +115,7 @@ export default function Transformation() {
                             </div>
                             <div className="gx-visual">
                                 <figure>
-                                    <img src={"https://images.pexels.com/photos/6612717/pexels-photo-6612717.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Member paying at the gym counter with a phone" loading="lazy" decoding="async" width="1100" height="800" />
+                                    <img src={"https://images.pexels.com/photos/6612717/pexels-photo-6612717.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="Member paying at the gym counter with a phone" loading="lazy" decoding="async" width="1100" height="800" />
                                 </figure>
                                 <div className="gx-widget" aria-hidden="true">
                                     <strong><i />Payments</strong>
@@ -168,7 +168,7 @@ export default function Transformation() {
                             </div>
                             <div className="gx-visual">
                                 <figure>
-                                    <img src={"https://images.pexels.com/photos/3912952/pexels-photo-3912952.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Workout being tracked on a phone during training" loading="lazy" decoding="async" width="1100" height="800" />
+                                    <img src={"https://images.pexels.com/photos/3912952/pexels-photo-3912952.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="Workout being tracked on a phone during training" loading="lazy" decoding="async" width="1100" height="800" />
                                 </figure>
                                 <div className="gx-widget" aria-hidden="true">
                                     <strong><i />Today’s workout</strong>
@@ -221,7 +221,7 @@ export default function Transformation() {
                             </div>
                             <div className="gx-visual">
                                 <figure>
-                                    <img src={"https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Personal trainer coaching a client through a dumbbell workout" loading="lazy" decoding="async" width="1100" height="800" />
+                                    <img src={"https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="Personal trainer coaching a client through a dumbbell workout" loading="lazy" decoding="async" width="1100" height="800" />
                                 </figure>
                                 <div className="gx-widget" aria-hidden="true">
                                     <strong><i />Assignments</strong>
@@ -274,7 +274,7 @@ export default function Transformation() {
                             </div>
                             <div className="gx-visual">
                                 <figure>
-                                    <img src={"https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Gym member checking her workout plan on the member app" loading="lazy" decoding="async" width="1100" height="800" />
+                                    <img src={"https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="Gym member checking her workout plan on the member app" loading="lazy" decoding="async" width="1100" height="800" />
                                 </figure>
                                 <div className="gx-widget" aria-hidden="true">
                                     <strong><i />Member app</strong>
@@ -327,7 +327,7 @@ export default function Transformation() {
                             </div>
                             <div className="gx-visual">
                                 <figure>
-                                    <img src={"https://images.pexels.com/photos/17763560/pexels-photo-17763560.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="High-protein bars for post-workout nutrition" loading="lazy" decoding="async" width="1100" height="800" />
+                                    <img src={"https://images.pexels.com/photos/17763560/pexels-photo-17763560.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="High-protein bars for post-workout nutrition" loading="lazy" decoding="async" width="1100" height="800" />
                                 </figure>
                                 <div className="gx-widget" aria-hidden="true">
                                     <strong><i />Today’s diet</strong>
@@ -380,7 +380,7 @@ export default function Transformation() {
                             </div>
                             <div className="gx-visual">
                                 <figure>
-                                    <img src={"https://images.pexels.com/photos/8555324/pexels-photo-8555324.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Front desk staff helping a member check in" loading="lazy" decoding="async" width="1100" height="800" />
+                                    <img src={"https://images.pexels.com/photos/8555324/pexels-photo-8555324.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="Front desk staff helping a member check in" loading="lazy" decoding="async" width="1100" height="800" />
                                 </figure>
                                 <div className="gx-widget" aria-hidden="true">
                                     <strong><i />Today at the gym</strong>
@@ -433,7 +433,7 @@ export default function Transformation() {
                             </div>
                             <div className="gx-visual">
                                 <figure>
-                                    <img src={"https://images.pexels.com/photos/6476589/pexels-photo-6476589.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Owner checking a revenue chart on a tablet" loading="lazy" decoding="async" width="1100" height="800" />
+                                    <img src={"https://images.pexels.com/photos/6476589/pexels-photo-6476589.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="Owner checking a revenue chart on a tablet" loading="lazy" decoding="async" width="1100" height="800" />
                                 </figure>
                                 <div className="gx-widget" aria-hidden="true">
                                     <strong><i />Owner dashboard</strong>
@@ -486,7 +486,7 @@ export default function Transformation() {
                             </div>
                             <div className="gx-visual">
                                 <figure>
-                                    <img src={"https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Gym owner standing on his gym floor" loading="lazy" decoding="async" width="1100" height="800" />
+                                    <img src={"https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="Gym owner standing on his gym floor" loading="lazy" decoding="async" width="1100" height="800" />
                                 </figure>
                                 <div className="gx-widget" aria-hidden="true">
                                     <strong><i />Reports</strong>
@@ -539,7 +539,7 @@ export default function Transformation() {
                             </div>
                             <div className="gx-visual">
                                 <figure>
-                                    <img src={"https://images.pexels.com/photos/6298479/pexels-photo-6298479.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Fitness app open on a smartphone" loading="lazy" decoding="async" width="1100" height="800" />
+                                    <img src={"https://images.pexels.com/photos/6298479/pexels-photo-6298479.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="Fitness app open on a smartphone" loading="lazy" decoding="async" width="1100" height="800" />
                                 </figure>
                                 <div className="gx-widget" aria-hidden="true">
                                     <strong><i />Your Fytsi account</strong>

@@ -477,3 +477,15 @@ html.fy-intro .fyi { background: radial-gradient(ellipse 70% 60% at 50% 46%, #16
 
 /* intro exit: plain sharp fade, quicker when skipped */
 .fyi.is-out { filter: none !important; transform: none !important; transition: opacity .7s ease; }
+
+/* Phones (html.fy-lite): short, light intro. Only the logo and the name fade in, then the page shows.
+   The heavy parts (canvases, 3D logo, glows, blur filters) are hidden so slow phones load fast. */
+html.fy-lite .fyi-fx, html.fy-lite .fyi-stars, html.fy-lite .fyi-halo, html.fy-lite .fyi-arc, html.fy-lite .fyi-mark3d,
+html.fy-lite .fyi-shine, html.fy-lite .fyi-flash, html.fy-lite .fyi-shock, html.fy-lite .fyi-blast, html.fy-lite .fyi-floor,
+html.fy-lite .fyi-tagrow, html.fy-lite .fyi-skip, html.fy-lite .fyi-l::after { display: none !important; }
+html.fy-lite .fyi-scene { animation: none !important; }
+html.fy-lite .fyi-left { background: url(/images/fytsi-mark-256.webp) center / contain no-repeat; animation: fyiLite .45s ease-out both; }
+html.fy-lite .fyi .fyi-l { opacity: 1; transform: none; animation: fyiLite .45s .12s ease-out both !important; }
+html.fy-lite .fyi-l img { filter: none; }
+html.fy-lite .fyi.is-out { transition-duration: .4s; }
+@keyframes fyiLite { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }

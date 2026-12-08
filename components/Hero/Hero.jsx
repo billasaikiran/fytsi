@@ -18,7 +18,7 @@ export default function Hero() {
                The poster photo shows while the video loads, or if it can't play.
                ===================================================== */}
             <section className="hx" id="hero" aria-labelledby="heroTitle">
-                <video className="hx-video" id="heroVideo" autoPlay muted loop playsInline preload="none" poster={"https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&w=1280"} aria-hidden="true">
+                <video className="hx-video" id="heroVideo" autoPlay muted loop playsInline preload="none" poster={"https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1280"} aria-hidden="true">
                     {/* Stock clip: "Man Doing Battle Ropes", Pexels video 6390166 (free license), 1920×1080, 4.2 MB. */}
                     {/* Served from Cloudinary (auto quality, resized, no audio): ~1.2 MB on laptops, ~0.6 MB on phones.
                        Local fallback: videos/hero-battle-ropes.mp4 */}

@@ -54,7 +54,7 @@
 
 .vs-bg { position: absolute; inset: 0; z-index: -1; }
 
-.vs-bg::before { content: ''; position: absolute; inset: 0; background: url('https://images.pexels.com/photos/29392546/pexels-photo-29392546.jpeg?auto=compress&cs=tinysrgb&w=1600') center / cover; filter: grayscale(1) contrast(1.1); opacity: .16; }
+.vs-bg::before { content: ''; position: absolute; inset: 0; background: url('https://images.pexels.com/photos/29392546/pexels-photo-29392546.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1600') center / cover; filter: grayscale(1) contrast(1.1); opacity: .16; }
 
 .vs-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(900px 520px at 82% 8%, rgba(255, 106, 0, .18), transparent 60%), radial-gradient(700px 520px at 0% 92%, rgba(225, 29, 72, .13), transparent 60%), linear-gradient(180deg, #0B0A0D 0%, rgba(11, 10, 13, .55) 30%, rgba(11, 10, 13, .7) 70%, #0B0A0D 100%); }
 
