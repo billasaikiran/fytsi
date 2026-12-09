@@ -27,7 +27,7 @@ export default function Roles() {
                     <div className="rl-grid" id="rlGrid">
                         <article className="rl-card" data-role="owner" style={{ "--c": "#FF6A00" }}>
                             <div className="rl-media">
-                                <img src={"https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1000"} srcSet={"https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=480 480w, https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 800w, https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1000 1000w"} sizes="(max-width: 767px) 100vw, 1000px" alt="Smiling gym owner standing confidently on his gym floor" style={{ objectPosition: "center 20%" }} width="800" height="620" loading="lazy" />
+                                <img src={"https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&w=1000"} alt="Smiling gym owner standing confidently on his gym floor" style={{ objectPosition: "center 20%" }} width="800" height="620" loading="lazy" />
                                 {' '}
                                 <span className="rl-for">For gym owners</span>
                             </div>
@@ -53,7 +53,7 @@ export default function Roles() {
                         </article>
                         <article className="rl-card" data-role="trainer" style={{ "--c": "#E11D48" }}>
                             <div className="rl-media">
-                                <img src={"https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1000"} srcSet={"https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=480 480w, https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 800w, https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1000 1000w"} sizes="(max-width: 767px) 100vw, 1000px" alt="Personal trainer coaching a client through a dumbbell workout with the Fytsi trainer app" width="800" height="620" loading="lazy" />
+                                <img src={"https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&cs=tinysrgb&w=1000"} alt="Personal trainer coaching a client through a dumbbell workout with the Fytsi trainer app" width="800" height="620" loading="lazy" />
                                 {' '}
                                 <span className="rl-for">For personal trainers</span>
                             </div>
@@ -79,7 +79,7 @@ export default function Roles() {
                         </article>
                         <article className="rl-card" data-role="reception" style={{ "--c": "#F59E0B" }}>
                             <div className="rl-media">
-                                <img src={"https://images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1000"} srcSet={"https://images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=480 480w, https://images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 800w, https://images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1000 1000w"} sizes="(max-width: 767px) 100vw, 1000px" alt="Gym member at the reception desk, checked in with the Fytsi gym reception software" width="800" height="620" loading="lazy" />
+                                <img src={"https://images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg?auto=compress&cs=tinysrgb&w=1000"} alt="Gym member at the reception desk, checked in with the Fytsi gym reception software" width="800" height="620" loading="lazy" />
                                 {' '}
                                 <span className="rl-for">For the front desk</span>
                             </div>
@@ -105,7 +105,7 @@ export default function Roles() {
                         </article>
                         <article className="rl-card" data-role="member" style={{ "--c": "#84CC16" }}>
                             <div className="rl-media">
-                                <img src={"https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1000"} srcSet={"https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=480 480w, https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=800 800w, https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1000 1000w"} sizes="(max-width: 767px) 100vw, 1000px" alt="Gym member checking her workout plan on the Fytsi gym member app between sets" width="800" height="620" loading="lazy" />
+                                <img src={"https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&cs=tinysrgb&w=1000"} alt="Gym member checking her workout plan on the Fytsi gym member app between sets" width="800" height="620" loading="lazy" />
                                 {' '}
                                 <span className="rl-for">For gym members</span>
                             </div>

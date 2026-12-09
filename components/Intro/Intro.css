@@ -124,6 +124,14 @@ html.fy-intro .fyi.is-dissolving { background: transparent; pointer-events: none
 
 .fyi-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
 
+/* forge floor */
+.fyi-floor { position: absolute; left: -50%; right: -50%; top: 70%; height: 80%; z-index: 0; opacity: 0;
+    background-image: linear-gradient(rgba(255, 106, 0, .55) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255, 106, 0, .45) 1.5px, transparent 1.5px);
+    background-size: 80px 80px; transform-origin: 50% 0; transform: rotateX(76deg);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 60%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 60%, transparent 100%); transition: opacity .4s; }
+
+.fyi.go .fyi-floor { animation: fyiIn 1.2s .1s ease forwards, fyiRush 1.6s linear infinite; }
+
 .fyi.pre-out .fyi-floor, .fyi.pre-out .fyi-arc { animation: none; opacity: 0; transition: opacity .35s; }
 
 /* scene: mark | gap | text */
@@ -151,6 +159,18 @@ html.fy-intro .fyi.is-dissolving { background: transparent; pointer-events: none
 .fyi.go .fyi-arc .a1 { animation: fyiArc 1.3s .25s cubic-bezier(.4, 0, .2, 1) forwards, fyiTurn 9s 1.5s linear infinite; }
 
 .fyi.go .fyi-arc .a2 { animation: fyiArc 1.3s .45s cubic-bezier(.4, 0, .2, 1) forwards, fyiTurn 13s 1.7s linear infinite reverse; }
+
+.fyi-shock { position: absolute; left: 50%; top: 50%; width: 100%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; border: 3px solid rgba(255, 200, 120, .95); box-shadow: 0 0 40px rgba(255, 120, 20, .8), inset 0 0 40px rgba(255, 120, 20, .5); }
+
+.fyi-shock.s2 { border-width: 1.5px; border-color: rgba(255, 140, 40, .8); }
+
+.fyi.go .fyi-shock { animation: fyiShock .9s 1.35s cubic-bezier(.1, .7, .3, 1) forwards; }
+
+.fyi.go .fyi-shock.s2 { animation: fyiShock 1.3s 1.45s cubic-bezier(.1, .7, .3, 1) forwards; }
+
+.fyi-flash { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; background: radial-gradient(circle at 35% 42%, rgba(255, 240, 215, .9), rgba(255, 150, 50, .3) 22%, transparent 55%); }
+
+.fyi.go .fyi-flash { animation: fyiFlash .8s 1.32s ease-out forwards; }
 
 /* mark: 3D fly-in */
 .fyi-mark3d { position: relative; z-index: 3; width: 100%; height: 100%; opacity: 0; transform-style: preserve-3d; }
@@ -209,7 +229,7 @@ html.fy-intro .fyi.is-dissolving { background: transparent; pointer-events: none
     .fyi-left { width: 31vw; }
     .fyi-right { width: 53vw; }
     .fyi-skip { right: 16px; bottom: 18px; padding: 9px 15px; font-size: 12.5px; }
-    
+    .fyi-floor { top: 64%; background-size: 56px 56px; }
 }
 
 /* ==========================================================================
@@ -268,22 +288,76 @@ html.fy-intro .fyi.is-dissolving { background: transparent; pointer-events: none
 
 .fyi.go .fym-ring { animation-composition: replace; }
 
+/* 5. tilted orbits: the comet passes in front of and behind the mark */
+.fym-orbit { position: absolute; inset: -24%; border-radius: 50%; opacity: 0; pointer-events: none; border: 1.5px solid rgba(255, 180, 90, .35);
+    box-shadow: 0 0 18px rgba(255, 110, 20, .25), inset 0 0 18px rgba(255, 110, 20, .2); }
+
+.fym-orbit i { position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #FFF6DD;
+    box-shadow: 0 0 10px 3px #FFD23F, 0 0 26px 8px #FF6A00, 0 0 50px 14px rgba(255, 45, 120, .6); }
+
+.fym-orbit.o1 { --t: -18deg; transform: rotateZ(var(--t)) rotateX(74deg); }
+
+.fym-orbit.o2 { --t: 32deg; inset: -12%; border-color: rgba(168, 85, 247, .4); transform: rotateZ(var(--t)) rotateX(68deg); }
+
+.fym-orbit.o2 i { box-shadow: 0 0 10px 3px #F0ABFC, 0 0 26px 8px #A855F7, 0 0 50px 14px rgba(34, 211, 238, .5); }
+
+.fyi.go .fym-orbit.o1 { animation: fymOrbitIn .6s 1.45s ease forwards, fymOrbit1 2.4s 1.45s linear infinite; }
+
+.fyi.go .fym-orbit.o2 { animation: fymOrbitIn .6s 1.65s ease forwards, fymOrbit2 3.1s 1.65s linear infinite reverse; }
+
 @media (max-width: 600px) {
     .fyi-mark3d { --step: 1.4px; }
     .fym-ring { inset: -5%; }
-    
-    
-    
+    .fym-orbit.o1 { inset: -12%; }
+    .fym-orbit.o2 { inset: -3%; }
+    .fym-orbit i { width: 8px; height: 8px; margin-left: -4px; top: -4px; }
 }
 
+/* INTRO v3.2: gym-power fire palette (no pink/purple), no floor grid, bomb-blast impact */
+.fyi-floor { display: none !important; }
+
 .fym-ring { background: conic-gradient(from 0deg, #FF6A00, #FFD23F, #FFF6D8, #FF8A00, #E62E00, #8E1200, #FF5A00, #FFB020, #FF6A00); }
+
+.fym-orbit { border-color: rgba(255, 170, 60, .4); }
+
+.fym-orbit i { box-shadow: 0 0 10px 3px #FFE08A, 0 0 26px 8px #FF7A00, 0 0 54px 16px rgba(230, 40, 0, .65); }
+
+.fym-orbit.o2 { border-color: rgba(255, 90, 0, .45); }
+
+.fym-orbit.o2 i { box-shadow: 0 0 10px 3px #FFF1C2, 0 0 26px 8px #FFB020, 0 0 54px 16px rgba(255, 90, 0, .6); }
 
 .fym-face { filter: drop-shadow(0 0 14px rgba(255, 110, 0, .55)); }
 
 .fym-hit { fill: #FFFBEA; }
 
+/* fireball: white-hot core, expands and burns out */
+.fyi-blast { position: absolute; left: 50%; top: 50%; z-index: 4; width: 120%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+    background: radial-gradient(closest-side, #FFFFFF 0%, #FFF1B8 14%, #FFC21A 30%, #FF7A00 48%, rgba(220, 40, 0, .65) 66%, rgba(120, 10, 0, 0) 100%); }
+
+.fyi-blast.b2 { z-index: 1; width: 160%; background: radial-gradient(closest-side, rgba(255, 200, 80, .0) 40%, rgba(255, 140, 0, .55) 62%, rgba(200, 30, 0, .35) 78%, transparent 100%); }
+
+.fyi.go .fyi-blast { animation: fyiBlast 1s 1.3s cubic-bezier(.05, .7, .2, 1) forwards; }
+
+.fyi.go .fyi-blast.b2 { animation: fyiBlast2 1.4s 1.34s cubic-bezier(.1, .7, .3, 1) forwards; }
+
+/* light rays shooting out from the impact */
+.fyi-burst-rays { position: absolute; left: 50%; top: 50%; z-index: 1; width: 420%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+    background: repeating-conic-gradient(from 0deg, rgba(255, 190, 80, .55) 0deg 2.2deg, transparent 2.2deg 11deg);
+    -webkit-mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .5) 35%, transparent 72%); mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .5) 35%, transparent 72%); }
+
+.fyi.go .fyi-burst-rays { animation: fyiRays 1.6s 1.3s cubic-bezier(.1, .8, .3, 1) forwards; }
+
+/* whole-screen white-hot flash, then orange afterglow */
+.fyi-flash { background: radial-gradient(circle at 30% 45%, #FFFFFF, rgba(255, 220, 140, .85) 18%, rgba(255, 110, 0, .45) 42%, rgba(150, 20, 0, .15) 70%, transparent 90%); }
+
+.fyi.go .fyi-flash { animation: fyiFlash2 1s 1.3s ease-out forwards; }
+
 /* camera quake + punch-in on impact */
 .fyi.go .fyi-scene { animation: fyiQuake .7s 1.32s cubic-bezier(.3, .7, .4, 1); }
+
+@media (max-width: 600px) {
+    .fyi-burst-rays { width: 520%; }
+}
 
 /* INTRO v3.3: molten-lava F + explosion background (all code, no images) */
 html.fy-intro .fyi { background: radial-gradient(ellipse 75% 65% at 50% 46%, #2A0402 0%, #0C0101 50%, #000 100%); }
@@ -295,7 +369,74 @@ html.fy-intro .fyi { background: radial-gradient(ellipse 75% 65% at 50% 46%, #2A
 
 .fym-ring.glow { filter: blur(10px); }
 
+.fym-orbit { border-color: rgba(255, 70, 20, .35); }
+
+/* explosion behind everything */
+.fyi-boom { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+.fyi-fire { position: absolute; left: -10%; top: -10%; width: 120%; height: 120%; opacity: 0; mix-blend-mode: screen; will-change: transform, opacity; transform-origin: 50% 46%; }
+
+.fyi.go .fyi-fire { animation: fyiFireIn 1.3s 1.3s cubic-bezier(.08, .75, .25, 1) forwards, fyiFireBreath 5s 2.6s ease-in-out infinite alternate; }
+
+.fyi-boom i { position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; mix-blend-mode: screen;
+    background: radial-gradient(closest-side, var(--c1), var(--c2) 55%, transparent); filter: blur(var(--b, 30px)); will-change: transform, opacity; }
+
+.fyi-boom .core { --x: 50%; --y: 46%; --s: 62vmax; --c1: rgba(255, 110, 30, .95); --c2: rgba(210, 20, 0, .55); --o: .9; --b: 40px; --d: 0s; }
+
+.fyi-boom .rl { --x: 24%; --y: 40%; --s: 46vmax; --c1: rgba(235, 25, 8, .85); --c2: rgba(120, 0, 0, .4); --o: .85; --d: .05s; }
+
+.fyi-boom .rr { --x: 77%; --y: 42%; --s: 46vmax; --c1: rgba(235, 25, 8, .85); --c2: rgba(120, 0, 0, .4); --o: .85; --d: .08s; }
+
+.fyi-boom .top { --x: 50%; --y: 14%; --s: 36vmax; --c1: rgba(255, 90, 20, .8); --c2: rgba(170, 10, 0, .35); --o: .75; --d: .1s; }
+
+.fyi-boom .smk { --c1: rgba(255, 215, 200, .5); --c2: rgba(255, 110, 90, .18); --b: 34px; mix-blend-mode: screen; }
+
+.fyi-boom .sl { --x: 14%; --y: 80%; --s: 34vmax; --o: .75; --d: .2s; }
+
+.fyi-boom .sr { --x: 87%; --y: 76%; --s: 34vmax; --o: .75; --d: .25s; }
+
+.fyi-boom .sb { --x: 50%; --y: 98%; --s: 46vmax; --o: .5; --d: .3s; }
+
+.fyi.go .fyi-boom i { animation: fyiBoomIn 1.4s calc(1.3s + var(--d)) cubic-bezier(.08, .8, .25, 1) forwards, fyiBoomDrift 4.5s calc(2.7s + var(--d)) ease-in-out infinite alternate; }
+
+.fyi.go .fyi-boom .smk { animation: fyiBoomIn 2.2s calc(1.3s + var(--d)) cubic-bezier(.1, .7, .3, 1) forwards, fyiSmoke 5s calc(3.5s + var(--d)) ease-in-out infinite alternate; }
+
+/* glossy floor with red reflection */
+.fyi-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 24%; z-index: 1; pointer-events: none; opacity: 0;
+    background: radial-gradient(ellipse 55% 60% at 50% 0%, rgba(255, 60, 15, .45), transparent 70%), linear-gradient(to bottom, rgba(70, 6, 2, .85), #050000 85%); }
+
+.fyi-ground::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255, 90, 30, .9) 30%, #FFC080 50%, rgba(255, 90, 30, .9) 70%, transparent); box-shadow: 0 0 22px 4px rgba(255, 50, 10, .6); }
+
+.fyi-ground::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 7%, rgba(255, 80, 30, .07) 7% 7.6%); -webkit-mask: linear-gradient(#000, transparent 70%); mask: linear-gradient(#000, transparent 70%); }
+
+.fyi.go .fyi-ground { animation: fyiIn .9s 1.35s ease forwards; }
+
+@media (max-width: 600px) {
+    .fyi-ground { height: 30%; }
+    .fyi-boom .core { --s: 90vmax; }
+}
+
+/* v3.3 tune: darker, redder, more contrast */
+.fyi-fire { left: -15%; top: -15%; width: 130%; height: 130%; }
+
+.fyi.go .fyi-fire { animation: fyiFireIn 1.3s 1.3s cubic-bezier(.08, .75, .25, 1) forwards, fyiFireBreath 5s 2.6s ease-in-out infinite alternate; }
+
+.fyi-boom .core { --c1: rgba(255, 70, 20, .7); --c2: rgba(170, 10, 0, .35); --o: .55; }
+
+.fyi-boom .rl, .fyi-boom .rr { --c1: rgba(220, 20, 6, .7); --c2: rgba(90, 0, 0, .3); --o: .6; }
+
+.fyi-boom .top { --o: .45; }
+
+.fyi-boom .smk { --c1: rgba(255, 200, 185, .32); --c2: rgba(255, 90, 70, .12); }
+
+.fyi-ground { background: radial-gradient(ellipse 50% 70% at 50% 0%, rgba(255, 40, 10, .32), transparent 70%), linear-gradient(to bottom, rgba(30, 2, 1, .7), #000 75%); }
+
+.fyi-ground::after { display: none; }
+
+.fyi-fire { max-width: none; max-height: none; }
+
 /* INTRO v3.4: no fire-cloud background; logo-coloured 3D starfield instead */
+.fyi-boom, .fyi-ground { display: none !important; }
 
 html.fy-intro .fyi { background: radial-gradient(ellipse 70% 60% at 50% 46%, #160503 0%, #060202 50%, #000 100%); }
 

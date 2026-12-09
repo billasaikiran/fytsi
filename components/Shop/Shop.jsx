@@ -89,7 +89,7 @@ export const PRODUCTS = [
 export function initStoreCarousel() {
     const grid = document.getElementById('storeGrid');
     if (!grid) return;
-    const photo = p => p.photo || `https://images.pexels.com/photos/${p.img}/pexels-photo-${p.img}.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=640&h=480&fit=crop`;
+    const photo = p => p.photo || `https://images.pexels.com/photos/${p.img}/pexels-photo-${p.img}.jpeg?auto=compress&cs=tinysrgb&w=640&h=480&fit=crop`;
     const notify = p => `https://wa.me/917794064866?text=${encodeURIComponent(`Hi Fytsi! Please notify me when the ${p.name} launches in the Fytsi Shop.`)}`;
 
     grid.innerHTML = PRODUCTS.map(p => `

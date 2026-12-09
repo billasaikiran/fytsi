@@ -778,7 +778,7 @@ export default function Page() {
                                     </div>
                                 </header>
                                 <p>
-                                    Our website does not use tracking cookies. It stores one small value in your browser’s local storage to remember whether you have already seen or filled in the demo form. Our pages also load fonts from Google Fonts and images from Pexels; like any website request, these providers receive your IP address.
+                                    Our website does not use tracking cookies. It stores one small value in your browser’s local storage to remember whether you have already seen or filled in the demo form. Our pages also load fonts from Google Fonts, scripts from Cloudflare’s cdnjs and images from Pexels; like any website request, these providers receive your IP address.
                                 </p>
                             </section>
                             <section className="lg-sec lg-rv" id="changes" style={{ "--c1": "#6366F1", "--c2": "#A855F7" }}>

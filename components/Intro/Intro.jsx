@@ -571,13 +571,8 @@ function setupIntro() {
         function go() {
             if (started || leaving) return; started = true;
             el.classList.add('go');
-            // Laptops: the whole animation plays 1.6x faster, so the intro takes about 2.5 s instead of 4 s
-            var SPEED = 1.6;
-            requestAnimationFrame(function () {
-                if (el.getAnimations) el.getAnimations({ subtree: true }).forEach(function (a) { a.playbackRate = SPEED; });
-            });
-            later(function () { el.classList.add('pre-out'); }, 3700 / SPEED);
-            later(function () { leave(false); }, 4000 / SPEED);
+            later(function () { el.classList.add('pre-out'); }, 3700);
+            later(function () { leave(false); }, 4000);
         }
         // Each lava face is drawn once into an image, so phones do not recompute the texture every frame.
         el._faces = [];

@@ -452,6 +452,12 @@
 /* Ecosystem panel: "Book a free demo" + "Explore <role> app" side by side, both in the role colour */
 .sx-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
+.sx-explore { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+
+.sx-explore span[aria-hidden] { transition: transform .3s; }
+
+.sx-explore:hover span[aria-hidden] { transform: translateY(3px); }
+
 .sx-panel-foot { row-gap: 12px; }
 
 @media (max-width: 640px) {
@@ -498,7 +504,7 @@
     .sx-panel .d-full { display: none; }
     .sx-panel .d-short { display: inline; }
     .sx-desc { -webkit-line-clamp: unset; line-clamp: unset; display: block; }
-    
+    .sx-explore { display: none !important; }
     .sx-btns { display: flex; justify-content: center; }
     .sx-btns .sx-cta { width: auto; min-width: 70%; padding: 12px 22px; font-size: 13.5px; }
     .sx-panel-foot { justify-content: center; }
@@ -553,12 +559,3 @@
     .sx-ball { width: 38px; height: 38px; }
     .sx-planet { transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 19px)) scale(var(--s, 1)); }
 }
-
-/* Sun glow pulse on the graphics chip: the sun keeps a fixed glow, and a soft halo
-   behind it fades in and out (opacity) instead of animating the heavy box-shadow. */
-.sx-core { animation: none; }
-.sx-core::after { content: ''; position: absolute; inset: -38%; z-index: -1; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(255, 150, 40, .42), rgba(255, 106, 0, .16) 55%, transparent 100%);
-    opacity: 0; animation: sxHalo 4.5s ease-in-out infinite; will-change: opacity; }
-@keyframes sxHalo { 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .sx-core::after { animation: none; } }

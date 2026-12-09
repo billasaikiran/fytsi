@@ -38,7 +38,7 @@ export default function RoleDetails() {
                             </div>
                             <div className="pf-stage">
                                 <div className="pf-visual" id="pfVisual">
-                                    <img className="pf-img" id="pfImg" src={"https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1100"} alt="" width="1100" height="1240" loading="lazy" />
+                                    <img className="pf-img" id="pfImg" src={"https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="" width="1100" height="1240" loading="lazy" />
                                     <div className="pf-shade" />
                                     <span className="pf-tagpill" id="pfTag">Gym owner app</span>
                                     <div className="pf-chips" id="pfChips" />
