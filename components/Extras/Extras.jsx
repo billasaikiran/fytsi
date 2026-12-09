@@ -15,7 +15,7 @@ export default function Extras() {
             {/* Sticky mobile install bar (shown by script.js on phones after scrolling) */}
             <div className="get-bar" id="getBar" hidden>
                 <div className="gb-text">
-                    <b>Get the Fytsi app</b>
+                    <b>Get the FYTSI app</b>
                     <span>Free on Google Play</span>
                 </div>
                 <a className="gb-btn" data-store="android" href="#">Install</a>
@@ -23,7 +23,7 @@ export default function Extras() {
                 <button className="gb-close" id="getBarClose" type="button" aria-label="Dismiss">✕</button>
             </div>
             {/* Floating WhatsApp button */}
-            <a className="whatsapp-float" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20love%20to%20request%20a%20demo." target="_blank" rel="noopener noreferrer" aria-label="Chat with Fytsi on WhatsApp">
+            <a className="whatsapp-float" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20love%20to%20request%20a%20demo." target="_blank" rel="noopener noreferrer" aria-label="Chat with FYTSI on WhatsApp">
                 <svg viewBox="0 0 32 32" aria-hidden="true">
                     <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 29.02l6.8-1.784A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.436a10.6 10.6 0 0 1-5.408-1.48l-.388-.23-4.034 1.058 1.076-3.934-.252-.402a10.58 10.58 0 0 1-1.63-5.648c0-5.868 4.772-10.64 10.636-10.64 5.868 0 10.64 4.772 10.64 10.64 0 5.864-4.772 10.636-10.64 10.636zm5.834-7.968c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.826 1.04-1.012 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.56.16-.186.212-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.132-.292-.212-.612-.372z" />
                 </svg>
@@ -39,8 +39,8 @@ export default function Extras() {
                     </span>
                     {' '}
                     <span className="lc-txt">
-                        <b>Get a free demo for your gym</b>
-                        <small>We’ll call you within 24 hours</small>
+                        <b>Book a free demo for your gym</b>
+                        <small>Free, no-obligation demo</small>
                     </span>
                     {' '}
                     <span className="lc-go" aria-hidden="true">→</span>
@@ -54,8 +54,8 @@ export default function Extras() {
                     <button className="ld-x" type="button" data-ld-close="" aria-label="Close">×</button>
                     <div className="ld-form-wrap">
                         <span className="ld-tag">Free demo · No obligation</span>
-                        <h3 id="ldTitle">Get Fytsi for <em>your gym</em></h3>
-                        <p className="ld-sub">Share a few details. We'll call you within 24 hours.</p>
+                        <h3 id="ldTitle">Let's See What FYTSI Can Do <em>for Your Gym.</em></h3>
+                        <p className="ld-sub">Share a few details and our team will contact you to arrange a free, no-obligation demo.</p>
                         <form className="ld-form" id="leadForm" noValidate>
                             <label>
                                 <span>Your name</span>
@@ -68,26 +68,26 @@ export default function Extras() {
                             </label>
                             {' '}
                             <label>
-                                <span>Gym area / city</span>
+                                <span>City / area</span>
                                 <input name="area" type="text" autoComplete="address-level2" placeholder="e.g. Kukatpally, Hyderabad" required maxLength="80" />
                             </label>
                             {' '}
                             <label>
-                                <span>Phone number</span>
+                                <span>Mobile number</span>
                                 <div className="ld-phone">
                                     <b>+91</b>
                                     <input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile" required maxLength="10" />
                                 </div>
                             </label>
                             <p className="ld-err" id="leadErr" aria-live="polite" />
-                            <button className="ld-send" type="submit">Book my free demo</button>
-                            <p className="ld-note">We never share your number. No spam. <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></p>
+                            <button className="ld-send" type="submit">BOOK MY FREE DEMO</button>
+                            <p className="ld-note">By submitting, you agree that the FYTSI team may contact you about your demo request. Read our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
                         </form>
                     </div>
                     <div className="ld-done" hidden>
                         <div className="ld-tick" aria-hidden="true">✓</div>
                         <h3>Thank you!</h3>
-                        <p>Our team will call you within 24 hours.</p>
+                        <p>Our team will contact you to arrange your free demo.</p>
                         <a className="ld-wa" id="leadWa" href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">Chat now on WhatsApp</a>
                         {' '}
                         <button className="ld-close-txt" type="button" data-ld-close="">Close</button>
@@ -213,12 +213,12 @@ function setupExtras() {
             const payload = new URLSearchParams({ ...d, phone: '+91 ' + d.phone, source, page: location.href });
             const send = LEAD_SHEET_URL
                 ? fetch(LEAD_SHEET_URL, { method: 'POST', mode: 'no-cors', body: payload }).catch(() => {})
-                : Promise.resolve(console.warn('Fytsi lead popup: LEAD_SHEET_URL is empty, lead not saved.', d));
+                : Promise.resolve(console.warn('FYTSI lead popup: LEAD_SHEET_URL is empty, lead not saved.', d));
     
             send.then(() => {
                 store.set('done');
                 document.getElementById('leadWa').href = 'https://wa.me/917794064866?text=' + encodeURIComponent(
-                    `Hi Fytsi! I'd like to book a free demo.\nName: ${d.name}\nGym: ${d.gym}\nArea: ${d.area}\nPhone: +91 ${d.phone}`);
+                    `Hi FYTSI! I'd like to book a free demo.\nName: ${d.name}\nGym: ${d.gym}\nArea: ${d.area}\nPhone: +91 ${d.phone}`);
                 wrap.hidden = true; done.hidden = false;
                 btn.disabled = false; btn.textContent = 'Book my free demo';
             });

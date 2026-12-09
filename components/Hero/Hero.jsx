@@ -26,20 +26,20 @@ export default function Hero() {
                 </video>
                 <div className="hx-overlay" aria-hidden="true" />
                 <div className="hx-inner">
-                    <p className="hx-eyebrow hx-in" style={{ "--d": ".1s" }}>Gym Management Software</p>
-                    <h1 className="hx-title" id="heroTitle">Run Your Entire Gym From Your Phone.</h1>
-                    <p className="hx-tagline hx-in" style={{ "--d": ".9s" }}>One Platform. Four Roles. Zero Complexity.</p>
+                    <p className="hx-eyebrow hx-in" style={{ "--d": ".1s" }}>THE COMPLETE GYM MANAGEMENT PLATFORM</p>
+                    <h1 className="hx-title" id="heroTitle">Make Your Gym Feel Premium.</h1>
+                    <p className="hx-tagline hx-in" style={{ "--d": ".9s" }}>Manage Smarter. Grow Faster.</p>
                     <p className="hx-sub hx-in" style={{ "--d": "1.05s" }}>
-                        Manage members, track attendance, collect fees, manage trainers and automate daily gym operations — all from one simple app.
+                        Bring your entire gym together with FYTSI. Manage memberships, track attendance, monitor payments, organise trainers and give members a better digital fitness experience — all from one connected platform.
                     </p>
                     <div className="hx-actions hx-in" style={{ "--d": "1.2s" }}>
-                        <a className="hx-btn hx-btn-primary" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20a%20free%20demo." target="_blank" rel="noopener noreferrer">
-                            Book a Free Demo
+                        <a className="hx-btn hx-btn-primary" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20a%20free%20demo." target="_blank" rel="noopener noreferrer">
+                            BOOK YOUR FREE DEMO
                         </a>
                         {' '}
-                        <button className="hx-btn hx-btn-ghost" data-scroll-to="pricing" type="button">See Plans &amp; Pricing</button>
+                        <button className="hx-btn hx-btn-ghost" data-scroll-to="why" type="button">EXPLORE FEATURES</button>
                     </div>
-                    <p className="hx-trust hx-in" style={{ "--d": "1.35s" }}>Free setup · Easy onboarding · Manage from your phone</p>
+                    <p className="hx-trust hx-in" style={{ "--d": "1.35s" }}>Free setup &amp; onboarding · QR-based check-in · Four connected roles</p>
                 </div>
                 <div className="hx-bottom">
                     <div className="hx-foot hx-in" style={{ "--d": "2.05s" }}>
@@ -64,7 +64,7 @@ export default function Hero() {
                    To add a pill: copy one <li class="hx-pill">…</li> and change the icon + text.
                    class="hx-pill is-accent" makes a pill solid orange (only "Free setup" uses it).
                    ===================================================== */}
-                <div className="hx-marquee" aria-label="Fytsi features">
+                <div className="hx-marquee" aria-label="FYTSI features">
                     <ul className="hx-marquee-track" id="heroMarquee">
                         <li className="hx-pill">
                             <span className="hx-pill-ico">
@@ -88,7 +88,7 @@ export default function Hero() {
                                     <path d="M2 6h20v12H2zM2 10h20M6 15h4" />
                                 </svg>
                             </span>
-                            {' '}Digital payments
+                            {' '}Payment records
                         </li>
                         <li className="hx-pill">
                             <span className="hx-pill-ico">
@@ -104,7 +104,7 @@ export default function Hero() {
                                     <path d="M3 3v18h18M7 14l4-4 3 3 5-6" />
                                 </svg>
                             </span>
-                            {' '}Live revenue
+                            {' '}Revenue overview
                         </li>
                         <li className="hx-pill is-accent">
                             <span className="hx-pill-ico">

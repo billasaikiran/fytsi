@@ -15,7 +15,7 @@ export default function Ecosystem() {
         <>
             {/* =====================================================
                1b. FYTSI ECOSYSTEM — "solar system" (prefix sx-)
-               Fytsi is the sun; the four roles are planets orbiting it.
+               FYTSI is the sun; the four roles are planets orbiting it.
                Planet positions are animated by initEcosystem() in script.js.
                Click / hover a planet to see what that role gets (text comes from ROLES).
                ===================================================== */}
@@ -25,9 +25,9 @@ export default function Ecosystem() {
                 <div className="sx-nebula n2" aria-hidden="true" />
                 <div className="sx-wrap">
                     <div className="sx-head">
-                        <span className="sx-label"><i />The Fytsi Ecosystem</span>
-                        <h2 className="sx-title" id="sxTitle">One gym. One app. <em>Every role connected.</em></h2>
-                        <p className="sx-sub">Owner, trainers, front desk and members — each with their own app, all synced live on one system.</p>
+                        <span className="sx-label"><i />The FYTSI Ecosystem</span>
+                        <h2 className="sx-title" id="sxTitle">One Gym. Four Roles. <em>One Connected Platform.</em></h2>
+                        <p className="sx-sub">Your gym works best when everyone works together. FYTSI connects owners, trainers, reception teams and members through role-based access — so everyday gym operations stay organised and everyone knows what they need to do.</p>
                     </div>
                     <div className="sx-grid">
                         <div className="sx-system" id="sxSystem">
@@ -87,52 +87,52 @@ export default function Ecosystem() {
                             {' '}
                             <span className="sx-moon" data-orbit="2" data-speed="-70" data-start="290" style={{ "--m": "#FF6A00" }} aria-hidden="true" />
                             {/* four planets share one orbit, 90° apart, so they never overlap */}
-                            <button className="sx-planet" type="button" data-role="owner" data-orbit="0" data-speed="48" data-start="90" style={{ "--c": "#FF6A00" }} aria-pressed="false" aria-label="Owner app: Revenue and reports">
+                            <button className="sx-planet" type="button" data-role="owner" data-orbit="0" data-speed="48" data-start="90" style={{ "--c": "#FF6A00" }} aria-pressed="false" aria-label="Owner: Business control and reports">
                                 <span className="sx-ball">
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M3 3v18h18M7 14l4-4 3 3 5-6" />
                                     </svg>
                                 </span>
                                 {' '}
-                                <span className="sx-name">Owner<small>Revenue &amp; reports</small></span>
+                                <span className="sx-name">Owner<small>Business control &amp; reports</small></span>
                             </button>
                             {' '}
-                            <button className="sx-planet" type="button" data-role="trainer" data-orbit="0" data-speed="48" data-start="180" style={{ "--c": "#E11D48" }} aria-pressed="false" aria-label="Trainer app: Workouts and progress">
+                            <button className="sx-planet" type="button" data-role="trainer" data-orbit="0" data-speed="48" data-start="180" style={{ "--c": "#E11D48" }} aria-pressed="false" aria-label="Trainer: Workouts and member progress">
                                 <span className="sx-ball">
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11" />
                                     </svg>
                                 </span>
                                 {' '}
-                                <span className="sx-name">Trainer<small>Workouts &amp; progress</small></span>
+                                <span className="sx-name">Trainer<small>Workouts &amp; member progress</small></span>
                             </button>
                             {' '}
-                            <button className="sx-planet" type="button" data-role="reception" data-orbit="0" data-speed="48" data-start="270" style={{ "--c": "#F59E0B" }} aria-pressed="false" aria-label="Reception app: Check-ins and billing">
+                            <button className="sx-planet" type="button" data-role="reception" data-orbit="0" data-speed="48" data-start="270" style={{ "--c": "#F59E0B" }} aria-pressed="false" aria-label="Reception: Memberships and check-ins">
                                 <span className="sx-ball">
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h1" />
                                     </svg>
                                 </span>
                                 {' '}
-                                <span className="sx-name">Reception<small>Check-ins &amp; billing</small></span>
+                                <span className="sx-name">Reception<small>Memberships &amp; check-ins</small></span>
                             </button>
                             {' '}
-                            <button className="sx-planet" type="button" data-role="member" data-orbit="0" data-speed="48" data-start="0" style={{ "--c": "#84CC16" }} aria-pressed="false" aria-label="Member app: Training and membership">
+                            <button className="sx-planet" type="button" data-role="member" data-orbit="0" data-speed="48" data-start="0" style={{ "--c": "#84CC16" }} aria-pressed="false" aria-label="Member: Fitness journey and account">
                                 <span className="sx-ball">
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8" />
                                     </svg>
                                 </span>
                                 {' '}
-                                <span className="sx-name">Member<small>Training &amp; membership</small></span>
+                                <span className="sx-name">Member<small>Fitness journey &amp; account</small></span>
                             </button>
                         </div>
                         {/* Details of the selected role (filled by script.js from ROLES) */}
                         <div className="sx-panel" id="ecoPanel" aria-live="polite">
                             <div className="sx-photo">
-                                <img id="ecoImg" src={"https://images.pexels.com/photos/8933584/pexels-photo-8933584.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Clean, modern gym floor run with the Fytsi owner app" width="900" height="600" loading="lazy" />
+                                <img id="ecoImg" src={"https://images.pexels.com/photos/8933584/pexels-photo-8933584.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Clean, modern gym floor managed with the FYTSI owner dashboard" width="900" height="600" loading="lazy" />
                                 {' '}
-                                <span className="sx-tag" id="ecoTag">Gym owner app</span>
+                                <span className="sx-tag" id="ecoTag">Owner dashboard</span>
                             </div>
                             <div className="sx-panel-body">
                                 <h3 className="sx-quote" id="ecoQuote" />
@@ -147,12 +147,12 @@ export default function Ecosystem() {
                                 </div>
                                 <div className="sx-panel-foot">
                                     <div className="sx-btns">
-                                        <a className="sx-cta" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                                        <a className="sx-cta" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
                                             Book a free demo{' '}
                                             <span aria-hidden="true">→</span>
                                         </a>
                                     </div>
-                                    <span className="sx-hint"><i />Tap a planet to switch role</span>
+                                    <span className="sx-hint"><i />Tap a role to see what it includes</span>
                                 </div>
                             </div>
                         </div>

@@ -22,29 +22,29 @@ export default function Shop() {
                 <div className="wrap">
                     <div className="shp-head">
                         <div>
-                            <span className="shp-badge"><i aria-hidden="true" />Fytsi Store<b>Coming soon</b></span>
+                            <span className="shp-badge"><i aria-hidden="true" />FYTSI Store<b>Coming soon</b></span>
                             <h2 className="shp-title" id="shpTitle">
                                 <span className="shp-words">
-                                    <span>Everything</span>
+                                    <span>The</span>
                                     {' '}
-                                    <span>You</span>
+                                    <span>FYTSI</span>
                                     {' '}
-                                    <span>Need.</span>
+                                    <span>Store</span>
                                 </span>
                                 {' '}
-                                <span className="shp-line">One Fitness Destination.</span>
+                                <span className="shp-line">Is on the Way.</span>
                             </h2>
                         </div>
-                        <p className="shp-sub">Premium fitness essentials, nutrition and training gear — all within the FYTSI ecosystem.</p>
+                        <p className="shp-sub">We're working on a curated collection of fitness essentials for your training journey. Join our updates list to hear when the store launches.</p>
                     </div>
                 </div>
-                <div className="rail shp-rail" id="shopRail" tabIndex="0" aria-label="Upcoming Fytsi Shop products (scroll sideways)">
+                <div className="rail shp-rail" id="shopRail" tabIndex="0" aria-label="Upcoming FYTSI Store products (scroll sideways)">
                     <div className="rail-track" id="storeGrid" />
                 </div>
                 <p className="shp-foot wrap">
-                    Product photos are for preview only. Range and prices will be announced at launch.{' '}
-                    <a href="https://wa.me/917794064866?text=Hi%20Fytsi!%20Please%20notify%20me%20when%20the%20Fytsi%20Shop%20launches." target="_blank" rel="noopener noreferrer">
-                        Get notified on WhatsApp →
+                    Product photos are for preview only. Products are not yet available to order.{' '}
+                    <a href="https://wa.me/917794064866?text=Hi%20FYTSI!%20Please%20notify%20me%20when%20the%20FYTSI%20Shop%20launches." target="_blank" rel="noopener noreferrer">
+                        NOTIFY ME WHEN IT LAUNCHES →
                     </a>
                 </p>
             </section>
@@ -71,12 +71,12 @@ function setupShop() {
     })();
 }
 
-/* Fytsi Shop (coming soon). img = Pexels photo id (free licence, loaded from images.pexels.com).
+/* FYTSI Shop (coming soon). img = Pexels photo id (free licence, loaded from images.pexels.com).
    To use your own photo: put it in images/ and set  photo: '/images/my-photo.jpg'  instead of img. */
 export const PRODUCTS = [
-    { name: 'Fytsi Pro Shaker', description: 'Leak-proof shaker for protein and pre-workout, easy to clean.', tag: 'Nutrition', img: 28455336, color: '#FF6A00' },
+    { name: 'FYTSI Pro Shaker', description: 'Leak-proof shaker for protein and pre-workout, easy to clean.', tag: 'Nutrition', img: 28455336, color: '#FF6A00' },
     { name: 'Training Towel', description: 'Quick-dry microfibre towel that keeps the bench clean.', tag: 'Gym essential', img: 3928137, color: '#F59E0B' },
-    { name: 'Fytsi Training Hoodie', description: 'Heavyweight, soft-lined layer for early gym sessions.', tag: 'Apparel', img: 17883716, color: '#8B5CF6' },
+    { name: 'FYTSI Training Hoodie', description: 'Heavyweight, soft-lined layer for early gym sessions.', tag: 'Apparel', img: 17883716, color: '#8B5CF6' },
     { name: 'Resistance Bands', description: 'Multi-level bands for warm-ups, mobility and travel.', tag: 'Training', img: 6339607, color: '#E11D48' },
     { name: 'Sports Bottle', description: 'Durable flip-top bottle to stay hydrated all workout.', tag: 'Hydration', img: 7690201, color: '#06B6D4' },
     { name: 'Protein Bars', description: 'High-protein nut bar for a quick post-workout refuel.', tag: 'Nutrition', img: 17763560, color: '#D97706' },
@@ -90,12 +90,12 @@ export function initStoreCarousel() {
     const grid = document.getElementById('storeGrid');
     if (!grid) return;
     const photo = p => p.photo || `https://images.pexels.com/photos/${p.img}/pexels-photo-${p.img}.jpeg?auto=compress&cs=tinysrgb&w=640&h=480&fit=crop`;
-    const notify = p => `https://wa.me/917794064866?text=${encodeURIComponent(`Hi Fytsi! Please notify me when the ${p.name} launches in the Fytsi Shop.`)}`;
+    const notify = p => `https://wa.me/917794064866?text=${encodeURIComponent(`Hi FYTSI! Please notify me when the ${p.name} launches in the FYTSI Shop.`)}`;
 
     grid.innerHTML = PRODUCTS.map(p => `
     <article class="shp-card">
       <div class="shp-photo">
-        <img src="${photo(p)}" alt="${p.name}, coming soon to the Fytsi Shop" loading="lazy" decoding="async" draggable="false" width="640" height="480">
+        <img src="${photo(p)}" alt="${p.name}, coming soon to the FYTSI Shop" loading="lazy" decoding="async" draggable="false" width="640" height="480">
         <span class="shp-soon">Coming soon</span>
       </div>
       <div class="shp-body">

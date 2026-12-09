@@ -21,9 +21,9 @@ export default function Videos() {
             <section className="vg" id="videos" aria-labelledby="vgTitle">
                 <div className="vg-wrap">
                     <div className="vg-head">
-                        <span className="vg-label">Watch Fytsi in Action</span>
-                        <h2 className="vg-title" id="vgTitle">See how a gym runs <em>on Fytsi.</em></h2>
-                        <p className="vg-sub">Short videos showing how owners, trainers, front desk and members use Fytsi every day.</p>
+                        <span className="vg-label">Watch FYTSI in Action</span>
+                        <h2 className="vg-title" id="vgTitle">See FYTSI <em>in Action.</em></h2>
+                        <p className="vg-sub">A better way to run your gym is easier to understand when you see it. Watch how each role uses FYTSI to manage everyday tasks and stay connected.</p>
                         <span className="vg-badge"><i aria-hidden="true" />Sample videos · Our own app walkthroughs are coming soon</span>
                     </div>
                     <div className="vg-grid">
@@ -49,7 +49,7 @@ export default function Videos() {
                             </div>
                         </div>
                         {/* Playlist (built by script.js from APP_VIDEOS) */}
-                        <ol className="vg-list" id="vgList" aria-label="Fytsi videos" />
+                        <ol className="vg-list" id="vgList" aria-label="FYTSI videos" />
                     </div>
                 </div>
             </section>
@@ -65,7 +65,7 @@ export function start() {
     safely(initVideoGallery);
 }
 
-/* Videos for the "Watch Fytsi in Action" section (top to bottom = playlist order).
+/* Videos for the "Watch FYTSI in Action" section (top to bottom = playlist order).
    >>> To use your own app videos later, change this list only <<<
    - Your own file:  put it in videos/ and set  src: 'videos/my-video.mp4', youtube: ''
    - A YouTube video: set  youtube: 'VIDEO_ID'  (the part after "v=" in the link), src: ''
@@ -73,27 +73,27 @@ export function start() {
    The current 4 are free sample clips from Pexels (free licence) until your app videos are ready. */
 export const APP_VIDEOS = [
     {
-        role: 'Reception', color: '#00B8F0',
-        title: 'Check members in with one QR scan',
-        desc: 'Members scan at the door, the front desk sees it live and attendance records itself — no registers.',
-        src: '', youtube: '8rHk1YobTKc'
-    },
-    {
         role: 'Owner', color: '#FF6A00',
-        title: 'Your whole gym on one live dashboard',
-        desc: 'Revenue, attendance and renewals update in real time, so you know how your gym is doing from anywhere.',
+        title: '01 Owner Dashboard',
+        desc: 'See revenue, memberships and reports.',
         src: '', youtube: 'nqmzykfr4OY'
     },
     {
+        role: 'Reception', color: '#00B8F0',
+        title: '02 Reception',
+        desc: 'Register members and manage QR check-ins.',
+        src: '', youtube: '8rHk1YobTKc'
+    },
+    {
         role: 'Trainer', color: '#7C4DFF',
-        title: 'Coach every client with a clear plan',
-        desc: 'Assign workouts and diet targets in under a minute and follow every client’s progress over time.',
+        title: '03 Trainer',
+        desc: 'Assign workouts and follow member progress.',
         src: '', youtube: 'Ih3NZ_IO8RA'
     },
     {
         role: 'Member', color: '#19B36B',
-        title: 'Today’s workout, ready on your phone',
-        desc: 'Members open the app, follow their plan and log every set, weight and personal record.',
+        title: '04 Member App',
+        desc: 'Access membership, attendance and workouts.',
         src: '', youtube: 'dGMtPamxxJQ'
     },
 ];

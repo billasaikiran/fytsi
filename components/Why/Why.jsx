@@ -23,13 +23,13 @@ export default function Why() {
                 <div className="why-orb w3" aria-hidden="true" />
                 <div className="wrap why-wide">
                     <div className="fx-head">
-                        <span className="label light">Why gyms choose Fytsi</span>
-                        <h2 className="fx-title" id="whyTitle">Everything your gym needs. <em>One powerful platform.</em></h2>
+                        <span className="label light">Features</span>
+                        <h2 className="fx-title" id="whyTitle">Everything Your Gym Needs <em>to Run Better.</em></h2>
                         <p className="fx-sub">
-                            From managing members to growing revenue, Fytsi brings every essential gym operation together in one connected experience.
+                            From the first member check-in to the end-of-month review, FYTSI helps bring essential gym operations into one organised platform.
                         </p>
                     </div>
-                    <div className="rail fx-rail" id="fxRail" tabIndex="0" aria-label="Fytsi features (scroll sideways)">
+                    <div className="rail fx-rail" id="fxRail" tabIndex="0" aria-label="FYTSI features (scroll sideways)">
                         <div className="rail-track fx-grid" id="fxGrid">
                             {/* 1 · Revenue */}
                             <article className="fx-card" style={{ "--c1": "#FF7A1A", "--c2": "#FFB067", "--c3": "#E8590C" }}>
@@ -70,13 +70,13 @@ export default function Why() {
                                         </div>
                                         <div className="fx-body">
                                             <div className="fx-meta">
-                                                <span className="fx-label">Owner insight</span>
+                                                <span className="fx-label">Owner</span>
                                             </div>
-                                            <h3>Real-Time Revenue Tracking</h3>
-                                            <p>Follow collections, pending dues and monthly growth as they happen, right from your phone.</p>
+                                            <h3>Business Dashboard</h3>
+                                            <p>See key collections, membership activity and attendance in one place.</p>
                                             <ul className="fx-tags">
                                                 <li>Collections</li>
-                                                <li>Pending dues</li>
+                                                <li>Attendance</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -133,10 +133,10 @@ export default function Why() {
                                         </div>
                                         <div className="fx-body">
                                             <div className="fx-meta">
-                                                <span className="fx-label">No hardware</span>
+                                                <span className="fx-label">Check-in</span>
                                             </div>
-                                            <h3>Smart QR Check-in</h3>
-                                            <p>Members scan in with a QR code on the phone or tablet you already own. No registers, no scanners.</p>
+                                            <h3>QR Attendance</h3>
+                                            <p>Make member check-in easier with QR-based attendance on compatible phones or tablets.</p>
                                             <ul className="fx-tags">
                                                 <li>QR scan</li>
                                                 <li>Attendance</li>
@@ -210,10 +210,10 @@ export default function Why() {
                                                 <span className="fx-label">Core</span>
                                             </div>
                                             <h3>Member Management</h3>
-                                            <p>Add members, assign plans and keep every profile organised in one clean place.</p>
+                                            <p>Keep member profiles and membership details organised.</p>
                                             <ul className="fx-tags">
                                                 <li>Profiles</li>
-                                                <li>Plans</li>
+                                                <li>Memberships</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -265,11 +265,11 @@ export default function Why() {
                                             <div className="fx-meta">
                                                 <span className="fx-label">Coaching</span>
                                             </div>
-                                            <h3>Trainer Management</h3>
-                                            <p>Assign trainers to members and keep an eye on coaching activity across your floor.</p>
+                                            <h3>Trainer &amp; Workout Management</h3>
+                                            <p>Organise trainer assignments and member workout plans.</p>
                                             <ul className="fx-tags">
                                                 <li>Assignments</li>
-                                                <li>Oversight</li>
+                                                <li>Workout plans</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -320,13 +320,13 @@ export default function Why() {
                                         </div>
                                         <div className="fx-body">
                                             <div className="fx-meta">
-                                                <span className="fx-label">Smart builder</span>
+                                                <span className="fx-label">Progress</span>
                                             </div>
-                                            <h3>Workout Planning</h3>
-                                            <p>Build custom workout plans and share them with members straight to their phones.</p>
+                                            <h3>Progress Tracking</h3>
+                                            <p>Help members and trainers follow progress over time.</p>
                                             <ul className="fx-tags">
-                                                <li>Custom plans</li>
-                                                <li>Sets &amp; reps</li>
+                                                <li>Members</li>
+                                                <li>Trainers</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -371,13 +371,13 @@ export default function Why() {
                                         </div>
                                         <div className="fx-body">
                                             <div className="fx-meta">
-                                                <span className="fx-label">Retention</span>
+                                                <span className="fx-label">Payments</span>
                                             </div>
-                                            <h3>Membership &amp; Renewals</h3>
-                                            <p>Track plan validity, spot expiring memberships early and handle freezes and upgrades without spreadsheets.</p>
+                                            <h3>Payment Records</h3>
+                                            <p>Record collections, review pending dues and access payment history.</p>
                                             <ul className="fx-tags">
-                                                <li>Renewals</li>
-                                                <li>Plan changes</li>
+                                                <li>Collections</li>
+                                                <li>Pending dues</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -414,141 +414,18 @@ export default function Why() {
                                             <div className="fx-meta">
                                                 <span className="fx-label">Insights</span>
                                             </div>
-                                            <h3>Attendance Analytics</h3>
-                                            <p>See who is showing up and when, with attendance streaks and peak-hour visibility.</p>
+                                            <h3>Reports</h3>
+                                            <p>Review business and membership activity with available reports.</p>
                                             <ul className="fx-tags">
-                                                <li>Streaks</li>
-                                                <li>Peak hours</li>
+                                                <li>Business</li>
+                                                <li>Membership</li>
                                             </ul>
                                         </div>
                                     </div>
                                 </div>
                             </article>
                             {/* 8 · Multi-branch */}
-                            <article className="fx-card" style={{ "--c1": "#818CF8", "--c2": "#C7D2FE", "--c3": "#6366F1" }}>
-                                <div className="fx-tilt">
-                                    <div className="fx-face">
-                                        <div className="fx-bg" />
-                                        <div className="fx-art">
-                                            <svg viewBox="0 0 260 150" fill="none" aria-hidden="true">
-                                                <defs>
-                                                    <linearGradient id="fa9" x1="0" y1="0" x2="1" y2="1">
-                                                        <stop offset="0" style={{ stopColor: "var(--c1)" }} />
-                                                        <stop offset="1" style={{ stopColor: "var(--c3)" }} />
-                                                    </linearGradient>
-                                                </defs>
-                                                <g stroke="var(--c2)" strokeOpacity=".6" strokeWidth="1.8" strokeDasharray="4 6">
-                                                    <path className="fx-march" d="M130 74L44 40M130 74L216 36M130 74L44 106M130 74L216 108" />
-                                                </g>
-                                                {/* 4 map pins */}
-                                                <g transform="translate(44 62)">
-                                                    <ellipse className="fx-a fx-ripple" rx="12" ry="4" stroke="var(--c2)" strokeWidth="1.6" />
-                                                    <g className="fx-a fx-float" style={{ "--d": ".2s" }}>
-                                                        <path d="M0 0C-3-8-12-12-12-22a12 12 0 0 1 24 0C12-12 3-8 0 0Z" fill="url(#fa9)" />
-                                                        <circle cy="-22" r="4.5" fill="#fff" />
-                                                    </g>
-                                                </g>
-                                                <g transform="translate(216 58)">
-                                                    <ellipse className="fx-a fx-ripple" style={{ "--d": ".6s" }} rx="12" ry="4" stroke="var(--c2)" strokeWidth="1.6" />
-                                                    <g className="fx-a fx-float" style={{ "--d": ".7s" }}>
-                                                        <path d="M0 0C-3-8-12-12-12-22a12 12 0 0 1 24 0C12-12 3-8 0 0Z" fill="url(#fa9)" />
-                                                        <circle cy="-22" r="4.5" fill="#fff" />
-                                                    </g>
-                                                </g>
-                                                <g transform="translate(44 128)">
-                                                    <ellipse className="fx-a fx-ripple" style={{ "--d": "1.1s" }} rx="12" ry="4" stroke="var(--c2)" strokeWidth="1.6" />
-                                                    <g className="fx-a fx-float" style={{ "--d": "1.2s" }}>
-                                                        <path d="M0 0C-3-8-12-12-12-22a12 12 0 0 1 24 0C12-12 3-8 0 0Z" fill="url(#fa9)" />
-                                                        <circle cy="-22" r="4.5" fill="#fff" />
-                                                    </g>
-                                                </g>
-                                                <g transform="translate(216 128)">
-                                                    <ellipse className="fx-a fx-ripple" style={{ "--d": "1.6s" }} rx="12" ry="4" stroke="var(--c2)" strokeWidth="1.6" />
-                                                    <g className="fx-a fx-float" style={{ "--d": "1.7s" }}>
-                                                        <path d="M0 0C-3-8-12-12-12-22a12 12 0 0 1 24 0C12-12 3-8 0 0Z" fill="url(#fa9)" />
-                                                        <circle cy="-22" r="4.5" fill="#fff" />
-                                                    </g>
-                                                </g>
-                                                <circle className="fx-a fx-ripple" cx="130" cy="74" r="30" stroke="var(--c2)" strokeWidth="2" />
-                                                <rect x="112" y="48" width="36" height="52" rx="6" fill="url(#fa9)" />
-                                                <rect x="112" y="48" width="36" height="52" rx="6" stroke="rgba(255,255,255,.5)" strokeWidth="1.5" />
-                                                <g fill="#fff">
-                                                    <rect className="fx-a fx-blink" style={{ "--d": "0s" }} x="119" y="56" width="7" height="7" rx="1.5" />
-                                                    <rect className="fx-a fx-blink" style={{ "--d": ".7s" }} x="134" y="56" width="7" height="7" rx="1.5" />
-                                                    <rect className="fx-a fx-blink" style={{ "--d": "1.4s" }} x="119" y="69" width="7" height="7" rx="1.5" />
-                                                    <rect className="fx-a fx-blink" style={{ "--d": ".4s" }} x="134" y="69" width="7" height="7" rx="1.5" />
-                                                    <rect x="125" y="84" width="10" height="16" rx="2" opacity=".85" />
-                                                </g>
-                                            </svg>
-                                        </div>
-                                        <div className="fx-body">
-                                            <div className="fx-meta">
-                                                <span className="fx-label">Growth</span>
-                                            </div>
-                                            <h3>Multi-Branch Management</h3>
-                                            <p>Switch between gym locations from a single owner login and grow without extra systems.</p>
-                                            <ul className="fx-tags">
-                                                <li>One login</li>
-                                                <li>Every location</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
                             {/* 9 · Digital front desk */}
-                            <article className="fx-card" style={{ "--c1": "#F87171", "--c2": "#FECACA", "--c3": "#DC2626" }}>
-                                <div className="fx-tilt">
-                                    <div className="fx-face">
-                                        <div className="fx-bg" />
-                                        <div className="fx-art">
-                                            <svg viewBox="0 0 260 150" fill="none" aria-hidden="true">
-                                                <defs>
-                                                    <linearGradient id="fa8" x1="0" y1="0" x2="1" y2="1">
-                                                        <stop offset="0" style={{ stopColor: "var(--c1)" }} />
-                                                        <stop offset="1" style={{ stopColor: "var(--c3)" }} />
-                                                    </linearGradient>
-                                                </defs>
-                                                <rect x="34" y="116" width="192" height="10" rx="5" fill="rgba(255,255,255,.14)" />
-                                                <circle className="fx-a fx-ripple" style={{ "--d": "0s" }} cx="130" cy="64" r="30" stroke="var(--c2)" strokeWidth="2" />
-                                                <circle className="fx-a fx-ripple" style={{ "--d": "1s" }} cx="130" cy="64" r="30" stroke="var(--c2)" strokeWidth="2" />
-                                                {/* service bell */}
-                                                <g className="fx-a fx-float" style={{ "--d": ".2s" }}>
-                                                    <path d="M94 110a36 36 0 0 1 72 0z" fill="url(#fa8)" />
-                                                    <rect x="86" y="108" width="88" height="8" rx="4" fill="url(#fa8)" />
-                                                    <rect x="123" y="66" width="14" height="6" rx="3" fill="#fff" opacity=".9" />
-                                                    <path d="M106 96a24 24 0 0 1 13-17" stroke="#fff" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />
-                                                </g>
-                                                {/* phone with verified tick */}
-                                                <g className="fx-a fx-float" style={{ "--d": ".9s" }}>
-                                                    <rect x="186" y="30" width="40" height="64" rx="9" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.28)" strokeWidth="1.5" />
-                                                    <circle cx="206" cy="50" r="8" fill="#19B36B" />
-                                                    <path d="M202 50l3 3 5-6" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                                                    <rect x="194" y="66" width="24" height="4" rx="2" fill="rgba(255,255,255,.35)" />
-                                                    <rect x="194" y="75" width="16" height="3.5" rx="1.75" fill="rgba(255,255,255,.22)" />
-                                                </g>
-                                                {/* new walk-in card */}
-                                                <g className="fx-a fx-float" style={{ "--d": ".5s" }}>
-                                                    <rect x="30" y="34" width="64" height="28" rx="10" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)" />
-                                                    <circle cx="46" cy="48" r="7" fill="url(#fa8)" />
-                                                    <rect x="58" y="43" width="28" height="4" rx="2" fill="rgba(255,255,255,.4)" />
-                                                    <rect x="58" y="51" width="18" height="3.5" rx="1.75" fill="rgba(255,255,255,.22)" />
-                                                </g>
-                                            </svg>
-                                        </div>
-                                        <div className="fx-body">
-                                            <div className="fx-meta">
-                                                <span className="fx-label">Reception</span>
-                                            </div>
-                                            <h3>Digital Front Desk</h3>
-                                            <p>Onboard walk-ins, verify members and close the day from one smartphone. No desktop needed.</p>
-                                            <ul className="fx-tags">
-                                                <li>Onboarding</li>
-                                                <li>Digital receipts</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
                             {/* 10 · One connected platform */}
                             <article className="fx-card" style={{ "--c1": "#FF6A00", "--c2": "#FB7185", "--c3": "#A78BFA" }}>
                                 <div className="fx-tilt">
@@ -563,7 +440,7 @@ export default function Why() {
                                                         <stop offset="1" style={{ stopColor: "var(--c3)" }} />
                                                     </linearGradient>
                                                 </defs>
-                                                {/* links from each role to the Fytsi hub (role colours) */}
+                                                {/* links from each role to the FYTSI hub (role colours) */}
                                                 <g strokeWidth="2" strokeDasharray="4 6">
                                                     <path className="fx-march" stroke="#FF6A00" d="M130 76L46 40" />
                                                     <path className="fx-march" stroke="#E11D48" d="M130 76L214 40" />
@@ -614,7 +491,7 @@ export default function Why() {
                                                         </g>
                                                     </g>
                                                 </g>
-                                                {/* Fytsi hub */}
+                                                {/* FYTSI hub */}
                                                 <g transform="translate(130 76)">
                                                     <rect x="-24" y="-24" width="48" height="48" rx="12" fill="#15100B" />
                                                     <rect x="-24" y="-24" width="48" height="48" rx="12" stroke="url(#fa10)" strokeWidth="2" />
@@ -627,10 +504,10 @@ export default function Why() {
                                                 <span className="fx-label">All roles</span>
                                             </div>
                                             <h3>One Connected Platform</h3>
-                                            <p>Owner, trainer, reception and member all work in the same app, so everyone sees the same picture.</p>
+                                            <p>Owner, trainer, reception and member each get a role-based experience on one connected platform.</p>
                                             <ul className="fx-tags">
                                                 <li>4 roles</li>
-                                                <li>One app</li>
+                                                <li>One platform</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -654,27 +531,27 @@ export default function Why() {
                     </button>
                     <div className="fx-cta" id="fxCta">
                         <span className="fx-invite">You’re invited</span>
-                        <h3>Go live in <em>three simple steps.</em></h3>
+                        <h3>Get Your Gym Started with FYTSI <em>in Three Simple Steps.</em></h3>
                         <ol className="fx-steps">
                             <li>
                                 <i>1</i>
-                                <b>Book a free demo</b>
-                                <span>Tell us about your gym on WhatsApp.</span>
+                                <b>Book your free demo</b>
+                                <span>Tell us about your gym and see how FYTSI fits your daily operations.</span>
                             </li>
                             <li>
                                 <i>2</i>
-                                <b>We set it up</b>
-                                <span>Plans, staff and members added for you.</span>
+                                <b>Set up your gym</b>
+                                <span>Our team guides you through your gym profile, membership plans and team access.</span>
                             </li>
                             <li>
                                 <i>3</i>
-                                <b>Start scanning</b>
-                                <span>Members check in with your phones, no new hardware.</span>
+                                <b>Bring your team on board</b>
+                                <span>Start using the features included in your plan, including QR-based check-in where enabled.</span>
                             </li>
                         </ol>
                         <div className="fx-steps-btns">
-                            <a className="btn-primary" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                                Book a free demo{' '}
+                            <a className="btn-primary" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                                LET'S SET UP YOUR GYM{' '}
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M5 12h14M13 6l6 6-6 6" />
                                 </svg>

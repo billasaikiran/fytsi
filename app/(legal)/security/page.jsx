@@ -310,19 +310,15 @@ export default function Page() {
                         </span>
                     </a>
                     <div className="nav-links" id="navLinks">
-                        <a href="/#roles">Roles</a>
+                        <a href="/#roles">Platform</a>
                         {' '}
                         <a href="/#why">Features</a>
                         {' '}
-                        <a href="/#compare">Why Fytsi</a>
-                        {' '}
-                        <a href="/#shop">Shop</a>
-                        {' '}
                         <a href="/#pricing">Pricing</a>
                         {' '}
-                        <a href="/#download">Download</a>
+                        <a href="/#story">Our Story</a>
                         {' '}
-                        <a href="/#story">Story</a>
+                        <a href="/#contact">Contact</a>
                     </div>
                     <div className="nav-right">
                         <a className="nav-demo" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
@@ -330,7 +326,7 @@ export default function Page() {
                                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                             </svg>
                             {' '}
-                            <span>Book a Free Demo</span>
+                            <span>BOOK A FREE DEMO</span>
                         </a>
                         {' '}
                         <button className="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu" type="button">
@@ -341,22 +337,18 @@ export default function Page() {
                     </div>
                 </nav>
                 <div className="mobile-menu" id="mobileMenu">
-                    <a href="/#roles">Roles</a>
+                    <a href="/#roles">Platform</a>
                     {' '}
                     <a href="/#why">Features</a>
                     {' '}
-                    <a href="/#compare">Why Fytsi</a>
-                    {' '}
                     <a href="/#pricing">Pricing</a>
                     {' '}
-                    <a href="/#shop">Shop</a>
+                    <a href="/#story">Our Story</a>
                     {' '}
-                    <a href="/#download">Download</a>
-                    {' '}
-                    <a href="/#story">Story</a>
+                    <a href="/#contact">Contact</a>
                     {' '}
                     <a href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer" className="mobile-highlight">
-                        Book a Free Demo →
+                        BOOK A FREE DEMO →
                     </a>
                 </div>
             </header>
@@ -896,8 +888,8 @@ export default function Page() {
                     <button className="ld-x" type="button" data-ld-close="" aria-label="Close">×</button>
                     <div className="ld-form-wrap">
                         <span className="ld-tag">Free demo · No obligation</span>
-                        <h3 id="ldTitle">Get Fytsi for <em>your gym</em></h3>
-                        <p className="ld-sub">Share a few details. We'll call you within 24 hours.</p>
+                        <h3 id="ldTitle">Let's See What FYTSI Can Do <em>for Your Gym.</em></h3>
+                        <p className="ld-sub">Share a few details and our team will contact you to arrange a free, no-obligation demo.</p>
                         <form className="ld-form" id="leadForm" noValidate>
                             <label>
                                 <span>Your name</span>
@@ -910,26 +902,26 @@ export default function Page() {
                             </label>
                             {' '}
                             <label>
-                                <span>Gym area / city</span>
+                                <span>City / area</span>
                                 <input name="area" type="text" autoComplete="address-level2" placeholder="e.g. Kukatpally, Hyderabad" required maxLength="80" />
                             </label>
                             {' '}
                             <label>
-                                <span>Phone number</span>
+                                <span>Mobile number</span>
                                 <div className="ld-phone">
                                     <b>+91</b>
                                     <input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile" required maxLength="10" />
                                 </div>
                             </label>
                             <p className="ld-err" id="leadErr" aria-live="polite" />
-                            <button className="ld-send" type="submit">Book my free demo</button>
-                            <p className="ld-note">We never share your number. No spam. <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></p>
+                            <button className="ld-send" type="submit">BOOK MY FREE DEMO</button>
+                            <p className="ld-note">By submitting, you agree that the FYTSI team may contact you about your demo request. Read our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
                         </form>
                     </div>
                     <div className="ld-done" hidden>
                         <div className="ld-tick" aria-hidden="true">✓</div>
                         <h3>Thank you!</h3>
-                        <p>Our team will call you within 24 hours.</p>
+                        <p>Our team will contact you to arrange your free demo.</p>
                         <a className="ld-wa" id="leadWa" href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">Chat now on WhatsApp</a>
                         {' '}
                         <button className="ld-close-txt" type="button" data-ld-close="">Close</button>

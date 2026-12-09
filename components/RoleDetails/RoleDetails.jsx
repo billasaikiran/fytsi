@@ -22,7 +22,7 @@ export default function RoleDetails() {
                         <div className="pf-glow" aria-hidden="true" />
                         <div className="wrap pf-wide">
                             <div className="pf-top">
-                                <span className="pf-label" id="pfLabel">Gym Owner App · 6 tools</span>
+                                <span className="pf-label" id="pfLabel">Gym Owner · Business control &amp; reports</span>
                                 {' '}
                                 <button className="pf-close" id="pfClose" type="button">
                                     Close{' '}
@@ -40,7 +40,7 @@ export default function RoleDetails() {
                                 <div className="pf-visual" id="pfVisual">
                                     <img className="pf-img" id="pfImg" src={"https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="" width="1100" height="1240" loading="lazy" />
                                     <div className="pf-shade" />
-                                    <span className="pf-tagpill" id="pfTag">Gym owner app</span>
+                                    <span className="pf-tagpill" id="pfTag">Owner dashboard</span>
                                     <div className="pf-chips" id="pfChips" />
                                 </div>
                                 <div className="pf-panel">
@@ -51,17 +51,17 @@ export default function RoleDetails() {
                                     </div>
                                     <ul className="pf-feats" id="pfFeats" />
                                     <button type="button" className="pf-more" id="pfMore" aria-controls="pfFeats" aria-expanded="false">
-                                        <span>Show 3 more features</span>
+                                        <span>Show more (2)</span>
                                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                             <path d="m6 9 6 6 6-6" />
                                         </svg>
                                     </button>
                                     <div className="pf-actions">
-                                        <a className="pf-demo" id="pfDemo" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                                        <a className="pf-demo" id="pfDemo" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
                                             <svg aria-hidden="true">
                                                 <use href="#ic-wa" />
                                             </svg>
-                                            Book a free demo
+                                            BOOK A PERSONAL DEMO
                                         </a>
                                         {' '}
                                         <button className="pf-next" id="pfNext" type="button">Next role →</button>

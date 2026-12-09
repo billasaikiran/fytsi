@@ -20,12 +20,12 @@ export default function FounderStory() {
                 <div className="wrap fs-wrap">
                     <div className="fs-copy">
                         <span className="fs-label"><i />Our story</span>
-                        <h2 className="fs-title" id="fsTitle">Built for the gyms <em>that keep the world moving.</em></h2>
+                        <h2 className="fs-title" id="fsTitle">Built from a Simple Belief: <em>Every Gym Deserves Better Tools.</em></h2>
                         <p className="fs-lead">
                             <span className="d-full">
-                                Fytsi started on the floor of a local gym. Members trained hard and trainers gave their best, yet all of it lived in paper registers. So we built one simple app that runs any gym, in any city, on the phone everyone already carries.
+                                FYTSI began with a simple observation: gyms are built on commitment — from owners who build their businesses, trainers who guide people every day and members who keep showing up. Yet many everyday tasks still depend on paper records and disconnected processes. We believed there could be a simpler way.
                             </span>
-                            <span className="d-short">Born on a gym floor full of paper registers. Now one simple app runs any gym, anywhere.</span>
+                            <span className="d-short">Gyms are built on commitment, yet many everyday tasks still depend on paper records. We believed there could be a simpler way.</span>
                         </p>
                         <ul className="fs-points">
                             <li style={{ "--c": "#FF6A00" }}>
@@ -36,7 +36,7 @@ export default function FounderStory() {
                                 </span>
                                 <div>
                                     <b>Every gym deserves to grow</b>
-                                    <p>Clear numbers for owners, not guesswork.</p>
+                                    <p>Clearer information for owners who build their businesses.</p>
                                 </div>
                             </li>
                             <li style={{ "--c": "#E11D48" }}>
@@ -47,7 +47,7 @@ export default function FounderStory() {
                                 </span>
                                 <div>
                                     <b>Every trainer deserves better tools</b>
-                                    <p>Plans and progress for every client, in one place.</p>
+                                    <p>Organised plans and progress for trainers who guide people every day.</p>
                                 </div>
                             </li>
                             <li style={{ "--c": "#84CC16" }}>
@@ -57,21 +57,21 @@ export default function FounderStory() {
                                     </svg>
                                 </span>
                                 <div>
-                                    <b>Every member deserves to see results</b>
-                                    <p>Every workout and milestone, right in their pocket.</p>
+                                    <b>Every member deserves a better experience</b>
+                                    <p>A connected experience for members who keep showing up.</p>
                                 </div>
                             </li>
                         </ul>
                         <div className="fs-actions">
                             <button className="fs-btn" id="openStoryModal" type="button">Read the founder's story <span aria-hidden="true">→</span></button>
                             {' '}
-                            <a className="fs-btn ghost" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                            <a className="fs-btn ghost" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
                                 Book a free demo
                             </a>
                         </div>
                     </div>
                     <figure className="fs-visual">
-                        <img src={"https://images.pexels.com/photos/13863730/pexels-photo-13863730.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Modern gym floor ready for members, the kind of gym Fytsi is built for" width="1100" height="1200" loading="lazy" />
+                        <img src={"https://images.pexels.com/photos/13863730/pexels-photo-13863730.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Modern gym floor ready for members" width="1100" height="1200" loading="lazy" />
                         {' '}
                         <span className="fs-badge">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -83,7 +83,7 @@ export default function FounderStory() {
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M9.5 6C6.5 7.4 4.6 10 4.6 13.4V18h6v-6H7.4c.2-2 1.4-3.5 3.2-4.4zm9 0c-3 1.4-4.9 4-4.9 7.4V18h6v-6h-3.2c.2-2 1.4-3.5 3.2-4.4z" />
                             </svg>
-                            <p>Why shouldn't every person, in every gym, have the same chance to grow? <em>That question became Fytsi.</em></p>
+                            <p>A platform that brings gym operations and the people behind them together. <em>That belief became FYTSI.</em></p>
                             <div className="fs-sign">
                                 <span className="fs-avatar" aria-hidden="true">
                                     <svg>
@@ -93,7 +93,7 @@ export default function FounderStory() {
                                 {' '}
                                 <span>
                                     <b>Founder &amp; CEO</b>
-                                    <small>Fytsi</small>
+                                    <small>Ramagiri Essor Private Limited</small>
                                 </span>
                             </div>
                         </figcaption>
@@ -117,7 +117,7 @@ export function StoryPopup() {
                     <div className="sm-hero">
                         <img src={"https://images.pexels.com/photos/13863730/pexels-photo-13863730.jpeg?auto=compress&cs=tinysrgb&w=900"} alt="" width="900" height="400" />
                         {' '}
-                        <span className="sm-label">The story behind Fytsi</span>
+                        <span className="sm-label">The story behind FYTSI</span>
                         {' '}
                         <button className="story-modal-close" id="closeStoryModal" aria-label="Close story" type="button">✕</button>
                     </div>
@@ -134,7 +134,7 @@ export function StoryPopup() {
                         </p>
                         <blockquote>Why shouldn't every person, in every gym anywhere in the world, have the same opportunity, on the phone they already carry?</blockquote>
                         <p>
-                            Fytsi is built on one simple belief: every gym deserves the chance to grow, every trainer deserves better tools, and every member deserves to see how far they've come, without expensive hardware or complicated systems.
+                            That belief became FYTSI: a connected gym management platform built to help gyms work more clearly, support their teams and create a better member experience — using the technology teams and members already carry.
                         </p>
                         <div className="sm-foot">
                             <div className="fs-sign">
@@ -146,10 +146,10 @@ export function StoryPopup() {
                                 {' '}
                                 <span>
                                     <b>Founder &amp; CEO</b>
-                                    <small>Fytsi</small>
+                                    <small>Ramagiri Essor Private Limited</small>
                                 </span>
                             </div>
-                            <a className="fs-btn" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                            <a className="fs-btn" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
                                 Book a free demo
                             </a>
                         </div>

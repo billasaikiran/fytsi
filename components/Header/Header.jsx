@@ -18,7 +18,7 @@ export default function Header() {
                ===================================================== */}
             <header id="mainHeader" className="header">
                 <nav aria-label="Main">
-                    <a className="brand" href="#top" aria-label="Fytsi home">
+                    <a className="brand" href="#top" aria-label="FYTSI home">
                         <svg className="brand-mark" aria-hidden="true">
                             <use href="#fy-logo" />
                         </svg>
@@ -30,27 +30,23 @@ export default function Header() {
                         </span>
                     </a>
                     <div className="nav-links" id="navLinks">
-                        <a href="#roles">Roles</a>
+                        <a href="#roles">Platform</a>
                         {' '}
                         <a href="#why">Features</a>
                         {' '}
-                        <a href="#compare">Why Fytsi</a>
-                        {' '}
-                        <a href="#shop">Shop</a>
-                        {' '}
                         <a href="#pricing">Pricing</a>
                         {' '}
-                        <a href="#download">Download</a>
+                        <a href="#story">Our Story</a>
                         {' '}
-                        <a href="#story">Story</a>
+                        <a href="#contact">Contact</a>
                     </div>
                     <div className="nav-right">
-                        <a className="nav-demo" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                        <a className="nav-demo" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
                             <svg className="nav-phone" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                             </svg>
                             {' '}
-                            <span>Book a Free Demo</span>
+                            <span>BOOK A FREE DEMO</span>
                         </a>
                         {' '}
                         <button className="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu" type="button">
@@ -61,22 +57,18 @@ export default function Header() {
                     </div>
                 </nav>
                 <div className="mobile-menu" id="mobileMenu">
-                    <a href="#roles">Roles</a>
+                    <a href="#roles">Platform</a>
                     {' '}
                     <a href="#why">Features</a>
                     {' '}
-                    <a href="#compare">Why Fytsi</a>
-                    {' '}
                     <a href="#pricing">Pricing</a>
                     {' '}
-                    <a href="#shop">Shop</a>
+                    <a href="#story">Our Story</a>
                     {' '}
-                    <a href="#download">Download</a>
+                    <a href="#contact">Contact</a>
                     {' '}
-                    <a href="#story">Story</a>
-                    {' '}
-                    <a href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer" className="mobile-highlight">
-                        Book a Free Demo →
+                    <a href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer" className="mobile-highlight">
+                        BOOK A FREE DEMO →
                     </a>
                 </div>
             </header>

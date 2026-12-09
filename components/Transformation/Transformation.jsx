@@ -15,48 +15,48 @@ export default function Transformation() {
             {/* =====================================================
                5. THE FYTSI TRANSFORMATION  (prefix gx-)
                Six colour cards that stack while scrolling: what the gym does
-               today, what changes with Fytsi, a photo and a sample app panel.
+               today, what changes with FYTSI, a photo and a sample app panel.
                ===================================================== */}
             <section id="compare" className="gx" aria-labelledby="gxTitle">
                 <div className="wrap gx-wrap">
                     <div className="gx-head">
-                        <span className="gx-label">Before Fytsi → After Fytsi</span>
-                        <h2 className="gx-title" id="gxTitle">The Fytsi Transformation. <em>Your gym, before and after.</em></h2>
-                        <p className="gx-sub">Every everyday problem in your gym, and how Fytsi solves it for the owner, trainer, front desk and member.</p>
+                        <span className="gx-label">Before FYTSI → With FYTSI</span>
+                        <h2 className="gx-title" id="gxTitle">From Daily Admin to <em>a Gym That Runs in Sync.</em></h2>
+                        <p className="gx-sub">Less time chasing information. More clarity across your gym. FYTSI brings key tasks into one connected workflow — helping owners, trainers, reception teams and members stay organised.</p>
                         <ol className="gx-path">
                             <li>Your gym today</li>
-                            <li>You join Fytsi</li>
+                            <li>You join FYTSI</li>
                             <li>Your gym transformed</li>
                         </ol>
                     </div>
-                    <div className="gx-stack" tabIndex="0" aria-label="Ten ways Fytsi transforms your gym">
+                    <div className="gx-stack" tabIndex="0" aria-label="Six ways FYTSI changes your gym">
                         <article className="gx-card" style={{ "--c1": "#FF5A1F", "--c2": "#FF9A3D", "--i": "0" }}>
                             <div className="gx-copy">
-                                <span className="gx-step"><b>01</b>Live attendance tracking</span>
+                                <span className="gx-step"><b>01</b>Attendance without paper registers</span>
                                 <p className="gx-old">
                                     <span>Before</span>
                                     <s>Paper register at the door</s>
                                 </p>
-                                <h3><small>With Fytsi</small>Attendance tracks itself, live</h3>
-                                <p className="gx-desc">Members scan a QR code and walk in. You see who is training right now, from anywhere.</p>
+                                <h3><small>With FYTSI</small>{' '}Make Check-ins Easier to Track</h3>
+                                <p className="gx-desc">Members use QR-based check-in. Reception and owners can review attendance records in the platform.</p>
                                 <ul className="gx-points">
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        QR check-in on phones you already own
+                                        QR-based check-in on compatible phones or tablets
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Live headcount and peak hours
+                                        Attendance records for every member
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Attendance history for every member
+                                        Reception and owners review attendance
                                     </li>
                                 </ul>
                             </div>
@@ -68,16 +68,16 @@ export default function Transformation() {
                                     <strong><i />Live attendance</strong>
                                     <ul>
                                         <li className="">
-                                            <span>Ravi K.</span>
-                                            <b>6:02 AM</b>
+                                            <span>Check-in</span>
+                                            <b>QR scan</b>
                                         </li>
                                         <li className="">
-                                            <span>Sneha R.</span>
-                                            <b>6:05 AM</b>
+                                            <span>Membership</span>
+                                            <b>Verified</b>
                                         </li>
                                         <li className="">
-                                            <span>Arjun M.</span>
-                                            <b>6:09 AM</b>
+                                            <span>Attendance</span>
+                                            <b>Recorded</b>
                                         </li>
                                     </ul>
                                 </div>
@@ -85,31 +85,31 @@ export default function Transformation() {
                         </article>
                         <article className="gx-card" style={{ "--c1": "#E0246E", "--c2": "#FF6F91", "--i": "1" }}>
                             <div className="gx-copy">
-                                <span className="gx-step"><b>02</b>Easy payment management</span>
+                                <span className="gx-step"><b>02</b>Payment records without scattered diaries</span>
                                 <p className="gx-old">
                                     <span>Before</span>
-                                    <s>Chasing dues in a cash diary</s>
+                                    <s>Dues tracked in a diary</s>
                                 </p>
-                                <h3><small>With Fytsi</small>Every payment tracked, every due reminded</h3>
-                                <p className="gx-desc">Record cash or UPI in one tap. Members get a digital invoice and a reminder before their plan ends.</p>
+                                <h3><small>With FYTSI</small>{' '}Keep Payment Records Organised</h3>
+                                <p className="gx-desc">Record collections, review pending dues and access payment history in one place.</p>
                                 <ul className="gx-points">
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Digital invoices sent instantly
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Automatic due and renewal reminders
+                                        Record cash and UPI collections
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
                                         Pending dues at a glance
+                                    </li>
+                                    <li>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="m5 12 5 5 9-10" />
+                                        </svg>
+                                        Payment history for every member
                                     </li>
                                 </ul>
                             </div>
@@ -121,16 +121,16 @@ export default function Transformation() {
                                     <strong><i />Payments</strong>
                                     <ul>
                                         <li className="">
-                                            <span>Quarterly plan</span>
-                                            <b>Paid</b>
+                                            <span>Collection</span>
+                                            <b>Recorded</b>
                                         </li>
                                         <li className="">
-                                            <span>Invoice</span>
-                                            <b>Sent</b>
+                                            <span>Pending dues</span>
+                                            <b>Listed</b>
                                         </li>
                                         <li className="">
-                                            <span>Due reminder</span>
-                                            <b>Sent</b>
+                                            <span>Payment history</span>
+                                            <b>Saved</b>
                                         </li>
                                     </ul>
                                 </div>
@@ -138,31 +138,31 @@ export default function Transformation() {
                         </article>
                         <article className="gx-card" style={{ "--c1": "#5B34E6", "--c2": "#9B72FF", "--i": "2" }}>
                             <div className="gx-copy">
-                                <span className="gx-step"><b>03</b>Member workout tracking</span>
+                                <span className="gx-step"><b>03</b>Workouts members can access on their phones</span>
                                 <p className="gx-old">
                                     <span>Before</span>
-                                    <s>Paper charts nobody follows</s>
+                                    <s>Workout sheets on paper</s>
                                 </p>
-                                <h3><small>With Fytsi</small>Every workout logged and tracked</h3>
-                                <p className="gx-desc">Members follow their plan on the phone and log each set. Trainers see the progress without asking.</p>
+                                <h3><small>With FYTSI</small>{' '}Keep Workouts Within Reach</h3>
+                                <p className="gx-desc">Trainers can assign plans and members can access assigned workouts in the app, where enabled.</p>
                                 <ul className="gx-points">
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Custom workout plans
+                                        Trainers assign workout plans
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Sets, reps and weights logged
+                                        Members see their assigned workouts
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Progress members can see
+                                        Progress followed over time
                                     </li>
                                 </ul>
                             </div>
@@ -174,16 +174,16 @@ export default function Transformation() {
                                     <strong><i />Today’s workout</strong>
                                     <ul>
                                         <li className="">
-                                            <span>Bench press</span>
-                                            <b>4 × 10</b>
+                                            <span>Workout plan</span>
+                                            <b>Assigned</b>
                                         </li>
                                         <li className="">
-                                            <span>Squats</span>
-                                            <b>4 × 12</b>
+                                            <span>Member app</span>
+                                            <b>Available</b>
                                         </li>
                                         <li className="">
-                                            <span>Plank</span>
-                                            <b>3 × 45s</b>
+                                            <span>Progress</span>
+                                            <b>Tracked</b>
                                         </li>
                                     </ul>
                                 </div>
@@ -191,31 +191,31 @@ export default function Transformation() {
                         </article>
                         <article className="gx-card" style={{ "--c1": "#0F8F9A", "--c2": "#3DDBD9", "--i": "3" }}>
                             <div className="gx-copy">
-                                <span className="gx-step"><b>04</b>Trainer assignment tracking</span>
+                                <span className="gx-step"><b>04</b>Clear trainer-to-member assignments</span>
                                 <p className="gx-old">
                                     <span>Before</span>
-                                    <s>Nobody knows which trainer has which member</s>
+                                    <s>Unclear trainer assignments</s>
                                 </p>
-                                <h3><small>With Fytsi</small>Every member has a trainer on record</h3>
-                                <p className="gx-desc">Assign trainers to members in a tap and see each trainer’s members, sessions and results.</p>
+                                <h3><small>With FYTSI</small>{' '}Keep Coaching Organised</h3>
+                                <p className="gx-desc">Keep trainer-to-member assignments visible so the team understands who is supporting each member.</p>
                                 <ul className="gx-points">
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Member–trainer assignments
+                                        Trainer-to-member assignments on record
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Trainer workload at a glance
+                                        Each trainer’s members in one list
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Coaching history kept on record
+                                        Coaching records kept together
                                     </li>
                                 </ul>
                             </div>
@@ -227,16 +227,16 @@ export default function Transformation() {
                                     <strong><i />Assignments</strong>
                                     <ul>
                                         <li className="">
-                                            <span>Ravi K.</span>
-                                            <b>Trainer Ajay</b>
+                                            <span>Member</span>
+                                            <b>Assigned</b>
                                         </li>
                                         <li className="">
-                                            <span>Sneha R.</span>
-                                            <b>Trainer Priya</b>
+                                            <span>Trainer</span>
+                                            <b>On record</b>
                                         </li>
                                         <li className="">
-                                            <span>Arjun M.</span>
-                                            <b>Trainer Ajay</b>
+                                            <span>Coaching notes</span>
+                                            <b>Saved</b>
                                         </li>
                                     </ul>
                                 </div>
@@ -244,31 +244,31 @@ export default function Transformation() {
                         </article>
                         <article className="gx-card" style={{ "--c1": "#0667C8", "--c2": "#22B3EE", "--i": "4" }}>
                             <div className="gx-copy">
-                                <span className="gx-step"><b>05</b>Member app</span>
+                                <span className="gx-step"><b>05</b>Membership information in one place</span>
                                 <p className="gx-old">
                                     <span>Before</span>
-                                    <s>Members ask the front desk for everything</s>
+                                    <s>Members ask reception for details</s>
                                 </p>
-                                <h3><small>With Fytsi</small>Members have the gym in their pocket</h3>
-                                <p className="gx-desc">Plan validity, workouts, diet, attendance and payments: members see it all in their own app.</p>
+                                <h3><small>With FYTSI</small>{' '}Give Members a Digital Gym Companion</h3>
+                                <p className="gx-desc">Members can access membership details and the features enabled by their gym’s plan.</p>
                                 <ul className="gx-points">
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Plan, dues and renewal dates
+                                        Membership details on their phone
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Workouts and diet in one place
+                                        QR check-in from the member app
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Personal attendance streaks
+                                        Features based on the gym’s plan
                                     </li>
                                 </ul>
                             </div>
@@ -280,154 +280,48 @@ export default function Transformation() {
                                     <strong><i />Member app</strong>
                                     <ul>
                                         <li className="">
-                                            <span>Plan valid till</span>
-                                            <b>30 Jun</b>
+                                            <span>Membership</span>
+                                            <b>Active</b>
                                         </li>
                                         <li className="">
-                                            <span>Streak</span>
-                                            <b>12 days</b>
+                                            <span>QR check-in</span>
+                                            <b>Ready</b>
                                         </li>
                                         <li className="">
-                                            <span>Today</span>
-                                            <b>Leg day</b>
+                                            <span>Workouts</span>
+                                            <b>Assigned</b>
                                         </li>
                                     </ul>
                                 </div>
                             </div>
                         </article>
-                        <article className="gx-card" style={{ "--c1": "#4D9A12", "--c2": "#9BD54A", "--i": "5" }}>
+                        <article className="gx-card" style={{ "--c1": "#1E4FD8", "--c2": "#6C8CFF", "--i": "5" }}>
                             <div className="gx-copy">
-                                <span className="gx-step"><b>06</b>Nutrition assignment</span>
+                                <span className="gx-step"><b>06</b>Owner visibility beyond the front desk</span>
                                 <p className="gx-old">
                                     <span>Before</span>
-                                    <s>Diet plans on loose paper slips</s>
+                                    <s>Owner must be at the counter</s>
                                 </p>
-                                <h3><small>With Fytsi</small>Diet plans assigned like workouts</h3>
-                                <p className="gx-desc">Trainers assign meal plans and daily targets. Members see what to eat, right next to their workout.</p>
+                                <h3><small>With FYTSI</small>{' '}See Your Gym at a Glance</h3>
+                                <p className="gx-desc">Review available business, membership and attendance information from the owner dashboard.</p>
                                 <ul className="gx-points">
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Personalised diet plans
+                                        Collections and pending dues
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Daily calorie and protein targets
+                                        Active memberships and renewals
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="m5 12 5 5 9-10" />
                                         </svg>
-                                        Updated by trainers anytime
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="gx-visual">
-                                <figure>
-                                    <img src={"https://images.pexels.com/photos/17763560/pexels-photo-17763560.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="High-protein bars for post-workout nutrition" loading="lazy" decoding="async" width="1100" height="800" />
-                                </figure>
-                                <div className="gx-widget" aria-hidden="true">
-                                    <strong><i />Today’s diet</strong>
-                                    <ul>
-                                        <li className="">
-                                            <span>Protein</span>
-                                            <b>140 g</b>
-                                        </li>
-                                        <li className="">
-                                            <span>Calories</span>
-                                            <b>2,200</b>
-                                        </li>
-                                        <li className="">
-                                            <span>Meals</span>
-                                            <b>5</b>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </article>
-                        <article className="gx-card" style={{ "--c1": "#C2185B", "--c2": "#F06292", "--i": "6" }}>
-                            <div className="gx-copy">
-                                <span className="gx-step"><b>07</b>Easy gym management</span>
-                                <p className="gx-old">
-                                    <span>Before</span>
-                                    <s>Registers, diaries and spreadsheets</s>
-                                </p>
-                                <h3><small>With Fytsi</small>One app runs the whole gym</h3>
-                                <p className="gx-desc">Members, plans, staff, check-ins and billing in one place, with a dedicated app for each of the four roles.</p>
-                                <ul className="gx-points">
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Members and plans in one place
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Owner, trainer, reception and member apps
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Daily shift summary for the front desk
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="gx-visual">
-                                <figure>
-                                    <img src={"https://images.pexels.com/photos/8555324/pexels-photo-8555324.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Front desk staff helping a member check in" loading="lazy" decoding="async" width="1100" height="800" />
-                                </figure>
-                                <div className="gx-widget" aria-hidden="true">
-                                    <strong><i />Today at the gym</strong>
-                                    <ul>
-                                        <li className="">
-                                            <span>New members</span>
-                                            <b>4</b>
-                                        </li>
-                                        <li className="">
-                                            <span>Check-ins</span>
-                                            <b>86</b>
-                                        </li>
-                                        <li className="">
-                                            <span>Renewals</span>
-                                            <b>7</b>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </article>
-                        <article className="gx-card" style={{ "--c1": "#1E4FD8", "--c2": "#6C8CFF", "--i": "7" }}>
-                            <div className="gx-copy">
-                                <span className="gx-step"><b>08</b>View your business from anywhere</span>
-                                <p className="gx-old">
-                                    <span>Before</span>
-                                    <s>You must be at the counter to know anything</s>
-                                </p>
-                                <h3><small>With Fytsi</small>Your whole gym in your pocket</h3>
-                                <p className="gx-desc">Revenue, dues, attendance and renewals on one dashboard, from home, on the road or at another branch.</p>
-                                <ul className="gx-points">
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Real-time revenue dashboard
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Live view of every branch
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Multi-branch from one login
+                                        Attendance reports
                                     </li>
                                 </ul>
                             </div>
@@ -440,121 +334,15 @@ export default function Transformation() {
                                     <ul>
                                         <li className="">
                                             <span>Collections</span>
-                                            <b>Live</b>
+                                            <b>Recorded</b>
                                         </li>
                                         <li className="">
-                                            <span>Pending dues</span>
-                                            <b>Tracked</b>
+                                            <span>Memberships</span>
+                                            <b>Active</b>
                                         </li>
                                         <li className="">
-                                            <span>Branches</span>
-                                            <b>One login</b>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </article>
-                        <article className="gx-card" style={{ "--c1": "#9D2BD1", "--c2": "#E077FF", "--i": "8" }}>
-                            <div className="gx-copy">
-                                <span className="gx-step"><b>09</b>Reports &amp; invoices</span>
-                                <p className="gx-old">
-                                    <span>Before</span>
-                                    <s>Hours spent adding up the month</s>
-                                </p>
-                                <h3><small>With Fytsi</small>Reports ready in one tap</h3>
-                                <p className="gx-desc">Member reports, revenue and attendance reports and invoices, ready to download and share as PDFs.</p>
-                                <ul className="gx-points">
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Member reports as PDF
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Revenue and attendance reports
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Professional invoices for every payment
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="gx-visual">
-                                <figure>
-                                    <img src={"https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Gym owner standing on his gym floor" loading="lazy" decoding="async" width="1100" height="800" />
-                                </figure>
-                                <div className="gx-widget" aria-hidden="true">
-                                    <strong><i />Reports</strong>
-                                    <ul>
-                                        <li className="">
-                                            <span>Monthly revenue</span>
-                                            <b>PDF</b>
-                                        </li>
-                                        <li className="">
-                                            <span>Member report</span>
-                                            <b>PDF</b>
-                                        </li>
-                                        <li className="">
-                                            <span>Invoices</span>
-                                            <b>PDF</b>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </article>
-                        <article className="gx-card" style={{ "--c1": "#C85A00", "--c2": "#F7A600", "--i": "9" }}>
-                            <div className="gx-copy">
-                                <span className="gx-step"><b>10</b>Setup</span>
-                                <p className="gx-old">
-                                    <span>Before</span>
-                                    <s>Costly scanners that keep breaking</s>
-                                </p>
-                                <h3><small>With Fytsi</small>Nothing new to buy</h3>
-                                <p className="gx-desc">Fytsi runs on the phones you and your members already have. Setup and onboarding are free.</p>
-                                <ul className="gx-points">
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        No hardware to buy
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Free setup and onboarding
-                                    </li>
-                                    <li>
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="m5 12 5 5 9-10" />
-                                        </svg>
-                                        Live in a day
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="gx-visual">
-                                <figure>
-                                    <img src={"https://images.pexels.com/photos/6298479/pexels-photo-6298479.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Fitness app open on a smartphone" loading="lazy" decoding="async" width="1100" height="800" />
-                                </figure>
-                                <div className="gx-widget" aria-hidden="true">
-                                    <strong><i />Your Fytsi account</strong>
-                                    <ul>
-                                        <li className="">
-                                            <span>Owner app</span>
-                                            <b>Ready</b>
-                                        </li>
-                                        <li className="">
-                                            <span>Trainer + Reception</span>
-                                            <b>Ready</b>
-                                        </li>
-                                        <li className="">
-                                            <span>Member app</span>
-                                            <b>Ready</b>
+                                            <span>Attendance</span>
+                                            <b>Reported</b>
                                         </li>
                                     </ul>
                                 </div>
@@ -563,10 +351,10 @@ export default function Transformation() {
                     </div>
                     <p className="gx-note">Photos and app panels are illustrations.</p>
                     <div className="gx-cta">
-                        <h3>Ready to transform your gym?</h3>
-                        <p>Plans start at ₹999 a month, with free setup.</p>
+                        <h3>Ready to bring your gym in sync?</h3>
+                        <p>Plans start at ₹999 a month. Compare Basic, Plus and Pro.</p>
                         <div>
-                            <a className="gx-btn" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                            <a className="gx-btn" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
                                 <svg aria-hidden="true">
                                     <use href="#ic-wa" />
                                 </svg>

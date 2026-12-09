@@ -15,26 +15,26 @@ export default function Footer() {
             {/* =====================================================
                FOOTER  (prefix ft-)
                ===================================================== */}
-            <footer className="ft">
+            <footer className="ft" id="contact">
                 <div className="ft-glow" aria-hidden="true" />
                 <div className="wrap">
                     {/* call to action band */}
                     <div className="ft-cta">
                         <div>
-                            <h2>Ready to run your gym from your phone?</h2>
-                            <p>Free setup. No hardware. Plans from ₹999 a month for your whole gym.</p>
+                            <h2>FYTSI — Fit Yourself.</h2>
+                            <p>Free demo · Guided onboarding · No obligation</p>
                         </div>
                         <div className="ft-cta-btns">
-                            <a className="ft-btn" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                                Book a Free Demo
+                            <a className="ft-btn" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                                BOOK A FREE DEMO
                             </a>
                             {' '}
-                            <a className="ft-btn ghost" href="#download">Get the App</a>
+                            <a className="ft-btn ghost" href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">TALK TO OUR TEAM</a>
                         </div>
                     </div>
                     <div className="ft-top">
                         <div className="ft-brand">
-                            <a className="brand" href="#top" aria-label="Fytsi home">
+                            <a className="brand" href="#top" aria-label="FYTSI home">
                                 <svg className="brand-mark" aria-hidden="true">
                                     <use href="#fy-logo" />
                                 </svg>
@@ -45,7 +45,7 @@ export default function Footer() {
                                     </svg>
                                 </span>
                             </a>
-                            <p>The all-in-one gym management app. Check-ins, fees, renewals and workouts, all from your phone.</p>
+                            <p>A connected gym management platform helping owners, trainers, reception teams and members work better together.</p>
                             <p className="ft-company">A product of <strong>Ramagiri Essor Private Limited</strong></p>
                             <a className="ft-mail" href="mailto:contact@fytsi.com">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -54,44 +54,26 @@ export default function Footer() {
                                 {' '}contact@fytsi.com
                             </a>
                         </div>
-                        <nav className="ft-col" aria-label="Product">
-                            <span className="ft-h">Product</span>
-                            {' '}
-                            <a href="#why">Features</a>
-                            {' '}
-                            <a href="#ecosystem">Ecosystem</a>
-                            {' '}
-                            <a href="#roles">Role-based apps</a>
-                            {' '}
-                            <a href="#pricing">Pricing</a>
-                            {' '}
-                            <a href="#shop">Fytsi Shop <i className="ft-soon">Coming soon</i></a>
+                        <nav className="ft-col" aria-label="Platform">
+                            <span className="ft-h">Platform</span>
+                            <a href="#roles">Owner</a>
+                            <a href="#roles">Trainer</a>
+                            <a href="#roles">Reception</a>
+                            <a href="#roles">Member</a>
                         </nav>
-                        <nav className="ft-col" aria-label="Solutions">
-                            <span className="ft-h">Solutions</span>
-                            {' '}
-                            <a href="#roles">For gym owners</a>
-                            {' '}
-                            <a href="#roles">For personal trainers</a>
-                            {' '}
-                            <a href="#roles">For reception teams</a>
-                            {' '}
-                            <a href="#roles">For gym members</a>
-                            {' '}
-                            <a href="#compare">Why switch to Fytsi</a>
+                        <nav className="ft-col" aria-label="Explore">
+                            <span className="ft-h">Explore</span>
+                            <a href="#why">Features</a>
+                            <a href="#pricing">Pricing</a>
+                            <a href="#fxCta">How It Works</a>
+                            <a href="#story">Our Story</a>
                         </nav>
                         <div className="ft-col">
-                            <span className="ft-h">Get in touch</span>
-                            {' '}
-                            <a href="mailto:contact@fytsi.com">contact@fytsi.com</a>
-                            {' '}
+                            <span className="ft-h">Support</span>
+                            <a href="mailto:contact@fytsi.com">Contact</a>
+                            <a href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Book a Demo</a>
+                            <a href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">Help</a>
                             <a href="tel:+917794064866">+91 77940 64866</a>
-                            {' '}
-                            <a href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
-                            {' '}
-                            <a href="#story">Our story</a>
-                            {' '}
-                            <a href="#download">Download the app</a>
                         </div>
                         <nav className="ft-col" aria-label="Legal">
                             <span className="ft-h">Legal</span>
@@ -104,7 +86,7 @@ export default function Footer() {
                         </nav>
                     </div>
                     <div className="ft-bottom">
-                        <span>© <span id="ftYear">2026</span> Ramagiri Essor Private Limited. All rights reserved. Fytsi · Fit Yourself.</span>
+                        <span>© <span id="ftYear">2026</span> FYTSI. All rights reserved. A product of Ramagiri Essor Private Limited.</span>
                         {' '}
                         <span>Built for gyms worldwide.</span>
                     </div>
