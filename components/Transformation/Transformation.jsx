@@ -30,7 +30,9 @@ export default function Transformation() {
                                 <button className={`tx-tab${i === 0 ? ' is-on' : ''}`} key={i} type="button" role="tab" id={`txTab${i}`}
                                     aria-controls={`txPanel${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}>
                                     <span className="tx-n">{nn(i)}</span>
-                                    <span className="tx-tab-txt"><b>{t.topic}</b><small>{t.before}</small></span>
+                                    <span className="tx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={t.icon} /></svg></span>
+                                    <span className="tx-tab-txt"><b>{t.topic}</b></span>
+                                    <span className="tx-short" aria-hidden="true">{t.short}</span>
                                     <i className="tx-bar" aria-hidden="true" />
                                 </button>
                             ))}
@@ -38,8 +40,8 @@ export default function Transformation() {
                         <div className="tx-stage" id="txStage">
                             {TRANSFORMS.map((t, i) => (
                                 <article className={`tx-panel${i === 0 ? ' is-on' : ''}`} key={i} role="tabpanel" id={`txPanel${i}`} aria-labelledby={`txTab${i}`} inert={i !== 0}>
-                                    <figure className="tx-photo">
-                                        <img src={`https://images.pexels.com/photos/${t.img}/pexels-photo-${t.img}.jpeg?auto=compress&cs=tinysrgb&w=1000`} alt={t.alt} loading="lazy" decoding="async" width="1000" height="1100" />
+                                    <figure className={`tx-photo${t.full ? ' tx-photo--full' : ''}`}>
+                                        <img src={typeof t.img === 'string' ? t.img : `https://images.pexels.com/photos/${t.img}/pexels-photo-${t.img}.jpeg?auto=compress&cs=tinysrgb&w=1000`} alt={t.alt} loading="lazy" decoding="async" width="1000" height="1100" />
                                     </figure>
                                     <div className="tx-copy">
                                         <span className="tx-count">{nn(i)} <i>/ {nn(TRANSFORMS.length - 1)}</i></span>
@@ -114,6 +116,9 @@ export function initCompare() {
         });
         panels.forEach((p, n) => { p.classList.toggle('is-on', n === i); p.inert = n !== i; });
         if (focus) tabs[i].focus();
+        // phones: keep the open tab in view inside the sideways tab row (without moving the page)
+        const rail = tabs[i].parentElement;
+        if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: tabs[i].offsetLeft - (rail.clientWidth - tabs[i].offsetWidth) / 2, behavior: REDUCED ? 'auto' : 'smooth' });
     };
     const play = () => {
         root.classList.toggle('is-playing', !REDUCED && inView);
@@ -154,27 +159,33 @@ const nn = i => String(i + 1).padStart(2, '0');
 
 /* The six transformations (cards 1–3 show first; 4–6 appear when they flip). Photos: Pexels ids. */
 export const TRANSFORMS = [
-    { c: ['#FF5A1F', '#FF9A3D'], img: 16345589, alt: 'Member scanning a QR code with her phone',
+    { c: ['#FF5A1F', '#FF9A3D'], img: '/images/transform-checkin.webp', full: true, alt: 'Member scanning the QR check-in code at the gym front desk',
+        short: 'Check-ins', icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h1',
         topic: 'Attendance without paper registers', before: 'Paper register at the door', title: 'Make Check-ins Easier to Track',
         desc: 'Members use QR-based check-in. Reception and owners can review attendance records in the platform.',
         points: ['QR-based check-in on compatible phones or tablets', 'Attendance records for every member', 'Reception and owners review attendance'] },
-    { c: ['#E0246E', '#FF6F91'], img: 6612717, alt: 'Member paying at the gym counter with a phone',
+    { c: ['#E0246E', '#FF6F91'], img: '/images/transform-payments.webp', full: true, alt: 'Receptionist checking member payment history on a FYTSI tablet',
+        short: 'Payments', icon: 'M4 2v20l3-2 2 2 3-2 3 2 2-2 3 2V2l-3 2-2-2-3 2-3-2-2 2zM8 8h8M8 12h8M8 16h5',
         topic: 'Payment records without scattered diaries', before: 'Dues tracked in a diary', title: 'Keep Payment Records Organised',
         desc: 'Record collections, review pending dues and access payment history in one place.',
         points: ['Record cash and UPI collections', 'Pending dues at a glance', 'Payment history for every member'] },
-    { c: ['#5B34E6', '#9B72FF'], img: 3912952, alt: 'Workout being tracked on a phone during training',
+    { c: ['#5B34E6', '#9B72FF'], img: '/images/transform-workouts.webp', full: true, alt: "Member viewing today's coach-assigned workout on her phone",
+        short: 'Workouts', icon: 'M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11',
         topic: 'Workouts members can access on their phones', before: 'Workout sheets on paper', title: 'Keep Workouts Within Reach',
         desc: 'Trainers can assign plans and members can access assigned workouts in the app, where enabled.',
         points: ['Trainers assign workout plans', 'Members see their assigned workouts', 'Progress followed over time'] },
-    { c: ['#0F8F9A', '#3DDBD9'], img: 33846716, alt: 'Personal trainer coaching a client through a dumbbell workout',
+    { c: ['#0F8F9A', '#3DDBD9'], img: '/images/transform-trainer.webp', full: true, alt: 'Coach showing a member her assigned-members list on a FYTSI tablet',
+        short: 'Coaching', icon: 'M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
         topic: 'Clear trainer-to-member assignments', before: 'Unclear trainer assignments', title: 'Keep Coaching Organised',
         desc: 'Keep trainer-to-member assignments visible so the team understands who is supporting each member.',
         points: ['Trainer-to-member assignments on record', 'Each trainer’s members in one list', 'Coaching records kept together'] },
-    { c: ['#0667C8', '#22B3EE'], img: 31913731, alt: 'Gym member checking her workout on her phone',
+    { c: ['#0667C8', '#22B3EE'], img: '/images/transform-members.webp', full: true, alt: 'Member checking her FYTSI membership details on her phone at the gym',
+        short: 'Members', icon: 'M3 5h18v14H3zM3 10h18M7 15h4',
         topic: 'Membership information in one place', before: 'Members ask reception for details', title: 'Give Members a Digital Gym Companion',
         desc: 'Members can access membership details and the features enabled by their gym’s plan.',
         points: ['Membership details on their phone', 'QR check-in from the member app', 'Features based on the gym’s plan'] },
-    { c: ['#1E4FD8', '#6C8CFF'], img: 6476589, alt: 'Owner checking a revenue chart on a tablet',
+    { c: ['#1E4FD8', '#6C8CFF'], img: '/images/transform-owner.webp', full: true, alt: 'Gym owner reviewing the FYTSI dashboard on a tablet at the front desk',
+        short: 'Owner view', icon: 'M3 3v18h18M7 14l4-4 3 3 5-6',
         topic: 'Owner visibility beyond the front desk', before: 'Owner must be at the counter', title: 'See Your Gym at a Glance',
         desc: 'Review available business, membership and attendance information from the owner dashboard.',
         points: ['Collections and pending dues', 'Active memberships and renewals', 'Attendance reports'] },

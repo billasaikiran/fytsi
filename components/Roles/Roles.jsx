@@ -27,7 +27,7 @@ export default function Roles() {
                     <div className="rl-grid" id="rlGrid">
                         <article className="rl-card" data-role="owner" style={{ "--c": "#FF6A00" }}>
                             <div className="rl-media">
-                                <img src={"https://images.pexels.com/photos/29526382/pexels-photo-29526382.jpeg?auto=compress&cs=tinysrgb&w=1000"} alt="Gym owner standing on his gym floor" style={{ objectPosition: "center 20%" }} width="800" height="620" loading="lazy" />
+                                <img src={"/images/gym-owner.webp"} alt="Gym owner smiling at the front desk with a tablet" style={{ objectPosition: "center 20%" }} width="800" height="620" loading="lazy" />
                                 {' '}
                                 <span className="rl-for">For gym owners</span>
                             </div>
@@ -53,7 +53,7 @@ export default function Roles() {
                         </article>
                         <article className="rl-card" data-role="trainer" style={{ "--c": "#E11D48" }}>
                             <div className="rl-media">
-                                <img src={"https://images.pexels.com/photos/33846716/pexels-photo-33846716.jpeg?auto=compress&cs=tinysrgb&w=1000"} alt="Personal trainer coaching a client through a dumbbell workout" width="800" height="620" loading="lazy" />
+                                <img src={"/images/gym-trainer.webp"} alt="Trainer guiding a member through a dumbbell curl" width="800" height="620" loading="lazy" />
                                 {' '}
                                 <span className="rl-for">For personal trainers</span>
                             </div>
@@ -79,7 +79,7 @@ export default function Roles() {
                         </article>
                         <article className="rl-card" data-role="reception" style={{ "--c": "#F59E0B" }}>
                             <div className="rl-media">
-                                <img src={"https://images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg?auto=compress&cs=tinysrgb&w=1000"} alt="Gym member at the reception desk checking in" width="800" height="620" loading="lazy" />
+                                <img src={"/images/gym-reception.webp"} alt="Receptionist showing the FYTSI QR check-in screen at the front desk" width="800" height="620" loading="lazy" />
                                 {' '}
                                 <span className="rl-for">For the front desk</span>
                             </div>
@@ -105,7 +105,7 @@ export default function Roles() {
                         </article>
                         <article className="rl-card" data-role="member" style={{ "--c": "#84CC16" }}>
                             <div className="rl-media">
-                                <img src={"https://images.pexels.com/photos/31913731/pexels-photo-31913731.jpeg?auto=compress&cs=tinysrgb&w=1000"} alt="Gym member checking her workout on her phone between sets" width="800" height="620" loading="lazy" />
+                                <img src={"/images/gym-member.webp"} alt="Smiling gym member riding an exercise bike" width="800" height="620" loading="lazy" />
                                 {' '}
                                 <span className="rl-for">For gym members</span>
                             </div>
@@ -148,7 +148,7 @@ export function start() {
    Each feature = [icon, title, text]. img = Pexels photo id (free licence). */
 export const ROLES = {
     owner: {
-        eco: { img: 8933584, pos: 'center 55%', alt: 'Clean, modern gym floor managed with the FYTSI owner dashboard',
+        eco: { img: '/images/eco-owner.webp?w=', pos: '65% center', alt: "Gym owner reviewing a rising revenue chart on a laptop",
             quote: 'Your Gym. Your Numbers. Your Control.',
             desc: 'See what is happening in your business without waiting for end-of-day updates. FYTSI brings key gym information into one owner dashboard, helping you monitor collections, memberships, attendance and business performance.',
             sum: 'Collections, memberships and attendance in one owner dashboard.',
@@ -158,7 +158,7 @@ export const ROLES = {
         quote: 'See what is happening in your business without waiting for end-of-day updates.',
         desc: 'FYTSI brings key gym information into one owner dashboard, helping you monitor collections, memberships, attendance and business performance.',
         sum: 'Collections, memberships and attendance in one owner dashboard.',
-        img: 29526382, pos: 'center 20%', alt: 'Gym owner standing on his gym floor',
+        img: '/images/gym-owner.webp?w=', pos: 'center 20%', alt: 'Gym owner smiling at the front desk with a tablet',
         feats: [
             ['chart', 'Revenue Overview', 'Review recorded collections for your gym in one place.'],
             ['users', 'Active Memberships', 'See which memberships are active at a glance.'],
@@ -168,7 +168,7 @@ export const ROLES = {
         ]
     },
     trainer: {
-        eco: { img: 3912468, pos: 'center 30%', alt: 'Personal trainer showing clients their workout details on a phone',
+        eco: { img: '/images/eco-trainer.webp?w=', pos: '60% center', alt: "Coach correcting a member's form during a resistance band exercise",
             quote: 'Coach with Clarity. Track Every Step Forward.',
             desc: 'Give trainers the tools to organise member workouts, guide training and follow progress. Keep plans and member activity accessible, so coaching can be more consistent and personal.',
             sum: 'Organise workouts and follow member progress.',
@@ -178,7 +178,7 @@ export const ROLES = {
         quote: 'Give trainers the tools to organise member workouts, guide training and follow progress.',
         desc: 'Keep plans and member activity accessible, so coaching can be more consistent and personal.',
         sum: 'Organise workouts and follow member progress.',
-        img: 33846716, alt: 'Personal trainer coaching a client through a dumbbell workout',
+        img: '/images/gym-trainer.webp?w=', pos: 'center 25%', alt: 'Trainer guiding a member through a dumbbell curl',
         feats: [
             ['users', 'Assigned Members', 'See the members assigned to you.'],
             ['list', 'Workout Plans', 'Organise and assign workout plans to members.'],
@@ -187,7 +187,7 @@ export const ROLES = {
         ]
     },
     reception: {
-        eco: { img: 8555324, pos: 'center 25%', alt: 'Gym front desk staff member helping a member check in on his phone',
+        eco: { img: '/images/eco-reception.webp?w=', pos: '55% center', alt: "Receptionist helping a member check in with a QR code at the front desk",
             quote: 'A Smoother Front Desk Starts Here.',
             desc: 'Make daily reception tasks easier. Register members, check membership details, record payments and manage QR-based attendance from a simple workflow.',
             sum: 'Registration, QR check-in and payment records in one workflow.',
@@ -197,7 +197,7 @@ export const ROLES = {
         quote: 'Make daily reception tasks easier.',
         desc: 'Register members, check membership details, record payments and manage QR-based attendance from a simple workflow.',
         sum: 'Registration, QR check-in and payment records in one workflow.',
-        img: 3757941, alt: 'Gym member at the reception desk checking in',
+        img: '/images/gym-reception.webp?w=', pos: 'center 25%', alt: 'Receptionist showing the FYTSI QR check-in screen at the front desk',
         feats: [
             ['userplus', 'Member Registration', 'Register new members at the counter.'],
             ['qr', 'QR Check-In', 'Manage QR-based attendance for members.'],
@@ -206,7 +206,7 @@ export const ROLES = {
         ]
     },
     member: {
-        eco: { img: 3930996, pos: 'center 30%', alt: 'Gym member checking the FYTSI member app between sets',
+        eco: { img: '/images/eco-member.webp?w=', pos: '60% center', alt: "Gym member smiling at her phone between sets",
             quote: 'A Better Fitness Experience for Every Member.',
             desc: 'Give members a simple place to stay connected with their gym. Access membership details, check in with QR, view assigned workouts and follow fitness progress — based on the features enabled by their gym.',
             sum: 'Membership, QR check-in and workouts, based on their gym’s plan.',
@@ -216,7 +216,7 @@ export const ROLES = {
         quote: 'Give members a simple place to stay connected with their gym.',
         desc: 'Access membership details, check in with QR, view assigned workouts and follow fitness progress — based on the features enabled by their gym.',
         sum: 'Membership, QR check-in and workouts, based on their gym’s plan.',
-        img: 31913731, alt: 'Gym member checking her workout on her phone between sets',
+        img: '/images/gym-member.webp?w=', pos: 'center 25%', alt: 'Smiling gym member riding an exercise bike',
         feats: [
             ['calendar', 'Digital Membership', 'View membership details anytime.'],
             ['qr', 'QR Attendance', 'Check in at the gym with a QR code.'],

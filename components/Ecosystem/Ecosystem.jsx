@@ -130,7 +130,7 @@ export default function Ecosystem() {
                         {/* Details of the selected role (filled by script.js from ROLES) */}
                         <div className="sx-panel" id="ecoPanel" aria-live="polite">
                             <div className="sx-photo">
-                                <img id="ecoImg" src={"https://images.pexels.com/photos/8933584/pexels-photo-8933584.jpeg?auto=compress&cs=tinysrgb&w=1100"} alt="Clean, modern gym floor managed with the FYTSI owner dashboard" width="900" height="600" loading="lazy" />
+                                <img id="ecoImg" src={"/images/eco-owner.webp"} alt="Gym owner reviewing a rising revenue chart on a laptop" width="900" height="600" loading="lazy" />
                                 {' '}
                                 <span className="sx-tag" id="ecoTag">Owner dashboard</span>
                             </div>

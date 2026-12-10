@@ -739,15 +739,16 @@
 .tx-n { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(11, 16, 38, .06);
     font: 800 13px/1 var(--ff-head); color: #6B6478; transition: background .35s, color .35s; }
 
+.tx-ico, .tx-short { display: none; }
+
 .tx-tab.is-on .tx-n { background: linear-gradient(135deg, var(--orange), var(--gold)); color: #fff; box-shadow: 0 8px 18px -8px var(--orange); }
 
 .tx-tab-txt { display: grid; gap: 2px; min-width: 0; }
 
-.tx-tab-txt b { font-size: 14.5px; font-weight: 700; line-height: 1.3; color: #3E3750; transition: color .35s; }
+.tx-tab-txt b { font-size: 15px; font-weight: 700; line-height: 1.3; color: #3E3750; transition: color .35s; }
 
 .tx-tab.is-on .tx-tab-txt b { color: #0B1026; }
 
-.tx-tab-txt small { font-size: 12px; color: #8A8296; text-decoration: line-through; text-decoration-color: rgba(225, 29, 72, .45); }
 
 .tx-bar { position: absolute; left: 16px; right: 16px; bottom: 0; height: 3px; border-radius: 3px; background: rgba(11, 16, 38, .06); opacity: 0; transition: opacity .3s; }
 
@@ -766,8 +767,6 @@
 
 /* stage */
 .tx-stage { position: relative; isolation: isolate; overflow: hidden; display: grid; min-height: 560px; border-radius: 30px; color: #fff;
-    background: radial-gradient(70% 60% at 0% 100%, rgba(255, 106, 0, .22), transparent 70%), radial-gradient(50% 50% at 100% 0%, rgba(255, 176, 32, .12), transparent 70%),
-        linear-gradient(160deg, #121A3A, var(--navy) 60%);
     border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 40px 80px -40px rgba(11, 16, 38, .75); touch-action: pan-y; }
 
 .tx-panel { grid-area: 1 / 1; position: relative; display: flex; opacity: 0; visibility: hidden; transition: opacity .55s, visibility 0s .55s; }
@@ -780,6 +779,12 @@
 .tx-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 6s ease-out; }
 
 .tx-panel.is-on .tx-photo img { transform: scale(1); }
+
+/* Slides marked full: true — photo covers the whole card, text sits on top of it */
+.tx-photo--full { width: 100%; height: 100%; -webkit-mask-image: none; mask-image: none; }
+.tx-photo--full img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+/* dark shade on the left keeps the white text readable over the photo */
+.tx-photo--full::after { background: linear-gradient(90deg, rgba(11, 16, 38, .92) 0%, rgba(11, 16, 38, .78) 42%, rgba(11, 16, 38, .2) 62%, rgba(11, 16, 38, 0) 75%), linear-gradient(0deg, rgba(11, 16, 38, .5), transparent 40%); }
 
 .tx-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 16, 38, .55), transparent 45%); }
 
@@ -841,27 +846,40 @@
 
 .tx-ctrl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-/* tablets: topics become a row of numbered steps above the stage */
+/* tablets and phones: topics become a sideways row of icon pills above the stage */
 @media (max-width: 1000px) {
     .tx { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .tx-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-    .tx-tab { justify-content: center; padding: 10px 6px 14px; border-radius: 14px; }
-    .tx-tab.is-on { transform: none; }
-    .tx-tab-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .tx-bar { left: 10px; right: 10px; bottom: 5px; }
+    .tx-rail { display: flex; gap: 8px; overflow-x: auto; margin: 0 -40px; padding: 4px 40px 8px; scroll-snap-type: x proximity; scrollbar-width: none; }
+    .tx-rail::-webkit-scrollbar { display: none; }
+    .tx-tab { flex: none; width: auto; gap: 8px; padding: 10px 16px 12px 10px; border-radius: 999px; scroll-snap-align: center;
+        background: #fff; border-color: rgba(11, 16, 38, .08); box-shadow: 0 6px 16px -12px rgba(11, 16, 38, .5); }
+    .tx-tab.is-on { transform: none; background: #0B1026; border-color: #0B1026; }
+    .tx-n, .tx-tab-txt { display: none; }
+    .tx-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 106, 0, .1); color: var(--orange); transition: background .35s, color .35s; }
+    .tx-ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .tx-tab.is-on .tx-ico { background: linear-gradient(135deg, var(--orange), var(--gold)); color: #fff; }
+    .tx-short { display: block; font-size: 14px; font-weight: 700; color: #3E3750; white-space: nowrap; transition: color .35s; }
+    .tx-tab.is-on .tx-short { color: #fff; }
+    .tx-bar { left: 18px; right: 18px; bottom: 4px; height: 2px; background: rgba(255, 255, 255, .15); }
     .tx-copy { width: 62%; }
 }
 
+/* tab row reaches the screen edges (same side padding as .wrap) */
+@media (max-width: 760px) { .tx-rail { margin: 0 -24px; padding: 4px 24px 8px; } }
+
+@media (max-width: 560px) { .tx-rail { margin: 0 -18px; padding: 4px 18px 8px; } }
+
 /* phones: photo on top, story below */
 @media (max-width: 700px) {
-    .tx-rail { gap: 4px; }
-    .tx-tab { padding: 8px 2px 12px; }
-    .tx-n { width: 32px; height: 32px; border-radius: 10px; font-size: 12px; }
-    .tx-stage { min-height: 0; border-radius: 24px; }
+    /* phones: text sits below the photo, so it needs the navy backdrop */
+    .tx-stage { min-height: 0; border-radius: 24px; background: radial-gradient(70% 60% at 0% 100%, rgba(255, 106, 0, .22), transparent 70%), linear-gradient(160deg, #121A3A, var(--navy) 60%); }
     .tx-panel { flex-direction: column; }
     .tx-photo { position: relative; inset: auto; width: 100%; height: 190px;
         -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
     .tx-photo::after { display: none; }
+    .tx-photo--full { width: 100%; height: auto; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+    .tx-photo--full img { height: auto; }
+    .tx-photo--full::after { display: none; }
     .tx-copy { width: 100%; margin-top: -54px; padding: 0 20px 82px; }
     .tx-count { margin-bottom: 14px; }
     .tx-note { max-width: none; }
