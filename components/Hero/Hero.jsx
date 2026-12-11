@@ -13,17 +13,16 @@ export default function Hero() {
     return (
         <>
             {/* =====================================================
-               1. HERO  (background gym video, controlled by initHeroVideo in script.js)
-               To use your own video, replace videos/hero-battle-ropes.mp4 (keep it under ~8 MB, no sound).
-               The poster photo shows while the video loads, or if it can't play.
+               1. HERO  (four background photos that crossfade: hero-owner, hero-trainer, hero-member, hero-reception; timing in Hero.css → hxSwap)
+               The photo fills the full hero height, so on tall screens (phones) it is drawn about
+               2.25 × the screen height wide: sizes="max(100vw, 225vh)" tells the browser that.
+               For sharper 4K: add a 3840px version as "/images/hero-owner-3840.webp 3840w" in srcSet.
                ===================================================== */}
             <section className="hx" id="hero" aria-labelledby="heroTitle">
-                <video className="hx-video" id="heroVideo" autoPlay muted loop playsInline preload="none" poster={"https://images.pexels.com/videos/6390166/pexels-photo-6390166.jpeg?auto=compress&cs=tinysrgb&w=1280"} aria-hidden="true">
-                    {/* Stock clip: "Man Doing Battle Ropes", Pexels video 6390166 (free license), 1920×1080, 4.2 MB. */}
-                    {/* Served from Cloudinary (auto quality, resized, no audio): ~1.2 MB on laptops, ~0.6 MB on phones.
-                       Local fallback: videos/hero-battle-ropes.mp4 */}
-                    <source data-src="https://res.cloudinary.com/denizarnm/video/upload/q_auto,w_1600,ac_none,vc_h264/v1796017278/6390166-uhd_3840_2160_25fps_wu1gxg.mp4" data-src-mobile="https://res.cloudinary.com/denizarnm/video/upload/q_auto,w_960,ac_none,vc_h264/v1796017278/6390166-uhd_3840_2160_25fps_wu1gxg.mp4" data-fallback="videos/hero-battle-ropes.mp4" type="video/mp4" />
-                </video>
+                <img className="hx-video hx-photo" src="/images/hero-owner.webp" srcSet="/images/hero-owner-960.webp 960w, /images/hero-owner.webp 1881w" sizes="max(100vw, 225vh)" alt="" width="1881" height="836" fetchPriority="high" decoding="async" aria-hidden="true" />
+                <img className="hx-video hx-photo hx-photo-2" src="/images/hero-trainer.webp" srcSet="/images/hero-trainer-960.webp 960w, /images/hero-trainer.webp 1881w" sizes="max(100vw, 225vh)" alt="" width="1881" height="836" decoding="async" aria-hidden="true" />
+                <img className="hx-video hx-photo hx-photo-3" src="/images/hero-member.webp" srcSet="/images/hero-member-960.webp 960w, /images/hero-member.webp 1881w" sizes="max(100vw, 225vh)" alt="" width="1881" height="836" decoding="async" aria-hidden="true" />
+                <img className="hx-video hx-photo hx-photo-4" src="/images/hero-reception.webp" srcSet="/images/hero-reception-960.webp 960w, /images/hero-reception.webp 1881w" sizes="max(100vw, 225vh)" alt="" width="1881" height="836" decoding="async" aria-hidden="true" />
                 <div className="hx-overlay" aria-hidden="true" />
                 <div className="hx-inner">
                     <p className="hx-eyebrow hx-in" style={{ "--d": ".1s" }}>THE COMPLETE GYM MANAGEMENT PLATFORM</p>
@@ -42,21 +41,6 @@ export default function Hero() {
                     <p className="hx-trust hx-in" style={{ "--d": "1.35s" }}>Free setup &amp; onboarding · QR-based check-in · Four connected roles</p>
                 </div>
                 <div className="hx-bottom">
-                    <div className="hx-foot hx-in" style={{ "--d": "2.05s" }}>
-                        <div className="hx-controls">
-                            <button className="hx-toggle" id="heroToggle" type="button" aria-label="Pause background video">
-                                <svg className="i-pause" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
-                                </svg>
-                                {' '}
-                                <svg className="i-play" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M8 5v14l11-7z" />
-                                </svg>
-                            </button>
-                            {' '}
-                            <span className="hx-toggle-label">Background video</span>
-                        </div>
-                    </div>
                 </div>
                 {/* =====================================================
                    HERO MOVING FEATURE STRIP

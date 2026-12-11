@@ -488,7 +488,7 @@
 
 @media (min-width: 641px) {
     .fx-rail.fx-open { overflow: visible; -webkit-mask-image: none; mask-image: none; width: auto; margin-left: 0; scrollbar-width: none; }
-    .fx-rail.fx-open .rail-track.fx-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; width: auto; max-width: 1480px; margin: 0 auto; padding: 18px 2.5vw 26px; transform: none !important; }
+    .fx-rail.fx-open .rail-track.fx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; width: auto; max-width: 1240px; margin: 0 auto; padding: 18px 2.5vw 26px; transform: none !important; }
     .fx-rail.fx-open .fx-grid > .fx-card { flex: none; width: auto; margin: 0; animation: fxIn .5s var(--ease-out-expo) both; }
     .fx-rail.fx-open .fx-grid > .fx-card[aria-hidden="true"] { display: none; }
     .fx-rail.fx-open ~ [data-rail-prev], .fx-rail.fx-open ~ [data-rail-next] { display: none; }
@@ -530,3 +530,4 @@
 #why .fx-cta { margin-top: 10px; }
 
 #why { padding-bottom: 14px; }
+

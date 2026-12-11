@@ -61,10 +61,6 @@ export default function Transformation() {
                                     </div>
                                 </article>
                             ))}
-                            <div className="tx-ctrl">
-                                <button type="button" data-tx="-1" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
-                                <button type="button" data-tx="1" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
-                            </div>
                         </div>
                     </div>
                     <p className="gx-note">Photos are illustrations.</p>
@@ -130,7 +126,6 @@ export function initCompare() {
         const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
         if (d) { e.preventDefault(); go(current + d, true); }
     });
-    stage.querySelectorAll('[data-tx]').forEach(b => b.addEventListener('click', () => go(current + Number(b.dataset.tx))));
     // the progress line under the open topic finishes → next topic
     root.addEventListener('animationend', e => { if (e.target.closest('.tx-tab') === tabs[current]) go(current + 1); });
 
