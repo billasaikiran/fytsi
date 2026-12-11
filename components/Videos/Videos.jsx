@@ -210,7 +210,7 @@ export function initVideoGallery() {
 
     items.forEach(item => item.addEventListener('click', () => {
         show(+item.dataset.i, true);
-        if (window.innerWidth < 960) winScroll(document.getElementById('vgPlayer'), 'start');
+        if (window.matchMedia('(max-width: 959px), (orientation: portrait) and (max-width: 1024px)').matches) winScroll(document.getElementById('vgPlayer'), 'start');
     }));
     playBtn.addEventListener('click', () => {
         if (APP_VIDEOS[current].youtube) { show(current, true); return; }

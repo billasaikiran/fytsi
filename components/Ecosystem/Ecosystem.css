@@ -65,12 +65,12 @@
 
 .sx-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 44px; align-items: center; }
 
-@media (max-width: 1020px) {
+@media (max-width: 1020px), (orientation: portrait) and (max-width: 1024px) {
     .sx-grid { grid-template-columns: 1fr; }
     .sx-panel { max-width: 640px; width: 100%; margin: 0 auto; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx { padding: 36px 0 56px; }
     .sx-wrap { padding: 0 20px; }
     .sx-head { margin-bottom: 8px; }
@@ -82,7 +82,7 @@
 /* the system */
 .sx-system { position: relative; width: 100%; aspect-ratio: 1.12 / 1; min-height: 460px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-system { aspect-ratio: 1.05 / 1; min-height: 300px; }
 }
 
@@ -175,7 +175,7 @@
 
 .sx-planet:focus-visible .sx-name { outline: 2px solid var(--c); outline-offset: 2px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-planet { gap: 6px; transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 27px)) scale(var(--s, 1)); }
     .sx-ball { width: 54px; height: 54px; }
     .sx-ball svg { width: 21px; height: 21px; }
@@ -218,7 +218,7 @@
 
 .sx { padding-top: 48px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .sx { padding-top: 44px; padding-bottom: 44px; }
     .sx { padding-top: 32px; }
 }
@@ -232,7 +232,7 @@
 
 .sx-title { margin: 12px 0 10px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .sx { padding-top: 34px; padding-bottom: 34px; }
     .sx { padding-top: 26px; }
     .sx-title { margin: 10px 0 8px; }
@@ -243,7 +243,7 @@
 
 .sx { padding-top: 32px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .sx { padding-top: 28px; padding-bottom: 28px; }
     .sx { padding-top: 22px; }
 }
@@ -265,12 +265,12 @@
 
 .sx-system { aspect-ratio: 1.08 / 1; min-height: 560px; }
 
-@media (max-width: 1020px) {
+@media (max-width: 1020px), (orientation: portrait) and (max-width: 1024px) {
     .sx-grid { grid-template-columns: 1fr; }
     .sx-system { min-height: 520px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-system { aspect-ratio: 1 / 1; min-height: 340px; }
 }
 
@@ -310,11 +310,11 @@
 /* Ecosystem (final sizing): bigger role planets, tighter orbits, compact system */
 .sx-system { aspect-ratio: 1.12 / 1; min-height: 480px; }
 
-@media (max-width: 1020px) {
+@media (max-width: 1020px), (orientation: portrait) and (max-width: 1024px) {
     .sx-system { min-height: 440px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-system { aspect-ratio: 1.02 / 1; min-height: 310px; }
 }
 
@@ -326,7 +326,7 @@
 
 .sx-name { font-size: 14px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-planet { transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 32px)) scale(var(--s, 1)); }
     .sx-ball { width: 64px; height: 64px; }
     .sx-ball svg { width: 25px; height: 25px; }
@@ -349,11 +349,11 @@
 
 .sx-grid { align-items: center; }
 
-@media (max-width: 1020px) {
+@media (max-width: 1020px), (orientation: portrait) and (max-width: 1024px) {
     .sx-system { aspect-ratio: 1.2 / 1; min-height: 380px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-system { aspect-ratio: 1.1 / 1; min-height: 290px; }
 }
 
@@ -380,7 +380,7 @@
 .sx-core-logo { background: #160D0B; border-radius: 50%; padding: 5px; width: 44%; }
 
 /* ecosystem orbits on phones: role planets clearly smaller than the centre */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-planet { gap: 5px; transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 21px)) scale(var(--s, 1)); }
     .sx-ball { width: 42px; height: 42px; border-width: 1.2px; }
     .sx-ball svg { width: 17px; height: 17px; }
@@ -522,7 +522,7 @@
 .sx-hint i { width: 6px; height: 6px; border-radius: 50%; background: var(--eco-c); animation: fxBlink 1.6s infinite; }
 
 /* phones: orbit only — the console is hidden (the Roles section below covers each role) */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-panel { display: none; }
     .sx-grid { gap: 0; }
 }
@@ -658,4 +658,15 @@
 @media (max-width: 1023px), (orientation: portrait) and (max-width: 1366px) {
     .sx-panel { display: none; }
     .sx-grid { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* Tablets held upright use the phone layout, but the orbit is capped so it
+   does not fill the whole screen; planets sit between phone and laptop size */
+@media (min-width: 641px) and (orientation: portrait) and (max-width: 1024px) {
+    .sx-system { width: min(100%, 540px); margin: 0 auto; min-height: 0; }
+    .sx-planet { gap: 6px; transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 27px)) scale(var(--s, 1)); }
+    .sx-ball { width: 54px; height: 54px; }
+    .sx-ball svg { width: 21px; height: 21px; }
+    .sx-name { font-size: 12px; padding: 4px 11px; }
+    .sx-title { font-size: 44px; }
 }

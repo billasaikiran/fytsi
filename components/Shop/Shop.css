@@ -37,7 +37,7 @@
 
 .shp-controls { flex-shrink: 0; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .shp-head { flex-direction: column; align-items: flex-start; }
 }
 
@@ -103,7 +103,7 @@
     .shp-title, .shp-sub { white-space: nowrap; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .shp-head { align-items: center; }
 }
 
@@ -141,13 +141,13 @@
     color: rgba(255, 255, 255, .75);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .shp-sub { font-size: 16px; }
 }
 
 .shp { padding-top: 64px; padding-bottom: 64px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .shp { padding-top: 44px; padding-bottom: 44px; }
 }
 
@@ -157,7 +157,7 @@
 
 .shp-title { margin: 12px 0 10px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .shp { padding-top: 34px; padding-bottom: 34px; }
     .shp-head { margin-bottom: 14px; }
     .shp-title { margin: 10px 0 8px; }
@@ -169,20 +169,20 @@
 
 .shp-title { margin: 12px 0 8px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .shp { padding-top: 28px; padding-bottom: 28px; }
     .shp-head { margin-bottom: 10px; }
     .shp-rail .rail-track { padding-top: 12px; padding-bottom: 16px; }
 }
 
 /* ---------- Shop head: tighter on phones & tablets ---------- */
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .shp-title { margin: 10px 0 6px; line-height: 1.06; }
     .shp-sub { font-size: 15px; line-height: 1.55; }
     .shp-rail .rail-track { padding-top: 8px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp { padding-top: 24px; }
     .shp-head { margin-bottom: 8px; }
     .shp-badge { padding: 6px 12px; font-size: 10px; }
@@ -200,7 +200,7 @@
 
 .shp { padding-top: 34px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp { padding-top: 24px; }
     .shp-head { margin-bottom: 8px; }
 }
@@ -228,7 +228,7 @@
 
 .shp-launch { font-size: 11.5px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp-card { flex-basis: 220px; }
     .shp-photo { height: 165px; }
 }
@@ -288,7 +288,7 @@
 
 .shp .shp-foot a { color: #B4460A; font-weight: 700; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .shp .shp-head { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 18px; }
     .shp .shp-title { font-size: 32px; }
     .shp .shp-sub { max-width: none; font-size: 14px; }
@@ -311,7 +311,7 @@
 
 .shp .shp-btn { padding-top: 8px; font-size: 12px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp .shp-card { flex-basis: 230px; }
     .shp .shp-photo { height: 250px; }
     .shp .shp-body { padding: 10px 12px 12px; }
@@ -322,7 +322,7 @@
 
 .shp .shp-photo { height: 250px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp .shp-card { flex-basis: 190px; }
     .shp .shp-photo { height: 195px; }
     .shp .shp-soon { font-size: 8.5px; padding: 4px 8px; }
@@ -331,7 +331,7 @@
 /* Shop: slightly shorter photos */
 .shp .shp-photo { height: 210px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp .shp-photo { height: 165px; }
 }
 
@@ -350,7 +350,7 @@
 
 .shp .shp-btn { padding-top: 12px; font-size: 13.5px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp .shp-card { flex-basis: 205px; }
     .shp .shp-photo { height: 150px; }
     .shp .shp-body { padding: 12px 14px 14px; }
@@ -365,7 +365,7 @@
 
 .shp .shp-photo { height: 240px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp .shp-card { flex-basis: 260px; }
     .shp .shp-photo { height: 195px; }
 }
@@ -375,7 +375,7 @@
 /* Shop: slightly narrower cards */
 .shp .shp-card { flex-basis: 290px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp .shp-card { flex-basis: 235px; }
 }
 
@@ -388,7 +388,7 @@
 
 .shp .shp-body { padding: 18px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp .shp-rail .rail-track > * { margin-right: 14px; }
     .shp .shp-card { flex-basis: 240px; min-height: 320px; }
     .shp .shp-photo { height: 160px; }
@@ -398,7 +398,7 @@
 /* Shop: image height */
 .shp .shp-photo { height: 200px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp .shp-photo { height: 170px; }
 }
 
@@ -410,7 +410,7 @@
 /* Shop: image height back to 190 / 160 */
 .shp .shp-photo { height: 190px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .shp .shp-photo { height: 160px; }
 }
 
@@ -427,7 +427,7 @@
 
 .shp .shp-sub { max-width: 640px; margin: 0; text-align: center; font-size: 16.5px; line-height: 1.7; color: #57504A; white-space: normal; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .shp .shp-head { gap: 10px; margin-bottom: 22px; }
     .shp .shp-title { font-size: clamp(26px, 7.4vw, 36px); line-height: 1.12; }
     .shp .shp-sub { font-size: 14.5px; }
@@ -490,7 +490,7 @@
 
 #shop.is-in .shp-line { animation: shpWord .9s cubic-bezier(.16, 1, .3, 1) .38s both, shpFlow 8s linear 1.3s infinite; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     #shop .shp-title { font-size: clamp(32px, 9.5vw, 42px); }
     #shop .shp-line { font-size: .62em; }
     #shop .shp-sub { font-size: 14.5px; }

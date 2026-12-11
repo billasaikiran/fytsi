@@ -383,7 +383,7 @@ function setupIntro() {
         }
     
         /* ---------- canvas: embers, comets, spark bursts ---------- */
-        var cv = el.querySelector('.fyi-fx'), cx = cv.getContext('2d'), W, H, PHONE = window.innerWidth < 700, dpr = Math.min(window.devicePixelRatio || 1, PHONE ? 1.25 : 2);
+        var cv = el.querySelector('.fyi-fx'), cx = cv.getContext('2d'), W, H, PHONE = window.matchMedia('(max-width: 699px), (orientation: portrait) and (max-width: 1024px)').matches, dpr = Math.min(window.devicePixelRatio || 1, PHONE ? 1.25 : 2);
         var sv = el.querySelector('.fyi-stars'), sx = sv.getContext('2d');
         function size() { W = window.innerWidth; H = window.innerHeight; cv.width = sv.width = W * dpr; cv.height = sv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); sx.setTransform(dpr, 0, 0, dpr, 0, 0); }
         size(); window.addEventListener('resize', size);

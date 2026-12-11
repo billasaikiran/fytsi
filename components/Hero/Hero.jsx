@@ -17,24 +17,24 @@ export default function Hero() {
                The photo fills the full hero height, so on tall screens (phones) it is drawn about
                2.25 × the screen height wide: sizes="max(100vw, 225vh)" tells the browser that.
                For sharper 4K: add a 3840px version as "/images/hero-owner-3840.webp 3840w" in srcSet.
-               Phones (≤760px) get the tall portrait versions (hero-*-mobile.webp) through each <picture>'s <source>.
+               Phones (≤760px) and upright tablets get the tall portrait versions (hero-*-mobile.webp) through each <picture>'s <source>.
                ===================================================== */}
             <section className="hx" id="hero" aria-labelledby="heroTitle">
                 <div className="hx-photos" aria-hidden="true">
                     <picture>
-                        <source media="(max-width: 760px)" srcSet="/images/hero-owner-mobile.webp" width="941" height="1672" />
+                        <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1024px)" srcSet="/images/hero-owner-mobile.webp" width="941" height="1672" />
                         <img className="hx-video hx-photo hx-photo-1" src="/images/hero-owner.webp" srcSet="/images/hero-owner-960.webp 960w, /images/hero-owner.webp 1881w" sizes="max(100vw, 225vh)" alt="" width="1881" height="836" fetchPriority="high" decoding="async" aria-hidden="true" />
                     </picture>
                     <picture>
-                        <source media="(max-width: 760px)" srcSet="/images/hero-trainer-mobile.webp" width="941" height="1672" />
+                        <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1024px)" srcSet="/images/hero-trainer-mobile.webp" width="941" height="1672" />
                         <img className="hx-video hx-photo hx-photo-2" src="/images/hero-trainer.webp" srcSet="/images/hero-trainer-960.webp 960w, /images/hero-trainer.webp 1881w" sizes="max(100vw, 225vh)" alt="" width="1881" height="836" decoding="async" aria-hidden="true" />
                     </picture>
                     <picture>
-                        <source media="(max-width: 760px)" srcSet="/images/hero-member-mobile.webp" width="941" height="1672" />
+                        <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1024px)" srcSet="/images/hero-member-mobile.webp" width="941" height="1672" />
                         <img className="hx-video hx-photo hx-photo-3" src="/images/hero-member.webp" srcSet="/images/hero-member-960.webp 960w, /images/hero-member.webp 1881w" sizes="max(100vw, 225vh)" alt="" width="1881" height="836" decoding="async" aria-hidden="true" />
                     </picture>
                     <picture>
-                        <source media="(max-width: 760px)" srcSet="/images/hero-reception-mobile.webp" width="941" height="1672" />
+                        <source media="(max-width: 760px), (orientation: portrait) and (max-width: 1024px)" srcSet="/images/hero-reception-mobile.webp" width="941" height="1672" />
                         <img className="hx-video hx-photo hx-photo-4" src="/images/hero-reception.webp" srcSet="/images/hero-reception-960.webp 960w, /images/hero-reception.webp 1881w" sizes="max(100vw, 225vh)" alt="" width="1881" height="836" decoding="async" aria-hidden="true" />
                     </picture>
                     <div className="hx-shade-1" />
@@ -206,7 +206,7 @@ export function initHeroVideo() {
     const source = video.querySelector('source[data-src]');
     const net = navigator.connection || {};
     if (source && !net.saveData && !/2g/.test(net.effectiveType || '')) {
-        const small = window.matchMedia('(max-width: 760px)').matches;
+        const small = window.matchMedia('(max-width: 760px), (orientation: portrait) and (max-width: 1024px)').matches;
         const start = () => setTimeout(() => {
             source.src = (small && source.dataset.srcMobile) || source.dataset.src;
             source.addEventListener('error', () => {            // CDN unreachable: use the copy in /videos

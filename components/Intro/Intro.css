@@ -224,7 +224,7 @@ html.fy-intro .fyi.is-dissolving { background: transparent; pointer-events: none
 
 .fyi-skip:focus-visible { outline: 2px solid #FFB020; outline-offset: 3px; }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .fyi-scene { gap: 14px; margin-top: -6vh; }
     .fyi-left { width: 31vw; }
     .fyi-right { width: 53vw; }
@@ -305,7 +305,7 @@ html.fy-intro .fyi.is-dissolving { background: transparent; pointer-events: none
 
 .fyi.go .fym-orbit.o2 { animation: fymOrbitIn .6s 1.65s ease forwards, fymOrbit2 3.1s 1.65s linear infinite reverse; }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .fyi-mark3d { --step: 1.4px; }
     .fym-ring { inset: -5%; }
     .fym-orbit.o1 { inset: -12%; }
@@ -355,7 +355,7 @@ html.fy-intro .fyi.is-dissolving { background: transparent; pointer-events: none
 /* camera quake + punch-in on impact */
 .fyi.go .fyi-scene { animation: fyiQuake .7s 1.32s cubic-bezier(.3, .7, .4, 1); }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .fyi-burst-rays { width: 520%; }
 }
 
@@ -411,7 +411,7 @@ html.fy-intro .fyi { background: radial-gradient(ellipse 75% 65% at 50% 46%, #2A
 
 .fyi.go .fyi-ground { animation: fyiIn .9s 1.35s ease forwards; }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .fyi-ground { height: 30%; }
     .fyi-boom .core { --s: 90vmax; }
 }
@@ -465,7 +465,7 @@ html.fy-intro .fyi { background: radial-gradient(ellipse 70% 60% at 50% 46%, #16
 
 .fyi-l img { filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .8)); }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (orientation: portrait) and (max-width: 1024px) {
     .fym-p svg:nth-child(even) { display: none; }
     /* half the depth layers */
     .fyi-mark3d { --step: 1.8px; }

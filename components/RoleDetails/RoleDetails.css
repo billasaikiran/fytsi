@@ -54,13 +54,13 @@
 
 .pf-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 52px; align-items: center; }
 
-@media (max-width: 960px) {
+@media (max-width: 960px), (orientation: portrait) and (max-width: 1024px) {
     .pf-stage { grid-template-columns: 1fr; gap: 32px; }
 }
 
 .pf-visual { position: relative; aspect-ratio: 4 / 4.5; overflow: hidden; border-radius: 26px; background: #1a1618; box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .08); }
 
-@media (max-width: 960px) {
+@media (max-width: 960px), (orientation: portrait) and (max-width: 1024px) {
     .pf-visual { aspect-ratio: 4 / 3; }
 }
 
@@ -86,7 +86,7 @@
 
 .pf-feats { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .pf-feats { grid-template-columns: 1fr; }
 }
 
@@ -116,14 +116,14 @@
 
 .pf-inner { padding: 48px 0 56px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .pf-inner { padding: 36px 0 40px; }
 }
 
 /* Platform panel: phones & tablets show 3 features + a "Show more" toggle */
 .pf-more { display: none; }
 
-@media (max-width: 1020px) {
+@media (max-width: 1020px), (orientation: portrait) and (max-width: 1024px) {
     .pf .pf-feats { margin-bottom: 14px; }
     .pf:not(.feats-open) .pf-feats .pf-feat:nth-child(n+4) { display: none; }
     .pf-more { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 26px; padding: 10px 18px; border-radius: 999px; font: 600 14px/1 inherit; font-family: inherit; color: #fff; cursor: pointer; background: rgba(255, 255, 255, .06); border: 1.5px solid color-mix(in srgb, var(--p1, #FF6A00) 70%, transparent); transition: background .25s, box-shadow .25s; }
@@ -134,16 +134,16 @@
 
 .pf-inner { padding: 40px 0 44px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .pf-inner { padding: 28px 0 30px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .pf-inner { padding: 24px 0 26px; }
 }
 
 /* Platform panel actions: "Book a free demo" + "Next" side by side on phones */
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .pf-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .pf-demo, .pf-next { justify-content: center; text-align: center; min-height: 50px; padding: 12px 10px; font-size: 13.5px; white-space: nowrap; }
     .pf-demo { gap: 7px; }
@@ -204,12 +204,12 @@
 }
 
 /* Platform photo: taller on tablets & phones */
-@media (max-width: 960px) {
+@media (max-width: 960px), (orientation: portrait) and (max-width: 1024px) {
     .pf-visual { aspect-ratio: auto; height: clamp(420px, 70vw, 560px); }
     .pf-visual img { object-position: center 30%; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .pf-visual { height: clamp(440px, 125vw, 520px); }
 }
 
@@ -248,7 +248,7 @@
 
 .pf-node:focus-visible .pf-node-dot { outline: 2px solid var(--nc); outline-offset: 8px; }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .pf-nodes { margin-bottom: 22px; }
     .pf-nodes-line { top: 21px; }
     .pf-node-dot { width: 44px; height: 44px; box-shadow: 0 0 0 4px #0C0B0E; }
@@ -264,7 +264,7 @@
 /* Role panel: short description on phones, full one elsewhere */
 .pf-desc .d-short { display: none; }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .pf-desc .d-full { display: none; }
     .pf-desc .d-short { display: inline; }
     .pf-quote { display: none; }

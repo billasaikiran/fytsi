@@ -260,7 +260,7 @@ export function initRolesAndPlatform() {
         });
     }
 
-    const shownFeats = () => (window.matchMedia('(max-width: 600px)').matches ? 2 : 3);
+    const shownFeats = () => (window.matchMedia('(max-width: 600px), (orientation: portrait) and (max-width: 1024px)').matches ? 2 : 3);
     function render(key) {
         const r = ROLES[key];
         if (window.fytsiSetEco) window.fytsiSetEco(key);      // orbit section follows the chosen role
@@ -347,7 +347,7 @@ export function initRolesAndPlatform() {
     const rest = () => reveal(cardOf(current));
 
     /* phones: compact 2x2 photo tiles; a tap opens that role's full panel directly */
-    const compact = window.matchMedia('(max-width: 600px)');
+    const compact = window.matchMedia('(max-width: 600px), (orientation: portrait) and (max-width: 1024px)');
     if (touch && 'IntersectionObserver' in window) {
         const seen = new Map();
         const io = new IntersectionObserver(entries => {

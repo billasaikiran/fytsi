@@ -126,7 +126,7 @@ function setupExtras() {
             if (!pop.hidden) return;
             source = src; lastFocus = document.activeElement;
             pop.hidden = false; document.body.classList.add('ld-open');
-            if (src !== 'auto' || window.innerWidth > 640) setTimeout(() => form.name.focus(), 350);
+            if (src !== 'auto' || !window.matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 1024px)').matches) setTimeout(() => form.name.focus(), 350);
             const s = store.get();
             if (!s) store.set('shown');
             
@@ -180,7 +180,7 @@ function setupExtras() {
                 if (store.get() === 'done' || ss.get('fyLeadAuto')) { clearInterval(timer); return; }
                 if (!pop.hidden) return;                       // form already open: wait until it closes
                 clearInterval(timer); ss.set('fyLeadAuto', 'shown');
-                if (window.innerWidth <= 640 && card) { card.hidden = false; document.body.classList.add('lc-on'); requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('is-in'))); }
+                if (window.matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 1024px)').matches && card) { card.hidden = false; document.body.classList.add('lc-on'); requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('is-in'))); }
                 else open('auto');
             };
             timer = setInterval(tryShow, 1000);

@@ -48,7 +48,7 @@
 
 @keyframes scIn { to { opacity: 1; translate: 0 0; } }
 
-@media (max-width: 480px) {
+@media (max-width: 480px), (orientation: portrait) and (max-width: 1024px) {
     @keyframes scPacketV { 0% { top: 0; opacity: 0; } 10%, 85% { opacity: 1; } 100% { top: calc(100% - 18px); opacity: 0; } }
 }
 
@@ -441,12 +441,12 @@
     .sc-node small { font-size: 10.5px; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1024px) {
     .sc-a, .sc-b { grid-column: span 12; }
     .sc-a .sc-stage, .sc-b .sc-stage { height: auto; min-height: 220px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .sc { padding: 72px 0 64px; }
     .sc-head { margin-bottom: 36px; }
     .sc-sub { font-size: 15.5px; }
@@ -462,7 +462,7 @@
     .sc-f-cta { width: 100%; justify-content: space-between; }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 480px), (orientation: portrait) and (max-width: 1024px) {
     .sc-chips { gap: 8px; }
     .sc-chips li { font-size: 12px; padding: 7px 11px; }
     .sc-a .sc-stage { padding-top: 52px; }
@@ -548,14 +548,14 @@
 
 .lg-cta .sc-btn { flex-shrink: 0; }
 
-@media (max-width: 900px) {
+@media (max-width: 900px), (orientation: portrait) and (max-width: 1024px) {
     .lg-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .lg-toc { position: static; }
     .lg-toc nav { grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 0; gap: 4px 12px; }
     .lg-toc a { margin: 0; padding: 4px 0; border: 0; }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .lg-hero { padding: 112px 0 32px; }
     .lg { padding: 40px 0 64px; }
     .lg-body { font-size: 15.5px; }
@@ -576,7 +576,7 @@
 
 .lg-close:focus-visible { outline: 2px solid #FF6A00; outline-offset: 3px; }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .lg-close { top: 80px; right: 12px; padding: 8px 13px 8px 9px; font-size: 13px; }
 }
 
@@ -761,13 +761,13 @@
 
 .lg-js .lg-sec.is-in:hover { transform: translateY(-3px); }
 
-@media (max-width: 960px) {
+@media (max-width: 960px), (orientation: portrait) and (max-width: 1024px) {
     .lg-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .lg-art { height: 330px; max-width: 420px; width: 100%; margin: 0 auto; }
     .lg-toc a.is-on { padding-left: 0; }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .lg-hx { padding: 112px 0 36px; }
     .lg-hero-sub { font-size: 16px !important; }
     .lg-art { height: 300px; }
@@ -795,7 +795,7 @@
 
 .lg-close:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 16px 30px -10px rgba(255, 45, 120, .75); }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .lg-close { width: 40px; height: 40px; padding: 0; }
     .lg-close svg { width: 18px; height: 18px; }
 }
@@ -978,7 +978,7 @@
 
 .sc-f-cta:hover { background: #fff; border-color: var(--a1); }
 
-@media (max-width: 480px) {
+@media (max-width: 480px), (orientation: portrait) and (max-width: 1024px) {
     .sc-pipe-line { background: repeating-linear-gradient(180deg, rgba(23, 16, 25, .2) 0 6px, transparent 6px 12px); }
     .sc-packet { background: linear-gradient(180deg, transparent, var(--a1), var(--a2)); }
 }
@@ -1184,7 +1184,7 @@
 
 .sz-ask .sc-btn.main { color: #171019; background: #fff; box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .4); }
 
-@media (max-width: 960px) {
+@media (max-width: 960px), (orientation: portrait) and (max-width: 1024px) {
     .sz { gap: 80px; padding-left: 0; }
     .sz-spine { left: 22px; translate: 0 0; }
     .sz-row, .sz-row.flip { grid-template-columns: 46px minmax(0, 1fr); grid-template-areas: "node copy" ". vis"; row-gap: 26px; align-items: start; }
@@ -1201,7 +1201,7 @@
     .sz-end { grid-template-columns: minmax(0, 1fr); margin-top: 80px; }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .sc-head { margin-bottom: 48px; }
     .sz { gap: 64px; }
     .sz-spine { left: 18px; }
@@ -1268,12 +1268,12 @@
 
 .sc-sub { max-width: 640px; font-size: 18px; }
 
-@media (max-width: 960px) {
+@media (max-width: 960px), (orientation: portrait) and (max-width: 1024px) {
     .sz-row.flip .sz-points li { padding: 14px 18px 14px 58px; text-align: left; background: linear-gradient(100deg, color-mix(in srgb, var(--a1) 7%, #fff), #fff 70%); }
     .sz-row.flip .sz-points li::before { left: 16px; right: auto; }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .sz-copy .sz-lead { font-size: 16.5px; margin-bottom: 18px; }
     .sz-points li, .sz-row.flip .sz-points li { padding: 12px 14px 12px 52px; }
     .sz-points li::before { left: 13px; top: 14px; width: 26px; height: 26px; }
@@ -1287,17 +1287,17 @@
 
 .sz-end { margin-top: 72px; }
 
-@media (max-width: 960px) {
+@media (max-width: 960px), (orientation: portrait) and (max-width: 1024px) {
     .sz { gap: 52px; }
     .sz-end { margin-top: 56px; }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .sz { gap: 44px; }
 }
 
 /* security page, phones: Fytsi app -> secure cloud stays side by side */
-@media (max-width: 480px) {
+@media (max-width: 480px), (orientation: portrait) and (max-width: 1024px) {
     .sc-a .sc-stage { padding-top: 48px; }
     .sc-flow { grid-template-columns: auto 1fr auto; justify-items: stretch; gap: 8px; margin-top: 6px; }
     .sc-node { min-width: 0; gap: 5px; }

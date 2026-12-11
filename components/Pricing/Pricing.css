@@ -25,7 +25,7 @@
 
 .pr-grid { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 40px; align-items: start; }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
     .pr-grid { grid-template-columns: 1fr; }
     .pr-card { max-width: 520px; margin: 0 auto; width: 100%; }
 }
@@ -134,7 +134,7 @@
 
 .pr { padding-top: 64px; padding-bottom: 64px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .pr { padding-top: 44px; padding-bottom: 44px; }
 }
 
@@ -144,7 +144,7 @@
 
 .pr-title { margin: 12px 0 10px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .pr { padding-top: 34px; padding-bottom: 34px; }
     .pr-head { margin-bottom: 22px; }
     .pr-title { margin: 10px 0 8px; }
@@ -154,13 +154,13 @@
 
 .pr-head { margin-bottom: 26px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .pr { padding-top: 28px; padding-bottom: 28px; }
     .pr-head { margin-bottom: 18px; }
 }
 
 /* Pricing info boxes on phones: title + arrow; tap to show the description */
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .pr-info { position: relative; align-items: center; padding: 14px 48px 14px 16px; cursor: pointer; }
     .pr-info h4 { margin: 0; font-size: 15px; }
     .pr-info p { display: none; margin-top: 4px; font-size: 13px; }
@@ -170,7 +170,7 @@
     .pr-info.is-open::after { transform: rotate(-135deg); top: 26px; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .pr-info::after { top: 50%; margin-top: -7px; }
     .pr-info.is-open::after { top: 30px; margin-top: 0; }
 }
@@ -198,7 +198,7 @@
 
 .pr-three .pr-faq { grid-column: 1 / -1; }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
     .pr-grid.pr-three { grid-template-columns: 1fr; gap: 28px; }
     .pr-three .pr-card { max-width: 520px; width: 100%; margin: 0 auto; }
     .pr-three .pr-side { grid-template-columns: 1fr; margin-top: 0; }
@@ -209,7 +209,7 @@
 /* Pricing switch (phones and tablets) */
 .pr-switch { display: none; }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (orientation: portrait) and (max-width: 1024px) {
     .pr-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid rgba(20, 18, 16, .12); }
     .pr-switch button { padding: 11px 4px; border: 0; border-radius: 999px; background: none; color: #5C554D; font: 700 13px/1 Inter, sans-serif; cursor: pointer; }
     .pr-switch button[aria-pressed="true"] { background: #17120F; color: #fff; }
@@ -222,7 +222,7 @@
 /* Phones: plan card laid out like the original single card */
 .pr-three .pr-card .m-only { display: none; }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (orientation: portrait) and (max-width: 1024px) {
     .pr-three .pr-card .d-only { display: none; }
     .pr-three .pr-card .pr-card-top.m-only, .pr-three .pr-card .pr-daily.m-only, .pr-three .pr-card .pr-btn.m-only, .pr-three .pr-card .pr-fine.m-only, .pr-three .pr-card .pr-from.m-only { display: block; }
     .pr-three .pr-card .pr-ribbon.m-only { display: block; }
@@ -236,7 +236,7 @@
     .pr-three .pr-btn.ghost { margin-top: 10px; }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (orientation: portrait) and (max-width: 1024px) {
     .pr-three .pr-card .pr-list, .pr-three .pr-card ~ .pr-card .pr-list { display: grid; gap: 11px; }
 }
 
@@ -253,7 +253,7 @@
 
 /* Tablet: the phone-style plan card (with the 1 / 6 / 12 month switch on top) on the left,
    the three billing rows and the "Have questions?" button on the right */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
     .pr-grid.pr-three { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 30px 28px; align-items: start; }
     .pr-switch { grid-column: 1 / -1; justify-self: center; width: min(440px, 100%); }
     .pr-three .pr-card { grid-column: 1; grid-row: 2; padding: 34px 24px 24px; }

@@ -109,12 +109,12 @@
 
 .hx-card .hx-ico { animation: hxPop .7s var(--ease-spring) backwards; animation-delay: calc(var(--d, 0s) + .35s); }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1024px) {
     .hx-inner, .hx-bottom { padding-left: 24px; padding-right: 24px; }
     .hx-proof { grid-template-columns: 1fr; gap: 12px; }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .hx { padding-top: 62px; padding-bottom: 0; }
     .hx-overlay { background: linear-gradient(180deg, rgba(10, 8, 6, .5), rgba(10, 8, 6, .4) 50%, rgba(10, 8, 6, .85)); }
     .hx-inner { padding-top: 40px; }
@@ -207,7 +207,7 @@
 
 .hx-foot { padding-top: 14px; }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .hx-marquee { padding: 14px 0; }
     .hx-pill { margin-right: 10px; padding: 7px 16px 7px 7px; font-size: 13.5px; }
     .hx-pill-ico { width: 26px; height: 26px; }
@@ -221,7 +221,7 @@
 }
 
 /* Phones & tablets: no video toggle, and the hero is only as tall as its content */
-@media (max-width: 1020px) {
+@media (max-width: 1020px), (orientation: portrait) and (max-width: 1024px) {
     .hx { min-height: 0; }
     .hx-bottom { display: none; }
     .hx-inner { flex: none; padding-top: 32px; padding-bottom: 28px; }
@@ -287,7 +287,7 @@
 .hx-marquee { background: #0E0A08; }
 
 /* laptops & desktops: hero is as tall as the photo's own shape (2.25 : 1), never taller than the screen */
-@media (min-width: 1021px) {
+@media (min-width: 1021px) and (orientation: landscape), (min-width: 1025px) {
     .hx { min-height: max(600px, min(100svh, calc(var(--hx-nav) + 44.4vw + var(--hx-strip)))); }
     .hx-photo, .hx-photo-2 { object-position: center; }
 }
@@ -297,7 +297,7 @@
    (behind the navbar too), text sits on top in the lower half where
    the photos are plain floor / counter. Photos are dimmed so the text stands out.
    ===================================================== */
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .hx { min-height: 100vh; min-height: 100svh; padding-top: 70px; }
     .hx-photos, .hx-photos + .hx-overlay { top: 0; bottom: var(--hx-strip); height: auto; }
     .hx-photos .hx-photo { object-position: center top; }

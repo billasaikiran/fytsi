@@ -34,7 +34,7 @@
 
 .ap-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
     .ap { min-height: 0; padding: 90px 0 70px; }
     .ap-grid { grid-template-columns: 1fr; }
 }
@@ -121,11 +121,11 @@
     animation: apFloat 7s ease-in-out infinite;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
     .ap-phone { height: 600px; min-height: 0; }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 480px), (orientation: portrait) and (max-width: 1024px) {
     .ap-phone { height: 560px; }
 }
 
@@ -212,7 +212,7 @@
 
 .ap-float.f4 { right: -6%; bottom: 14%; }
 
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .ap-float { padding: 7px 11px 7px 7px; gap: 8px; }
     .ap-float-ico { flex-basis: 28px; height: 28px; }
     .ap-float b { font-size: 11px; }
@@ -255,7 +255,7 @@
 }
 
 /* Download section: hide demo / mail / call buttons on desktop, keep them on mobile */
-@media (min-width: 768px) {
+@media (min-width: 768px) and (orientation: landscape), (min-width: 1025px) {
     .ap-contact { display: none; }
 }
 
@@ -263,7 +263,7 @@
 
 .ap { min-height: 0; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .ap { padding-top: 44px; padding-bottom: 44px; }
 }
 
@@ -273,7 +273,7 @@
 
 .ap-grid { gap: 36px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .ap { padding-top: 34px; padding-bottom: 34px; }
     .ap-title { margin: 10px 0 8px; }
     .ap-grid { gap: 24px; }
@@ -281,14 +281,14 @@
 
 .ap { padding-top: 40px; padding-bottom: 40px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .ap { padding-top: 28px; padding-bottom: 28px; }
 }
 
 /* ---------- Download: Google Play + App Store side by side, always ---------- */
 .ap-stores { flex-wrap: nowrap; }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .ap-stores { gap: 10px; }
     .ap-store { flex: 1 1 0; min-width: 0; justify-content: center; gap: 8px; padding: 10px 10px; border-radius: 14px; }
     .ap-store svg { width: 22px; height: 22px; flex: none; }
@@ -311,7 +311,7 @@
 
 .ap-stores .ap-qr[hidden] { display: none; }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .ap-stores { grid-template-columns: 1fr 1fr; gap: 10px; }
     .ap-store { justify-content: center; gap: 8px; padding: 10px; min-height: 56px; border-radius: 14px; }
     .ap-store svg { width: 24px; height: 24px; }
@@ -322,13 +322,13 @@
 /* Download section: short description on phones only */
 .ap-sub .d-short { display: none; }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .ap-sub .d-full { display: none; }
     .ap-sub .d-short { display: inline; }
 }
 
 /* Tablet: same two columns as the laptop (text left, phone right), with compact buttons and floating cards */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
     .ap-grid { gap: 28px; }
     .ap-stores { gap: 10px; }
     .ap-store { padding: 10px 14px 10px 12px; gap: 8px; border-radius: 14px; }

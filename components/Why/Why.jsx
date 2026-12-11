@@ -618,7 +618,7 @@ export function initWhySection() {
 
     /* phones: swap to the next 2 cards every 2 seconds while the section is on screen */
     const real = [...grid.querySelectorAll('.fx-card:not([aria-hidden="true"])')];
-    const phone = window.matchMedia('(max-width: 640px)');
+    const phone = window.matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 1024px)');
     let pair = 0, onScreen = false;
     const showPair = () => real.forEach((c, i) => c.classList.toggle('fx-pick', Math.floor(i / 2) === pair));
     showPair();

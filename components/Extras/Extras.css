@@ -8,7 +8,7 @@
 
 @keyframes ldPop { from { transform: scale(0); } }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     @keyframes ldSheet { from { transform: translateY(100%); } }
 }
 
@@ -54,7 +54,7 @@
 
 .gb-close { background: none; border: 0; color: rgba(255, 255, 255, .6); font-size: 14px; cursor: pointer; padding: 6px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .get-bar { display: flex; }
     body.has-bar .whatsapp-float { bottom: 92px; }
 }
@@ -85,7 +85,7 @@
 
 .go-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     body.has-bar .go-top { bottom: 162px; }
 }
 
@@ -154,7 +154,7 @@
 
 body.ld-open { overflow: hidden; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .ld { align-items: end; padding: 0; }
     .ld-box { max-width: none; border-radius: 20px 20px 0 0; padding: 26px 20px 20px; max-height: 92vh; animation-name: ldSheet; }
     .ld-box h3 { font-size: 23px; }
@@ -268,7 +268,7 @@ body.ld-open { overflow: hidden; }
 
 .ld-done > .ld-close-txt { animation-delay: .55s; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .ld-box { animation: ldSheetIn .6s cubic-bezier(.16, 1, .3, 1) both; }
 }
 

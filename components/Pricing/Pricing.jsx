@@ -253,7 +253,7 @@ export function initPricing() {
         box.tabIndex = 0;
         box.setAttribute('aria-expanded', 'false');
         const toggle = () => {
-            if (!window.matchMedia('(max-width: 600px)').matches) return;
+            if (!window.matchMedia('(max-width: 600px), (orientation: portrait) and (max-width: 1024px)').matches) return;
             const on = box.classList.toggle('is-open');
             box.setAttribute('aria-expanded', String(on));
         };

@@ -39,7 +39,7 @@
 
 @keyframes fxDown { 50% { transform: translateY(4px); } }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     @keyframes fxRunV { 0% { top: 46px; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: calc(100% + 16px); opacity: 0; } }
 }
 
@@ -55,7 +55,7 @@
 .why { position: relative; overflow: hidden; padding: 90px 0; background: linear-gradient(180deg, #0E0A08 0%, #16100B 50%, #0E0A08 100%); }
 
 /* same dark as the hero */
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
     .why { padding: 64px 0; }
 }
 
@@ -105,7 +105,7 @@
 
 .fx-grid > .fx-card { flex: 0 0 330px; height: auto; margin-right: 22px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .fx-grid > .fx-card { flex-basis: 280px; margin-right: 16px; }
 }
 
@@ -221,7 +221,7 @@
 
 .fx-cta-btn::before { content: ''; position: absolute; inset: -5px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .6); animation: ring 2.4s ease-out infinite; pointer-events: none; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .fx-head { margin-bottom: 36px; }
     .fx-art { padding: 16px 28px 0; }
     .fx-cta { margin-top: 44px; padding: 30px 20px 32px; }
@@ -264,18 +264,18 @@
 
 .fx-card { animation: fxIn .8s var(--ease-out-expo) both; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .fx-grid > .fx-card { flex-basis: 240px; }
     .fx-hint { display: none; }
 }
 
 .why { padding-top: 64px; padding-bottom: 64px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .why { padding-top: 44px; padding-bottom: 44px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .fx-rail.is-snap { scroll-snap-type: x mandatory; -webkit-mask-image: none; mask-image: none; padding-bottom: 36px; margin-bottom: -20px; }
     .fx-rail.is-snap .rail-track { padding: 18px 9vw 24px; }
     .fx-rail.is-snap .fx-grid > .fx-card { flex: 0 0 82vw; max-width: 340px; margin-right: 14px; scroll-snap-align: center; transform: scale(.9); opacity: .45; transition: transform .5s var(--ease-out-expo), opacity .5s; }
@@ -294,7 +294,7 @@
 
 .fx-title { margin-bottom: 10px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .why { padding-top: 34px; padding-bottom: 34px; }
     .fx-head { margin-bottom: 22px; }
     .fx-title { margin-bottom: 8px; }
@@ -310,7 +310,7 @@
 
 .fx-cta p { margin-bottom: 18px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .why { padding-top: 28px; padding-bottom: 28px; }
     .fx-head { margin-bottom: 18px; }
     .fx-cta { margin-top: 18px; padding: 24px 18px 26px; }
@@ -319,7 +319,7 @@
 }
 
 /* ---------- Features on phones: two compact cards side by side ---------- */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .fx-rail.is-snap .rail-track { padding: 12px 16px 18px; }
     .fx-rail.is-snap { scroll-padding-left: 16px; }
     .fx-rail.is-snap .fx-grid > .fx-card { flex: 0 0 calc((100vw - 42px) / 2); max-width: none; margin-right: 10px; scroll-snap-align: start; transform: none; opacity: 1; }
@@ -342,7 +342,7 @@
 /* ---------- Features on phones: 2x2 grid of 4 cards + arrow to show the other 6 ---------- */
 .fx-more { display: none; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .fx-rail { overflow: visible; -webkit-mask-image: none; mask-image: none; width: auto; margin-left: 0; }
     .fx-rail .rail-track.fx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: auto; padding: 10px 0 4px; }
     .fx-grid > .fx-card { flex: none; width: auto; margin: 0; max-width: none; transform: none; opacity: 1; }
@@ -373,7 +373,7 @@
 }
 
 /* Features on phones: show 2 cards that change every 2 seconds (script.js); the arrow reveals all */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .fx-rail:not(.fx-open) .fx-grid > .fx-card:nth-child(n+3) { display: none; }
     .fx-rail.fx-auto:not(.fx-open) .fx-grid > .fx-card:nth-child(n) { display: none; }
     .fx-rail.fx-auto:not(.fx-open) .fx-grid > .fx-card.fx-pick { display: block; animation: fxIn .6s var(--ease-out-expo) both; }
@@ -404,7 +404,7 @@
 
 .fx-steps-link:hover { color: #FF8A3D; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     #why .fx-cta h3 { margin-bottom: 18px; }
     .fx-steps { grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; text-align: left; }
     .fx-steps li { display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; padding: 0 6px; }
@@ -464,7 +464,7 @@
 }
 
 /* Phones: three steps joined by an animated vertical line; buttons side by side */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .fx-steps { gap: 30px; }
     .fx-steps li:not(:last-child)::after { display: block; top: 46px; bottom: -26px; left: 23px; width: 2px; height: auto; background: linear-gradient(180deg, var(--c), var(--n)); transform: scaleY(0); transform-origin: top; }
     .fx-cta.is-live .fx-steps li:not(:last-child)::after { transform: scaleY(1); }
@@ -486,7 +486,7 @@
 
 .fx-all.is-on { background: #FF6A00; border-color: #FF6A00; }
 
-@media (min-width: 641px) {
+@media (min-width: 641px) and (orientation: landscape), (min-width: 1025px) {
     .fx-rail.fx-open { overflow: visible; -webkit-mask-image: none; mask-image: none; width: auto; margin-left: 0; scrollbar-width: none; }
     .fx-rail.fx-open .rail-track.fx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; width: auto; max-width: 1240px; margin: 0 auto; padding: 18px 2.5vw 26px; transform: none !important; }
     .fx-rail.fx-open .fx-grid > .fx-card { flex: none; width: auto; margin: 0; animation: fxIn .5s var(--ease-out-expo) both; }
@@ -494,11 +494,11 @@
     .fx-rail.fx-open ~ [data-rail-prev], .fx-rail.fx-open ~ [data-rail-next] { display: none; }
 }
 
-@media (min-width: 641px) and (max-width: 1100px) {
+@media (min-width: 641px) and (max-width: 1100px) and (orientation: landscape) {
     .fx-rail.fx-open .rail-track.fx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .fx-all-row { display: none; }
 }
 

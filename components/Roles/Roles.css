@@ -51,7 +51,7 @@
     .rl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .rl-grid { grid-template-columns: 1fr; }
 }
 
@@ -103,7 +103,7 @@
 
 .rl { padding-top: 64px; padding-bottom: 64px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .rl { padding-top: 44px; padding-bottom: 44px; }
 }
 
@@ -168,7 +168,7 @@
     .rl-card { min-height: 460px; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .rl-grid { gap: 16px; }
     .rl-card { min-height: 420px; }
     .rl-body { margin: auto 12px 12px; padding: 16px; }
@@ -215,7 +215,7 @@
 
 .rl-title { margin: 12px 0 10px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .rl { padding-top: 34px; padding-bottom: 34px; }
     .rl-head { margin-bottom: 22px; }
     .rl-title { margin: 10px 0 8px; }
@@ -225,7 +225,7 @@
 
 .rl-head { margin-bottom: 26px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .rl { padding-top: 28px; padding-bottom: 28px; }
     .rl-head { margin-bottom: 18px; }
 }
@@ -238,7 +238,7 @@
 .rl-card .rl-cta:hover { background: color-mix(in srgb, var(--c) 88%, #fff); box-shadow: 0 16px 30px -10px var(--c); }
 
 /* ---------- Roles on phones: 4 compact photo tiles in a 2x2 grid (fits one screen) ---------- */
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .rl-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
     .rl-card { min-height: 0; aspect-ratio: 3 / 4; border-radius: 18px; cursor: pointer; }
     .rl-card .rl-body { display: none; }
@@ -255,7 +255,7 @@
 }
 
 /* Roles tiles on phones: clean bottom block — role name, then a clear gap, then the Explore pill */
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .rl-media::after { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, .35) 62%, rgba(8, 6, 10, .92) 100%); }
     .rl-for { bottom: 50px; left: 12px; right: 12px; font-size: 13.5px; font-weight: 800; line-height: 1.25; letter-spacing: -.005em; }
     .rl-for::before { content: ''; display: block; width: 22px; height: 3px; margin-bottom: 7px; border-radius: 3px; background: var(--c); box-shadow: 0 0 10px var(--c); }
@@ -263,7 +263,7 @@
 }
 
 /* Roles heading on phones: tighter spacing between label, title, text and tiles */
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
     .rl { padding-top: 24px; padding-bottom: 24px; }
     .rl-head { margin-bottom: 14px; }
     .rl-label { margin-bottom: 0; padding: 6px 12px; font-size: 10px; }
