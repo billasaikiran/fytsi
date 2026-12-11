@@ -934,3 +934,7 @@
 @media (min-width: 701px) and (orientation: portrait) and (max-width: 1024px) {
     .tx-copy { padding: 240px 32px 30px; }
 }
+/* phones only: a little taller so the face in the photo shows above the text */
+@media (max-width: 700px) {
+    .tx-copy { padding-top: 215px; }
+}
