@@ -14,8 +14,9 @@ export default function Pricing() {
         <>
             {/* =====================================================
                6b. PRICING  (prefix pr-)
-               Plans: Basic ₹999, Plus ₹2,499, Pro ₹3,499 a month. If prices change, also update
-               the FAQ below, the FAQ schema in app/(home)/layout.jsx and the other price mentions.
+               Plans and features come from PLANS and FEATURES at the bottom of this file
+               (source: FYTSI-Pricing.html). If prices change, also update the FAQ below,
+               the FAQ schema in app/(home)/layout.jsx and the other price mentions.
                ===================================================== */}
             <section className="pr" id="pricing" aria-labelledby="prTitle">
                 <div className="pr-glow g1" aria-hidden="true" />
@@ -25,78 +26,57 @@ export default function Pricing() {
                         <span className="pr-label">Simple, transparent pricing</span>
                         <h2 className="pr-title" id="prTitle">Choose the Right FYTSI Plan <em>for Your Gym.</em></h2>
                         <p className="pr-sub">
-                            Start with the essentials or unlock a more complete digital gym experience. Every plan is designed to help you manage your gym with greater clarity.
+                            Choose the tools your gym needs today — upgrade as your business grows.
                         </p>
                     </div>
                     <div className="pr-grid pr-three">
-                        <article className="pr-card">
-                            <div className="pr-card-top">
-                                <h3>FYTSI Basic</h3>
-                                <p>For gyms that need the essentials organised.</p>
+                        {PLANS.map((p, i) => (
+                            <article className={`pr-card${p.featured ? ' is-featured' : ''}`} key={p.id}>
+                                <span className="pr-ribbon">{p.ribbon}</span>
+                                <div className="pr-card-top">
+                                    <h3>FYTSI {p.name}</h3>
+                                    <p>{p.tagline}</p>
+                                </div>
+                                <div className="pr-price">
+                                    <span className="pr-cur">₹</span>
+                                    <span className="pr-amount" data-count={p.month}>{inr(p.month)}</span>
+                                    {' '}
+                                    <span className="pr-per"><s className="pr-was">₹{inr(p.monthWas)}</s><br />/ month<br /><small>per gym</small></span>
+                                </div>
+                                <span className="pr-save">Save ₹{inr(p.monthWas - p.month)} per month</span>
+                                <p className="pr-daily">or <b>₹{inr(p.year)} / year</b> <s>₹{inr(p.yearWas)}</s>, billed upfront.</p>
+                                <ul className="pr-list">
+                                    {i > 0 && <li className="pr-plus">Everything in {PLANS[i - 1].name}, plus</li>}
+                                    {cardFeatures(p.id, i).map(t => <li key={t}>{t}</li>)}
+                                </ul>
+                                <p className="pr-same">{p.tagline}</p>
+                                <a className="pr-btn" href={`https://wa.me/917794064866?text=${encodeURIComponent(`Hi FYTSI! I'd like to choose the ${p.name} (₹${inr(p.month)}/month) plan for my gym.`)}`} target="_blank" rel="noopener noreferrer">
+                                    Choose {p.name}
+                                </a>
+                            </article>
+                        ))}
+                        {/* Full feature comparison (opened by the "Compare all features" button) */}
+                        <div className="pr-compare" id="prCompare">
+                            <h3>Compare what’s included in every plan</h3>
+                            <div className="pr-table-wrap">
+                                <table className="pr-table">
+                                    <thead>
+                                        <tr><th scope="col">Feature</th>{PLANS.map(p => <th scope="col" key={p.id}>{p.name}</th>)}</tr>
+                                    </thead>
+                                    <tbody>
+                                        {FEATURES.map(f => (
+                                            <tr key={f.name}>
+                                                <th scope="row">{f.name}</th>
+                                                {PLANS.map(p => (
+                                                    <td key={p.id}>{f[p.id] ? <span className="pr-yes" aria-label="Included">✓</span> : <span className="pr-no" aria-label="Not included">—</span>}</td>
+                                                ))}
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
                             </div>
-                            <div className="pr-price">
-                                <span className="pr-cur">₹</span>
-                                <span className="pr-amount" data-count="999">999</span>
-                                {' '}
-                                <span className="pr-per">/ month<br /><small>per gym</small></span>
-                            </div>
-                            <p className="pr-daily">or <b>₹9,990 / year</b>, billed upfront.</p>
-                            <ul className="pr-list">
-                                <li>Owner and reception access</li>
-                                <li>Basic member profile</li>
-                                <li>Membership management</li>
-                                <li>Attendance management</li>
-                            </ul>
-                            <p className="pr-same">For gyms that need the essentials organised.</p>
-                            <a className="pr-btn" href="https://wa.me/917794064866?text=Hi%20FYTSI%21%20I%27d%20like%20to%20choose%20the%20Basic%20%28%E2%82%B9999/month%29%20plan%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                                Choose this plan
-                            </a>
-                        </article>
-                        <article className="pr-card is-featured">
-                            <div className="pr-card-top">
-                                <h3>FYTSI Plus</h3>
-                                <p>For gyms ready to connect more of the member experience.</p>
-                            </div>
-                            <div className="pr-price">
-                                <span className="pr-cur">₹</span>
-                                <span className="pr-amount" data-count="2499">2,499</span>
-                                {' '}
-                                <span className="pr-per">/ month<br /><small>per gym</small></span>
-                            </div>
-                            <p className="pr-daily">or <b>₹19,990 / year</b>, billed upfront.</p>
-                            <ul className="pr-list">
-                                <li>Everything in Basic</li>
-                                <li>Full member access</li>
-                                <li>Monthly business reports</li>
-                                <li>Core gym-management features included in Plus</li>
-                            </ul>
-                            <p className="pr-same">For gyms ready to connect more of the member experience.</p>
-                            <a className="pr-btn" href="https://wa.me/917794064866?text=Hi%20FYTSI%21%20I%27d%20like%20to%20choose%20the%20Plus%20%28%E2%82%B92%2C499/month%29%20plan%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                                Choose this plan
-                            </a>
-                        </article>
-                        <article className="pr-card">
-                            <div className="pr-card-top">
-                                <h3>FYTSI Pro</h3>
-                                <p>For gyms that want deeper reporting and promotional tools.</p>
-                            </div>
-                            <div className="pr-price">
-                                <span className="pr-cur">₹</span>
-                                <span className="pr-amount" data-count="3499">3,499</span>
-                                {' '}
-                                <span className="pr-per">/ month<br /><small>per gym</small></span>
-                            </div>
-                            <p className="pr-daily">or <b>₹28,999 / year</b>, billed upfront.</p>
-                            <ul className="pr-list">
-                                <li>Everything in Plus</li>
-                                <li>Weekly business reports</li>
-                                <li>Advertising campaign features</li>
-                            </ul>
-                            <p className="pr-same">For gyms that want deeper reporting and promotional tools.</p>
-                            <a className="pr-btn" href="https://wa.me/917794064866?text=Hi%20FYTSI%21%20I%27d%20like%20to%20choose%20the%20Pro%20%28%E2%82%B93%2C499/month%29%20plan%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                                Choose this plan
-                            </a>
-                        </article>
+                            <p className="pr-note">Prices are in INR. Applicable taxes, if any, are confirmed at checkout.</p>
+                        </div>
                         {/* Payment / billing details */}
                         <div className="pr-side">
                             <div className="pr-info" style={{ "--c": "#FF6A00" }}>
@@ -137,7 +117,7 @@ export default function Pricing() {
                                 <h3>Payment questions</h3>
                                 <details>
                                     <summary>How much does FYTSI cost?</summary>
-                                    <p>FYTSI offers three plans: Basic at ₹999/month or ₹9,990/year, Plus at ₹2,499/month or ₹19,990/year, and Pro at ₹3,499/month or ₹28,999/year. Each plan includes a different set of features. Compare the plans to find the right fit for your gym.</p>
+                                    <p>{COST_ANSWER}</p>
                                 </details>
                                 <details>
                                     <summary>Is setup included?</summary>
@@ -149,7 +129,7 @@ export default function Pricing() {
                                 </details>
                                 <details>
                                     <summary>Does FYTSI process online payments?</summary>
-                                    <p>FYTSI supports payment records as available in your plan. Contact our team to confirm whether an integrated payment gateway is available for your setup.</p>
+                                    <p>Every plan keeps fee and dues records. Pro and Premium also collect UPI payments through PhonePe.</p>
                                 </details>
                                 <details>
                                     <summary>Can I see FYTSI before subscribing?</summary>
@@ -178,7 +158,7 @@ export function start() {
 }
 
 function setupPricing() {
-    /* Pricing on phones: a Basic / Plus / Pro switch shows one plan card at a time */
+    /* Pricing on phones: a Basic / Pro / Premium switch shows one plan card at a time */
     (function () {
         const grid = document.querySelector('.pr-grid.pr-three');
         if (!grid) return;
@@ -187,7 +167,7 @@ function setupPricing() {
         bar.className = 'pr-switch';
         bar.setAttribute('role', 'group');
         bar.setAttribute('aria-label', 'Choose a plan');
-        bar.innerHTML = cards.map(c => `<button type="button">${c.querySelector('h3').textContent}</button>`).join('');
+        bar.innerHTML = PLANS.map(p => `<button type="button">${p.name}</button>`).join('');
         grid.prepend(bar);
         const pick = i => {
             cards.forEach((c, n) => c.classList.toggle('is-picked', n === i));
@@ -201,10 +181,10 @@ function setupPricing() {
        .m-only shows on phones, .d-only on larger screens. */
     (function () {
         const cards = [...document.querySelectorAll('.pr-grid.pr-three .pr-card')];
-        const price = ['₹999 / month', '₹2,499 / month', '₹3,499 / month'];
-        const year = ['₹9,990', '₹19,990', '₹28,999'];
-        const name = ['FYTSI Basic', 'FYTSI Plus', 'FYTSI Pro'];
-        const tag = ['Essentials', 'More connected', 'Deeper reporting'];
+        const price = PLANS.map(p => `₹${inr(p.month)} / month`);
+        const year = PLANS.map(p => `₹${inr(p.year)}`);
+        const name = PLANS.map(p => `FYTSI ${p.name}`);
+        const tag = PLANS.map(p => p.ribbon);
         const demo = "https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym.";
         cards.forEach((card, i) => {
             const q = s => card.querySelector(s);
@@ -215,7 +195,7 @@ function setupPricing() {
             q('.pr-card-top').insertAdjacentHTML('afterend',
                 `<div class="pr-card-top m-only"><h3>${name[i]}</h3><p>${q('.pr-card-top p').textContent}</p></div>`);
             const daily = q('.pr-daily');
-            daily.insertAdjacentHTML('beforebegin', `<p class="pr-daily m-only">or <b>${year[i]} / year</b>, billed upfront.</p>`);
+            daily.insertAdjacentHTML('beforebegin', `<p class="pr-daily m-only">or <b>${year[i]} / year</b> <s>₹${inr(PLANS[i].yearWas)}</s>, billed upfront.</p>`);
             daily.classList.add('d-only');
             const btn = q('.pr-btn');
             btn.classList.add('d-only');
@@ -224,6 +204,25 @@ function setupPricing() {
                 + `<a class="pr-btn ghost m-only" href="${demo}" target="_blank" rel="noopener noreferrer">BOOK A DEMO</a>`
                 + '<p class="pr-fine m-only">Prices in Indian Rupees (INR). Confirm applicable taxes, plan limits and renewal terms before purchase.</p>');
         });
+    })();
+
+    /* Pricing: the full feature table stays hidden until the button is clicked */
+    (function () {
+        const box = document.getElementById('prCompare');
+        if (!box) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pr-ask pr-ask--compare';
+        btn.setAttribute('aria-controls', 'prCompare');
+        btn.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+        box.before(btn);
+        const set = open => {
+            box.hidden = !open;
+            btn.setAttribute('aria-expanded', String(open));
+            btn.firstChild.textContent = open ? 'Hide feature comparison' : 'Compare all features';
+        };
+        btn.addEventListener('click', () => set(box.hidden));
+        set(false);
     })();
 
     /* Pricing: payment questions stay hidden until the button is clicked */
@@ -267,3 +266,57 @@ export function initPricing() {
     const items = root ? [...root.querySelectorAll('.pr-faq details')] : [];
     items.forEach(d => d.addEventListener('toggle', () => { if (d.open) items.forEach(o => { if (o !== d) o.open = false; }); }));
 }
+
+/* ---------- Plans and features (from FYTSI-Pricing.html) ---------- */
+const inr = n => n.toLocaleString('en-IN');
+
+export const PLANS = [
+    { id: 'basic', name: 'Basic', ribbon: 'Limited-time offer', tagline: 'Daily front-desk essentials.', month: 1499, monthWas: 1999, year: 14990, yearWas: 19990 },
+    { id: 'pro', name: 'Pro', ribbon: 'Recommended', featured: true, tagline: 'Payments, trainers and AI reports.', month: 1999, monthWas: 2999, year: 19990, yearWas: 29990 },
+    { id: 'premium', name: 'Premium', ribbon: 'Limited-time offer', tagline: 'AI coaching and business insights.', month: 2999, monthWas: 3499, year: 29990, yearWas: 34990 },
+];
+
+/* card: shown on the plan card (summary replaces the name there); every row is in the comparison table */
+const FEATURES = [
+    { name: 'Owner and reception access', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Member profiles and membership details', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Manual attendance tracking', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Fee and dues tracking', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Automatic payment reminders and smart notifications', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Flexible membership plans and pricing', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Gym-wide announcements and reminders', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Revenue and expense management', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Collect UPI payments through PhonePe', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'QR self-check-in and live attendance', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'Lead and enquiry tracking', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'Trainer and client management', basic: 0, pro: 1, premium: 1, card: 1, summary: 'Manage trainers, clients, PT packages, and sessions' },
+    { name: 'Personal training packages and session tracking', basic: 0, pro: 1, premium: 1 },
+    { name: 'Trainer-created workout plans', basic: 0, pro: 1, premium: 1, card: 1, summary: 'Create workout and diet plans and track member progress' },
+    { name: 'Personalized diet plans', basic: 0, pro: 1, premium: 1 },
+    { name: 'Body measurements and member progress tracking', basic: 0, pro: 1, premium: 1 },
+    { name: 'Monthly AI performance reports for members and trainers', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'Weekly AI performance reports for gym owners', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'Downloadable reports for any date range', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'In-gym shop — sell supplements, gear & merchandise', basic: 0, pro: 1, premium: 1 },
+    { name: 'Built-in FYTSI chat for owners, staff & members', basic: 0, pro: 1, premium: 1 },
+    { name: 'Digital member consent & waiver records', basic: 0, pro: 1, premium: 1 },
+    { name: 'Coupon codes & member account activation', basic: 0, pro: 1, premium: 1 },
+    { name: 'Full-featured member app experience', basic: 0, pro: 1, premium: 1 },
+    { name: 'Rewards, badges & group class booking', basic: 0, pro: 1, premium: 1 },
+    { name: 'In-app member support & ticketing', basic: 0, pro: 1, premium: 1 },
+    { name: 'Staff roles & access permissions', basic: 0, pro: 1, premium: 1 },
+    { name: 'AI coach for members', basic: 0, pro: 0, premium: 1, card: 1 },
+    { name: 'AI-generated workout and meal plans', basic: 0, pro: 0, premium: 1, card: 1 },
+    { name: 'Wearable and fitness tracker integration', basic: 0, pro: 0, premium: 1, card: 1 },
+    { name: 'AI business and revenue insights for gym owners', basic: 0, pro: 0, premium: 1, card: 1 },
+    { name: 'In-app promotions & marketing campaigns', basic: 0, pro: 0, premium: 1, card: 1 },
+    { name: 'Campaign performance analytics', basic: 0, pro: 0, premium: 1, card: 1 },
+];
+
+/* the card lists only what this plan adds over the plan before it */
+function cardFeatures(id, i) {
+    const prev = i > 0 ? PLANS[i - 1].id : null;
+    return FEATURES.filter(f => f.card && f[id] && !(prev && f[prev])).map(f => f.summary || f.name);
+}
+
+export const COST_ANSWER = `FYTSI offers three plans: ${PLANS.map(p => `${p.name} at ₹${inr(p.month)}/month or ₹${inr(p.year)}/year`).join(', ').replace(/, ([^,]*)$/, ', and $1')}. Each plan includes a different set of features. Compare the plans to find the right fit for your gym.`;

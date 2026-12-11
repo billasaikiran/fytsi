@@ -66,7 +66,7 @@ export default function Transformation() {
                     <p className="gx-note">Photos are illustrations.</p>
                     <div className="gx-cta">
                         <h3>Ready to bring your gym in sync?</h3>
-                        <p>Plans start at ₹999 a month. Compare Basic, Plus and Pro.</p>
+                        <p>Plans start at ₹1,499 a month. Compare Basic, Pro and Premium.</p>
                         <div>
                             <a className="gx-btn" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
                                 <svg aria-hidden="true">
