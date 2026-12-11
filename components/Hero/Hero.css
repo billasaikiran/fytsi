@@ -311,3 +311,11 @@
     .hx-inner { flex: 1; justify-content: flex-end; padding-top: 24px; padding-bottom: 28px; text-shadow: 0 2px 14px rgba(0, 0, 0, .7); }
     .hx-sub { color: rgba(255, 255, 255, .88); }
 }
+
+/* Upright tablets: hero is shorter than the screen so the next section peeks in,
+   and the photos move up so the empty wall at the top is cut off */
+@media (min-width: 761px) and (orientation: portrait) and (max-width: 1024px) {
+    .hx { min-height: 84vh; min-height: 84svh; }
+    .hx-photos .hx-photo,
+    .hx-photo-1, .hx-photo-2, .hx-photo-3, .hx-photo-4 { object-position: center 20%; }
+}

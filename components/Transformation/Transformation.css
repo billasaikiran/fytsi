@@ -917,3 +917,20 @@
 @media (max-width: 340px) {
     .gx-cta .gx-btn { font-size: 12.5px; padding: 11px 8px; }
 }
+
+/* Phones and upright tablets: the photo fills the whole card (same size as before)
+   and the story sits on top of it; no blue backdrop, the photo is only slightly
+   dimmed and the text has a soft shadow so it stays readable */
+@media (max-width: 700px), (orientation: portrait) and (max-width: 1024px) {
+    .tx-photo, .tx-photo--full { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; -webkit-mask-image: none; mask-image: none; }
+    .tx-photo img, .tx-photo--full img { height: 100%; object-position: center 25%; filter: brightness(.82); }
+    .tx-photo::after, .tx-photo--full::after { display: block; content: ''; position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .12) 35%, rgba(0, 0, 0, .45) 100%); }
+    .tx-copy { margin-top: 0; padding-top: 170px; }
+    .tx-copy h3, .tx-count, .tx-with { text-shadow: 0 2px 12px rgba(0, 0, 0, .75); }
+    .tx-desc { color: rgba(255, 255, 255, .92); text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+    .tx-points li { text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+}
+@media (min-width: 701px) and (orientation: portrait) and (max-width: 1024px) {
+    .tx-copy { padding: 240px 32px 30px; }
+}
