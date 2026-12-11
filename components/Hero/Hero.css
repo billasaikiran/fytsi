@@ -237,10 +237,20 @@
         linear-gradient(0deg, rgba(10, 8, 6, .8) 0%, rgba(10, 8, 6, 0) 34%);
 }
 
+/* photos live in a clipping box, so their slow zoom never spills out of it
+   (it used to show as a growing bright band under the photo) */
+.hx-photos { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.hx-photos .hx-photo { position: absolute; inset: 0; z-index: auto; }
+/* first photo has a busy background behind the text: extra dark shade on the left, shown only while that photo is on screen */
+.hx-shade-1 { position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: linear-gradient(90deg, rgba(8, 8, 10, .7) 0%, rgba(8, 8, 10, .5) 40%, rgba(8, 8, 10, 0) 62%);
+    animation: hxShade1 28s ease-in-out infinite; }
+/* owner photo is uncovered at 0–1s, on screen until 6s, covered by the trainer at 6–7s (as % of 28s) */
+@keyframes hxShade1 { 0% { opacity: 0; } 3.57%, 21.43% { opacity: 1; } 25%, 100% { opacity: 0; } }
 /* hero photo: owner sits on the right, keep him in frame on narrow screens */
 .hx-photo { object-position: 55% center; filter: none; }
 /* photo already has warm light: no orange glow or colour boost, just a neutral dark shade behind the text */
-.hx-photo + .hx-overlay {
+.hx-photos + .hx-overlay {
     background:
         linear-gradient(90deg, rgba(8, 8, 10, .78) 0%, rgba(8, 8, 10, .5) 38%, rgba(8, 8, 10, 0) 65%),
         linear-gradient(0deg, rgba(8, 8, 10, .75) 0%, rgba(8, 8, 10, 0) 30%);
@@ -260,29 +270,20 @@
     33%, 100% { opacity: 0; transform: scale(1); }
 }
 /* first photo (always underneath): zooms in while it is showing, resets while the others cover it */
-.hx > .hx-photo:first-of-type { transform-origin: center; animation: hxZoom1 28s ease-in-out infinite; }
+.hx-photo-1 { transform-origin: center; animation: hxZoom1 28s ease-in-out infinite; }
 @keyframes hxZoom1 {
     0% { transform: scale(1); }
     25% { transform: scale(1.08); }
     26%, 100% { transform: scale(1); }
 }
-@media (prefers-reduced-motion: reduce) { .hx > .hx-photo:first-of-type, .hx-photo-2, .hx-photo-3, .hx-photo-4 { animation: none; } }
-@media (max-width: 760px) {
-    .hx-photo { object-position: 82% center; }
-    .hx-photo-2 { object-position: 66% center; }
-    .hx-photo-3 { object-position: 72% center; }
-    .hx-photo-4 { object-position: 70% center; }
-    /* phones: text covers the full width, so shade top to bottom */
-    .hx-photo + .hx-overlay { background: linear-gradient(180deg, rgba(8, 8, 10, .55), rgba(8, 8, 10, .45) 50%, rgba(8, 8, 10, .85)); }
-}
-
+@media (prefers-reduced-motion: reduce) { .hx-photo-1, .hx-photo-2, .hx-photo-3, .hx-photo-4, .hx-shade-1 { animation: none; } }
 /* =====================================================
    Hero layout: navbar and feature strip are separate bands,
    the photos sit between them and are shown almost uncropped.
    --hx-nav = navbar height, --hx-strip = feature strip height.
    ===================================================== */
 .hx { --hx-nav: 72px; --hx-strip: 87px; }
-.hx-photo, .hx-photo + .hx-overlay { top: var(--hx-nav); bottom: var(--hx-strip); height: calc(100% - var(--hx-nav) - var(--hx-strip)); }
+.hx-photos, .hx-photos + .hx-overlay { top: var(--hx-nav); bottom: var(--hx-strip); height: calc(100% - var(--hx-nav) - var(--hx-strip)); }
 .hx-marquee { background: #0E0A08; }
 
 /* laptops & desktops: hero is as tall as the photo's own shape (2.25 : 1), never taller than the screen */
@@ -291,11 +292,22 @@
     .hx-photo, .hx-photo-2 { object-position: center; }
 }
 
-/* phones: whole photo as a band under the navbar, text on dark below it */
-@media (max-width: 560px) {
-    .hx { --hx-nav: 71px; --hx-photo-h: 56vw; padding-top: var(--hx-nav); }
-    .hx-photo, .hx-photo + .hx-overlay { bottom: auto; height: var(--hx-photo-h); }
-    .hx-photo, .hx-photo-2 { object-position: center; }
-    .hx-photo + .hx-overlay { background: linear-gradient(180deg, rgba(14, 10, 8, 0) 55%, #0E0A08 100%); }
-    .hx-inner { padding-top: calc(var(--hx-photo-h) + 8px); }
+/* =====================================================
+   Phones (≤760px): tall portrait photos fill the whole first screen
+   (behind the navbar too), text sits on top in the lower half where
+   the photos are plain floor / counter. Photos are dimmed so the text stands out.
+   ===================================================== */
+@media (max-width: 760px) {
+    .hx { min-height: 100vh; min-height: 100svh; padding-top: 70px; }
+    .hx-photos, .hx-photos + .hx-overlay { top: 0; bottom: var(--hx-strip); height: auto; }
+    .hx-photos .hx-photo { object-position: center top; }
+    .hx-photo-1, .hx-photo-2, .hx-photo-3, .hx-photo-4 { object-position: center top; }
+    .hx-photos + .hx-overlay {
+        background: linear-gradient(180deg,
+            rgba(8, 8, 10, .6) 0%, rgba(8, 8, 10, .25) 16%, rgba(8, 8, 10, .3) 34%,
+            rgba(8, 8, 10, .78) 55%, rgba(8, 8, 10, .9) 100%);
+    }
+    .hx-shade-1 { display: none; }
+    .hx-inner { flex: 1; justify-content: flex-end; padding-top: 24px; padding-bottom: 28px; text-shadow: 0 2px 14px rgba(0, 0, 0, .7); }
+    .hx-sub { color: rgba(255, 255, 255, .88); }
 }
