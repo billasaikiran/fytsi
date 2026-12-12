@@ -278,3 +278,27 @@
     /* only 2 features until "Show more" */
     .pf:not(.feats-open) .pf-feats .pf-feat:nth-child(n+3) { display: none; }
 }
+
+/* ---------- Phones: an opened role fits one screen (under the 71px header) ----------
+   The photo takes the height the rest leaves; "Show more" makes the panel longer.
+   Roles are switched with the four round buttons, so the two bottom buttons are hidden. */
+@media (orientation: portrait) and (max-width: 640px) {
+    .pf-inner { min-height: calc(100svh - 71px); padding: 12px 0 16px; }
+    .pf-top { gap: 10px; margin-bottom: 12px; }
+    .pf-label { gap: 7px; font-size: clamp(9px, 2.55vw, 11px); letter-spacing: .07em; white-space: nowrap; }
+    .pf-label::before { width: 6px; height: 6px; flex: none; }
+    .pf-close { flex: none; padding: 6px 13px; font-size: 12.5px; }
+    .pf-nodes { margin-bottom: 14px; }
+    .pf-node { gap: 7px; }
+    .pf-stage { gap: 14px; }
+    .pf-visual { height: clamp(150px, calc(100svh - 71px - 483px), 300px) !important; }
+    .pf-tagpill { left: 12px; top: 12px; padding: 5px 11px; font-size: 10px; }
+    .pf-title { max-width: 82vw; margin-bottom: 6px; font-size: min(25px, 6.1vw); line-height: 1.12; }
+    .pf-desc { margin-bottom: 12px; font-size: 14px; line-height: 1.45; }
+    .pf-feats { gap: 8px; }
+    .pf .pf-feats { margin-bottom: 12px; }
+    .pf-feat { align-items: center; padding: 10px 12px; }
+    .pf-feat p { font-size: 12px; line-height: 1.4; }
+    .pf-more { display: flex; width: fit-content; margin: 0 auto; }
+    .pf-actions { display: none; }
+}

@@ -234,7 +234,7 @@
     .vg-item { grid-template-columns: 104px minmax(0, 1fr); padding: 8px; }
 }
 /* shorter phones: the same layout, a little tighter */
-@media (orientation: portrait) and (max-width: 640px) and (max-height: 850px) {
+@media (orientation: portrait) and (max-width: 640px) and (max-device-height: 986px) {
     .vg { padding-top: 10px; padding-bottom: 10px; }
     .vg-head { margin-bottom: 9px; }
     .vg-title { font-size: 26px; }
@@ -242,22 +242,13 @@
     .vg-badge { margin-top: 6px; padding: 2px 10px; }
     .vg-grid { gap: 8px; }
     .vg-info { margin-top: 8px; }
-    .vg-item { grid-template-columns: 84px minmax(0, 1fr); padding: 6px; border-radius: 13px; }
-    .vg-listbox { --row: 62px; --gap: 6px; }
+    .vg-item { grid-template-columns: 92px minmax(0, 1fr); padding: 6px; border-radius: 13px; }
+    .vg-listbox { --row: 68px; --gap: 6px; }
 }
-@media (orientation: portrait) and (max-width: 640px) and (max-height: 790px) {
+@media (orientation: portrait) and (max-width: 640px) and (max-device-height: 890px) {
+    .vg-listbox { --row: 62px; }
     .vg-badge { display: none; }
 }
-@media (orientation: portrait) and (max-width: 640px) and (max-height: 700px) {
+@media (orientation: portrait) and (max-width: 640px) and (max-device-height: 860px) {
     .vg-sub { display: none; }
-}
-/* tall phones: use the spare height for bigger text and cards */
-@media (orientation: portrait) and (max-width: 640px) and (min-height: 900px) {
-    .vg-head { margin-bottom: 16px; }
-    .vg-title { margin-top: 6px; font-size: 34px; }
-    .vg-sub { margin-top: 8px; font-size: 14.5px; line-height: 1.55; }
-    .vg-badge { margin-top: 10px; }
-    .vg-grid { gap: 14px; }
-    .vg-info { gap: 5px 10px; margin-top: 12px; }
-    .vg-item-title { font-size: 14.5px; }
 }
