@@ -127,35 +127,32 @@ export default function Ecosystem() {
                                 <span className="sx-name">Member<small>Fitness journey &amp; account</small></span>
                             </button>
                         </div>
-                        {/* Live role console: tabs (synced with the planets), headline, a mini app screen and feature chips.
-                           Filled by initEcosystem() from ROLES + SCREENS below. */}
+                        {/* Details of the selected role (filled by script.js from ROLES) */}
                         <div className="sx-panel" id="ecoPanel" aria-live="polite">
-                            <div className="sx-tabs" role="tablist" aria-label="Choose a role">
-                                {[['owner', 'Owner', '#FF6A00'], ['trainer', 'Trainer', '#E11D48'], ['reception', 'Reception', '#F59E0B'], ['member', 'Member', '#84CC16']].map(([k, n, c]) => (
-                                    <button key={k} className="sx-tab" type="button" role="tab" data-role={k} style={{ '--c': c }} aria-selected="false">
-                                        <i aria-hidden="true" />{n}<span className="sx-tab-bar" aria-hidden="true" />
-                                    </button>
-                                ))}
-                            </div>
-                            <div className="sx-stage">
+                            <div className="sx-photo">
+                                <img id="ecoImg" src={"/images/eco-owner.webp"} alt="Gym owner reviewing a rising revenue chart on a laptop" width="900" height="600" loading="lazy" />
+                                {' '}
                                 <span className="sx-tag" id="ecoTag">Owner dashboard</span>
+                            </div>
+                            <div className="sx-panel-body">
                                 <h3 className="sx-quote" id="ecoQuote" />
                                 <p className="sx-desc" id="ecoDesc" />
-                                <div className="sx-device" aria-hidden="true">
-                                    <div className="sx-dev-bar">
-                                        <img className="sx-avatar" id="ecoAvatar" src="/images/gym-owner.webp" alt="" width="40" height="40" loading="lazy" />
-                                        <div className="sx-dev-who"><b id="ecoWho">Owner</b><small id="ecoApp">FYTSI owner app</small></div>
-                                        <span className="sx-live"><i />Live</span>
-                                    </div>
-                                    <div className="sx-toast" id="ecoToast" />
-                                    <div className="sx-screen" id="ecoScreen" />
+                                <div className="sx-feats-row">
+                                    <ul className="sx-feats" id="ecoFeats" />
+                                    <button className="sx-more" id="ecoMore" type="button" aria-expanded="false" aria-label="Show more features">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="m6 9 6 6 6-6" />
+                                        </svg>
+                                    </button>
                                 </div>
-                                <ul className="sx-feats" id="ecoFeats" />
                                 <div className="sx-panel-foot">
-                                    <a className="sx-cta" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                                        Book a free demo <span aria-hidden="true">→</span>
-                                    </a>
-                                    <span className="sx-hint"><i />Sample preview · tap a planet or tab</span>
+                                    <div className="sx-btns">
+                                        <a className="sx-cta" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                                            Book a free demo{' '}
+                                            <span aria-hidden="true">→</span>
+                                        </a>
+                                    </div>
+                                    <span className="sx-hint"><i />Tap a role to see what it includes</span>
                                 </div>
                             </div>
                         </div>
@@ -182,17 +179,12 @@ export function initEcosystem() {
     const ORDER = ['owner', 'trainer', 'reception', 'member'];
     const CYCLE_MS = 6000;
     const planets = [...box.querySelectorAll('.sx-planet')];
-    const tabs = [...root.querySelectorAll('.sx-tab')];
     const panel = document.getElementById('ecoPanel');
+    const imgEl = document.getElementById('ecoImg');
     const tagEl = document.getElementById('ecoTag');
     const quoteEl = document.getElementById('ecoQuote');
     const descEl = document.getElementById('ecoDesc');
     const featsEl = document.getElementById('ecoFeats');
-    const screenEl = document.getElementById('ecoScreen');
-    const avatarEl = document.getElementById('ecoAvatar');
-    const whoEl = document.getElementById('ecoWho');
-    const appEl = document.getElementById('ecoApp');
-    const toastEl = document.getElementById('ecoToast');
     let current = null, timer = 0, userPicked = false, inView = false;
 
     const engine = orbitEngine(box, [...planets, ...box.querySelectorAll('.sx-moon')], {
@@ -203,22 +195,27 @@ export function initEcosystem() {
     initStarfield(document.getElementById('sxStars'));
     splitWords(root.querySelector('.sx-title'));
 
-    function fill(r, key) {
+    function fill(r) {
         const e = r.eco;
         tagEl.textContent = r.tag;
         quoteEl.textContent = e.quote;
-        descEl.textContent = e.sum || e.desc;
-        avatarEl.src = pexels(r.img, 160);
-        whoEl.textContent = SCREENS[key].who;
-        appEl.textContent = SCREENS[key].app;
-        screenEl.innerHTML = SCREENS[key].html;
-        screenEl.dataset.role = key;
-        featsEl.innerHTML = e.feats.slice(0, 3).map((f, i) =>
-            `<li style="--i:${i}"><span class="fi">${ico(f[0])}</span>${f[1]}</li>`).join('');
-        toastEl.innerHTML = `<span class="fi">${ico(SCREENS[key].toast[0])}</span><div><b>${SCREENS[key].toast[1]}</b><small>${SCREENS[key].toast[2]}</small></div>`;
-        toastEl.classList.remove('pop'); void toastEl.offsetWidth; toastEl.classList.add('pop');
-        countUp(screenEl);
+        descEl.innerHTML = `<span class="d-full">${e.desc}</span><span class="d-short">${e.sum || e.desc}</span>`;
+        imgEl.src = pexels(e.img, 1100);
+        imgEl.alt = e.alt;
+        imgEl.style.objectPosition = e.pos || 'center 30%';
+        featsEl.innerHTML = e.feats.map((f, i) =>
+            `<li style="--i:${i}"><span class="fi">${ico(f[0])}</span><h4><span class="d-full">${f[1]}</span><span class="d-short">${f[2] || f[1]}</span></h4></li>`).join('');
+        panel.classList.remove('feats-open');
+        if (moreBtn) { moreBtn.setAttribute('aria-expanded', 'false'); moreBtn.setAttribute('aria-label', 'Show more features'); }
     }
+
+    /* phones: 2 features first; the arrow button shows the other 2 */
+    const moreBtn = document.getElementById('ecoMore');
+    moreBtn?.addEventListener('click', () => {
+        const on = panel.classList.toggle('feats-open');
+        moreBtn.setAttribute('aria-expanded', String(on));
+        moreBtn.setAttribute('aria-label', on ? 'Show fewer features' : 'Show more features');
+    });
 
     document.getElementById('ecoExplore')?.addEventListener('click', () => {
         if (window.fytsiOpenRole) window.fytsiOpenRole(root.dataset.role || 'owner');
@@ -232,17 +229,15 @@ export function initEcosystem() {
 
         const planet = planets.find(p => p.dataset.role === key);
         root.style.setProperty('--eco-c', planet.style.getPropertyValue('--c').trim());
-        root.style.setProperty('--eco-c2', r.c[1]);
         root.dataset.role = key;
         const exp = document.getElementById('ecoExplore');
         if (exp) exp.querySelector('.sx-explore-txt').textContent = `Explore ${r.short.toLowerCase()}`;
         planets.forEach(p => { const on = p === planet; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', String(on)); });
-        tabs.forEach(t => { const on = t.dataset.role === key; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', String(on)); });
 
-        if (current === null || REDUCED) fill(r, key);
+        if (current === null || REDUCED) fill(r);
         else {
             panel.classList.add('is-swapping');
-            setTimeout(() => { fill(r, key); panel.classList.remove('is-swapping'); }, 280);
+            setTimeout(() => { fill(r); panel.classList.remove('is-swapping'); }, 300);
         }
         current = key;
         schedule();
@@ -252,14 +247,10 @@ export function initEcosystem() {
 
     function schedule() {
         clearTimeout(timer);
-        const cycling = !userPicked && inView && !REDUCED;
-        panel.classList.toggle('is-cycling', cycling);
-        if (cycling) { panel.classList.remove('restart'); void panel.offsetWidth; panel.classList.add('restart'); }
-        if (!cycling) return;
+        if (userPicked || !inView || REDUCED) return;
         timer = setTimeout(() => set(ORDER[(ORDER.indexOf(current) + 1) % ORDER.length], false), CYCLE_MS);
     }
 
-    tabs.forEach(t => t.addEventListener('click', () => set(t.dataset.role, true)));
     planets.forEach(p => {
         p.addEventListener('click', () => set(p.dataset.role, true));
         p.addEventListener('pointerenter', e => { engine.hold = true; if (e.pointerType === 'mouse') set(p.dataset.role, true); });
@@ -268,80 +259,11 @@ export function initEcosystem() {
         p.addEventListener('blur', () => { engine.hold = false; });
     });
 
-    // warm the cache so switching roles never shows an empty avatar
+    // warm the cache so switching roles never shows an empty photo
     onceVisible(root, el => {
         el.classList.add('is-in');
-        ORDER.forEach(k => { new Image().src = pexels(ROLES[k].img, 160); });
+        ORDER.forEach(k => { new Image().src = pexels(ROLES[k].eco.img, 1100); });
     }, 0.15);
     whileVisible(root, v => { inView = v; schedule(); }, '0px');
     set('owner', false);
-}
-
-/* Counts every [data-count] number up from 0 (keeps Indian digit grouping) */
-function countUp(el) {
-    el.querySelectorAll('[data-count]').forEach(n => {
-        const end = +n.dataset.count, pre = n.dataset.pre || '', t0 = performance.now(), dur = 1100;
-        const fmt = v => pre + Math.round(v).toLocaleString('en-IN');
-        if (REDUCED) { n.textContent = fmt(end); return; }
-        const step = t => {
-            const k = Math.min(1, (t - t0) / dur);
-            n.textContent = fmt(end * (1 - Math.pow(1 - k, 3)));
-            if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-    });
-}
-
-/* Mini app screens shown inside the console (illustrative sample data) */
-const SCREENS = {
-    owner: {
-        who: 'Owner dashboard', app: 'Today · all branches',
-        toast: ['receipt', '₹1,500 received', 'UPI · just now'],
-        html: `
-<div class="xq-kpi"><small>Collections this month</small><b data-count="248500" data-pre="₹">₹0</b><em>▲ 12%</em></div>
-<div class="xq-bars">${[38, 52, 45, 64, 58, 76, 92].map((h, i) => `<span style="--h:${h}%;--i:${i}"><i>${'MTWTFSS'[i]}</i></span>`).join('')}</div>
-<div class="xq-mini"><div><b data-count="312">0</b><small>Active members</small></div><div><b data-count="18">0</b><small>Renewals this week</small></div><div><b data-count="86">0</b><small>Check-ins today</small></div></div>`
-    },
-    trainer: {
-        who: 'Coach Arjun', app: '3 assigned members',
-        toast: ['trend', 'Ananya hit a new PR', 'Deadlift · 2 min ago'],
-        html: `
-<ul class="xq-list">${[['Ananya', 'Upper body · Day 3', 82], ['Riya', 'Cardio & core', 64], ['Kavya', 'Leg day · Day 5', 45]].map(([n, w, p], i) =>
-            `<li style="--i:${i}"><span class="xq-av">${n[0]}</span><div><b>${n}</b><small>${w}</small><span class="xq-prog"><i style="--p:${p}%"></i></span></div><em>${p}%</em></li>`).join('')}</ul>`
-    },
-    reception: {
-        who: 'Front desk', app: 'QR check-in open',
-        toast: ['qr', 'Rahul checked in', 'QR scan · just now'],
-        html: `
-<div class="xq-desk">
-  <div class="xq-qr"><svg viewBox="0 0 21 21">${qrCells()}</svg><span class="xq-scan"></span></div>
-  <ul class="xq-feed">${[['Rahul S.', 'Checked in', '6:42 AM'], ['Meera K.', 'Paid · UPI', '6:38 AM'], ['Vikram P.', 'Checked in', '6:31 AM']].map(([n, s, t], i) =>
-            `<li style="--i:${i}"><i></i><div><b>${n}</b><small>${s}</small></div><em>${t}</em></li>`).join('')}</ul>
-</div>
-<div class="xq-mini"><div><b data-count="86">0</b><small>Check-ins</small></div><div><b data-count="4">0</b><small>New sign-ups</small></div></div>`
-    },
-    member: {
-        who: 'Ananya', app: 'Member app',
-        toast: ['dumbbell', 'Workout assigned', 'From Coach Arjun'],
-        html: `
-<div class="xq-card"><small>FYTSI · Membership</small><b>Quarterly plan</b><span>Active · 48 days left</span><i class="xq-chip"></i></div>
-<div class="xq-row">
-  <div class="xq-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="on" cx="18" cy="18" r="15.5" pathLength="100" style="--p:80"/></svg><b>4/5</b></div>
-  <div><small>This week</small><b>4 workouts done</b><span>Today: Upper body · 45 min</span></div>
-</div>`
-    }
-};
-
-/* a small fixed QR-like pattern: three finder squares + scattered cells */
-function qrCells() {
-    let out = '';
-    const finder = (x, y) => `<path d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z" fill-rule="evenodd"/>`;
-    out += finder(0, 0) + finder(14, 0) + finder(0, 14);
-    let seed = 7;
-    for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
-        if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue;
-        seed = (seed * 9301 + 49297) % 233280;
-        if (seed / 233280 > .55) out += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
-    }
-    return out;
 }

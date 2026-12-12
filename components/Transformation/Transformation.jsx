@@ -22,14 +22,16 @@ export default function Transformation() {
                     <div className="gx-head">
                         <span className="gx-label">Before FYTSI → With FYTSI</span>
                         <h2 className="gx-title" id="gxTitle">From Daily Admin to <em>a Gym That Runs in Sync.</em></h2>
-                        <p className="gx-sub">Less time chasing information. More clarity across your gym. FYTSI brings key tasks into one connected workflow — helping owners, trainers, reception teams and members stay organised.</p>
+                        <p className="gx-sub">
+                            <span className="d-full">Less time chasing information. More clarity across your gym. FYTSI brings key tasks into one connected workflow — helping owners, trainers, reception teams and members stay organised.</span>
+                            <span className="d-short">Less time chasing information. More clarity across your gym.</span>
+                        </p>
                     </div>
                     <div className="tx" id="tx">
                         <div className="tx-rail" role="tablist" aria-label="Six ways FYTSI changes your gym">
                             {TRANSFORMS.map((t, i) => (
                                 <button className={`tx-tab${i === 0 ? ' is-on' : ''}`} key={i} type="button" role="tab" id={`txTab${i}`}
                                     aria-controls={`txPanel${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}>
-                                    <span className="tx-n">{nn(i)}</span>
                                     <span className="tx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={t.icon} /></svg></span>
                                     <span className="tx-tab-txt"><b>{t.topic}</b></span>
                                     <span className="tx-short" aria-hidden="true">{t.short}</span>
@@ -44,7 +46,6 @@ export default function Transformation() {
                                         <img src={typeof t.img === 'string' ? t.img : `https://images.pexels.com/photos/${t.img}/pexels-photo-${t.img}.jpeg?auto=compress&cs=tinysrgb&w=1000`} alt={t.alt} loading="lazy" decoding="async" width="1000" height="1100" />
                                     </figure>
                                     <div className="tx-copy">
-                                        <span className="tx-count">{nn(i)} <i>/ {nn(TRANSFORMS.length - 1)}</i></span>
                                         <div className="tx-note">
                                             <span>Before</span>
                                             <p><s>{t.before}</s></p>
@@ -150,7 +151,6 @@ export function initCompare() {
     whileVisible(root, v => { inView = v; play(); }, '-20% 0px');
 }
 
-const nn = i => String(i + 1).padStart(2, '0');
 
 /* The six transformations (cards 1–3 show first; 4–6 appear when they flip). Photos: Pexels ids. */
 export const TRANSFORMS = [

@@ -260,3 +260,87 @@
 
 /* logo mark has no box of its own: on orange surfaces give it a dark round backing so it stays visible */
 .fs-avatar svg { background: #160D0B; padding: 3px; }
+
+
+/* ---------- One screen on phones and upright tablets ----------
+   The section is as tall as the visible screen under the 71px header. The text is
+   compact and the photo stretches to fill whatever height is left. */
+@media (orientation: portrait) and (max-width: 1024px) {
+    .fs { display: flex; flex-direction: column; min-height: calc(100svh - 71px); padding: 18px 0; }
+    .fs-wrap { flex: 1 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: 100%; }
+    .fs-copy { flex: none; }
+    .fs-label { padding: 6px 12px; font-size: 10.5px; }
+    .fs-title { margin: 8px 0 6px; font-size: clamp(23px, 6.6vw, 28px); line-height: 1.1; }
+    .fs-lead { max-width: none; font-size: 13.5px; line-height: 1.45; }
+
+    /* the three beliefs: slim rows of one card */
+    .fs-points { gap: 0; margin: 10px 0 12px; border: 1px solid rgba(20, 17, 20, .08); border-radius: 16px; background: #fff; overflow: hidden; }
+    .fs-points li { gap: 10px; padding: 6px 12px 6px 8px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+    .fs-points li + li { border-top: 1px solid rgba(20, 17, 20, .08); }
+    .fs-points .fs-ico { flex-basis: 26px; height: 26px; border-radius: 8px; box-shadow: none; }
+    .fs-points svg { width: 14px; height: 14px; }
+    .fs-points b { font-size: 13px; }
+
+    /* both buttons on one line */
+    .fs-actions { grid-template-columns: auto auto; gap: 8px; }
+    .fs-actions .fs-btn { min-height: 44px; padding: 8px 10px; font-size: 12.5px; }
+    .fs-actions .fs-btn span { display: none; }
+
+    .fs-visual { flex: 1 0 170px; height: auto; }
+    .fs-visual img { position: absolute; inset: 0; object-position: center 12%; }
+    .fs-badge { display: none; }
+    .fs-quote { left: 10px; right: 10px; bottom: 10px; padding: 10px 14px; border-radius: 14px; }
+    .fs-quote > svg { display: none; }
+    .fs-quote p { font-size: 13px; line-height: 1.4; }
+    .fs-quote .fs-sign { gap: 9px; margin-top: 8px; padding-top: 8px; }
+    .fs-quote .fs-avatar { width: 30px; height: 30px; }
+    .fs-quote .fs-sign b { font-size: 12.5px; }
+    .fs-quote .fs-sign small { display: block; font-size: 11px; }
+}
+/* phones: the photo on top, the quote in its own solid card below it (not over the people).
+   The right padding keeps the text clear of the floating arrow / WhatsApp buttons */
+@media (orientation: portrait) and (max-width: 640px) {
+    .fs { min-height: 0; }
+    .fs-visual { flex: none; display: flex; flex-direction: column; background: #17120F; }
+    .fs-visual::after { display: none; }
+    .fs-visual img { position: static; flex: none; height: 150px; }
+    .fs-quote { position: relative; inset: auto; flex: none; padding: 16px 66px 16px 18px; border: 0; border-top: 3px solid var(--fire); border-radius: 0; background: #17120F; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .fs.is-in .fs-quote { animation: none; }
+    .fs-quote p { font-size: 16.5px; line-height: 1.4; color: #fff; }
+    .fs-quote .fs-sign { margin-top: 12px; padding-top: 12px; }
+    .fs-quote .fs-avatar { flex: none; width: 36px; height: 36px; }
+    .fs-quote .fs-sign b { font-size: 14px; }
+    .fs-quote .fs-sign small { font-size: 12.5px; color: rgba(255, 255, 255, .78); }
+}
+@media (orientation: portrait) and (max-width: 640px) and (max-height: 778px) {
+    .fs-quote { padding-top: 11px; padding-bottom: 12px; }
+    .fs-quote p { font-size: 14.5px; line-height: 1.35; }
+}
+/* shorter phones: first the signature goes, then the quote, so the people stay visible */
+@media (orientation: portrait) and (max-width: 640px) and (max-height: 845px) {
+    .fs-quote .fs-sign { display: none; }
+}
+@media (orientation: portrait) and (max-width: 640px) and (max-height: 730px) {
+    .fs-quote { display: none; }
+}
+/* small phones: keep every belief on one line */
+@media (orientation: portrait) and (max-width: 380px) {
+    .fs-points b { font-size: 12px; }
+}
+/* upright tablets have room for larger text */
+@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
+    .fs { padding: 28px 0; }
+    .fs-wrap { gap: 22px; }
+    .fs-title { margin: 14px 0 10px; font-size: 42px; }
+    .fs-lead { font-size: 17px; line-height: 1.55; }
+    .fs-points { margin: 18px 0; }
+    .fs-points li { gap: 14px; padding: 10px 16px 10px 12px; }
+    .fs-points .fs-ico { flex-basis: 34px; height: 34px; }
+    .fs-points svg { width: 17px; height: 17px; }
+    .fs-points b { font-size: 16px; }
+    .fs-actions { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fs-actions .fs-btn { min-height: 52px; font-size: 15px; }
+    .fs-badge { display: inline-flex; }
+    .fs-quote { left: 18px; right: 18px; bottom: 18px; padding: 18px 22px; }
+    .fs-quote p { font-size: 18px; }
+}

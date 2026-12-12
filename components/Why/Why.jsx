@@ -535,7 +535,9 @@ export default function Why() {
                         <ol className="fx-steps">
                             <li>
                                 <i>1</i>
-                                <b>Book your free demo</b>
+                                <b>
+                                    <a className="fx-step-go" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Book your free demo</a>
+                                </b>
                                 <span>Tell us about your gym and see how FYTSI fits your daily operations.</span>
                             </li>
                             <li>

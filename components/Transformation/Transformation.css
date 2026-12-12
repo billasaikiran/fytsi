@@ -710,8 +710,8 @@
     .gx { padding: 24px 0 12px; }
     .gx-head { margin-bottom: 16px; }
     .gx-sub { font-size: 14.5px; }
-    /* three steps in one row, joined by the same travelling line as desktop */
-    .gx-cta { width: calc(100vw - 24px); margin: 12px 0 0 calc(50% - 50vw + 12px); padding: 24px 18px; border-radius: 22px; }
+    /* the "Ready to bring your gym in sync?" card is laptop-only */
+    .gx-cta { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -719,7 +719,7 @@
 }
 
 /* ---------- Six transformations as a "story player" (prefix tx-) ----------
-   Left: six numbered topics with a progress line. Right: a navy stage where the old way
+   Left: six topics with icons and a progress line. Right: a navy stage where the old way
    (a cream paper note, struck through) leads down to the FYTSI way. Advances every 6 s;
    click, arrow keys, the arrow buttons or a swipe also change it. Script: initCompare. */
 .tx { --navy: #0B1026; --orange: #FF6A00; --gold: #FFB020; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 26px; align-items: stretch; max-width: 1020px; margin: 30px auto 0; }
@@ -736,12 +736,13 @@
 
 .tx-tab.is-on { background: #fff; border-color: rgba(255, 106, 0, .22); box-shadow: 0 18px 40px -24px rgba(11, 16, 38, .55); transform: translateX(6px); }
 
-.tx-n { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(11, 16, 38, .06);
-    font: 800 13px/1 var(--ff-head); color: #6B6478; transition: background .35s, color .35s; }
+.tx-ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 106, 0, .1); color: var(--orange); transition: background .35s, color .35s; }
 
-.tx-ico, .tx-short { display: none; }
+.tx-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.tx-tab.is-on .tx-n { background: linear-gradient(135deg, var(--orange), var(--gold)); color: #fff; box-shadow: 0 8px 18px -8px var(--orange); }
+.tx-short { display: none; }
+
+.tx-tab.is-on .tx-ico { background: linear-gradient(135deg, var(--orange), var(--gold)); color: #fff; box-shadow: 0 8px 18px -8px var(--orange); }
 
 .tx-tab-txt { display: grid; gap: 2px; min-width: 0; }
 
@@ -783,30 +784,23 @@
 /* Slides marked full: true — photo covers the whole card, text sits on top of it */
 .tx-photo--full { width: 100%; height: 100%; -webkit-mask-image: none; mask-image: none; }
 .tx-photo--full img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
-/* dark shade on the left keeps the white text readable over the photo */
-/* stronger, wider shade on the left so the text leads and the photo stays in the background */
-.tx-photo--full::after { background: linear-gradient(90deg, rgba(11, 16, 38, .96) 0%, rgba(11, 16, 38, .9) 38%, rgba(11, 16, 38, .55) 58%, rgba(11, 16, 38, .15) 78%, rgba(11, 16, 38, 0) 92%), linear-gradient(0deg, rgba(11, 16, 38, .55), transparent 40%); }
-
 /* laptops and desktops: dim the whole photo a little and lift the text off it */
 @media (min-width: 701px) and (orientation: landscape), (min-width: 1025px) {
     /* before note: compact one-line tag in the original paper colours */
     .tx-photo--full + .tx-copy .tx-note { display: flex; align-items: center; gap: 12px; max-width: none; padding: 9px 16px 9px 10px; border-radius: 8px; transform: none; }
     .tx-photo--full + .tx-copy .tx-note span { flex: none; margin: 0; transform: none; }
     .tx-photo--full + .tx-copy .tx-note p { font-size: 16px; white-space: nowrap; }
-    .tx-photo--full img { filter: brightness(.8) saturate(.9); }
-    .tx-photo--full + .tx-copy h3 { text-shadow: 0 2px 18px rgba(11, 16, 38, .6); }
-    .tx-photo--full + .tx-copy .tx-desc { color: rgba(255, 255, 255, .9); text-shadow: 0 1px 10px rgba(11, 16, 38, .7); }
-    .tx-photo--full + .tx-copy .tx-points li, .tx-photo--full + .tx-copy .tx-with { text-shadow: 0 1px 8px rgba(11, 16, 38, .7); }
-    .tx-photo--full + .tx-copy .tx-with { color: rgba(255, 255, 255, .8); }
+    .tx-photo--full img { filter: brightness(.82); }
+    /* same light shading as phones: the photo stays visible, the text has its own soft shadow */
+    .tx-photo.tx-photo--full::after { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .12) 35%, rgba(0, 0, 0, .45) 100%); }
+    .tx-photo--full + .tx-copy h3 { text-shadow: 0 2px 12px rgba(0, 0, 0, .75); }
+    .tx-photo--full + .tx-copy .tx-desc { color: rgba(255, 255, 255, .95); text-shadow: 0 1px 3px rgba(0, 0, 0, .7), 0 1px 10px rgba(0, 0, 0, .8); }
+    .tx-photo--full + .tx-copy .tx-points li { text-shadow: 0 1px 3px rgba(0, 0, 0, .7), 0 1px 8px rgba(0, 0, 0, .8); }
 }
 
 .tx-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 16, 38, .55), transparent 45%); }
 
 .tx-copy { display: flex; flex-direction: column; align-items: flex-start; width: 62%; padding: 30px 36px 32px; }
-
-.tx-count { margin-bottom: 14px; font: 800 13px/1 var(--ff-head); letter-spacing: .16em; color: var(--gold); }
-
-.tx-count i { font-style: normal; color: rgba(255, 255, 255, .4); }
 
 /* the old way: a paper note */
 .tx-note { position: relative; max-width: 360px; padding: 16px 20px 16px; border-radius: 6px; transform: rotate(-1.6deg); color: #4A433C;
@@ -827,11 +821,13 @@
 
 .tx-link::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(255, 106, 0, .25); }
 
-.tx-with { font-size: 11.5px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+/* solid orange tag, the counterpart of the paper "Before" tag */
+.tx-with { padding: 8px 14px; border-radius: 8px; font-size: 13px; line-height: 1; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #17120F;
+    background: linear-gradient(100deg, #FF8A1F, var(--gold)); box-shadow: 0 10px 24px -10px rgba(255, 106, 0, .8); }
 
-.tx-with b { color: var(--orange); }
+.tx-with b { font-weight: 900; }
 
-.tx-copy h3 { margin: 8px 0 12px; font-family: var(--ff-head); font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; letter-spacing: -.02em; }
+.tx-copy h3 { margin: 14px 0 12px; font-family: var(--ff-head); font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; letter-spacing: -.02em; }
 
 .tx-desc { max-width: 460px; margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .74); }
 
@@ -863,10 +859,10 @@
     .tx-tab { flex: none; width: auto; gap: 8px; padding: 10px 16px 12px 10px; border-radius: 999px; scroll-snap-align: center;
         background: #fff; border-color: rgba(11, 16, 38, .08); box-shadow: 0 6px 16px -12px rgba(11, 16, 38, .5); }
     .tx-tab.is-on { transform: none; background: #0B1026; border-color: #0B1026; }
-    .tx-n, .tx-tab-txt { display: none; }
-    .tx-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 106, 0, .1); color: var(--orange); transition: background .35s, color .35s; }
-    .tx-ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .tx-tab.is-on .tx-ico { background: linear-gradient(135deg, var(--orange), var(--gold)); color: #fff; }
+    .tx-tab-txt { display: none; }
+    .tx-ico { width: 30px; height: 30px; border-radius: 50%; }
+    .tx-ico svg { width: 16px; height: 16px; }
+    .tx-tab.is-on .tx-ico { box-shadow: none; }
     .tx-short { display: block; font-size: 14px; font-weight: 700; color: #3E3750; white-space: nowrap; transition: color .35s; }
     .tx-tab.is-on .tx-short { color: #fff; }
     .tx-bar { left: 18px; right: 18px; bottom: 4px; height: 2px; background: rgba(255, 255, 255, .15); }
@@ -891,12 +887,12 @@
     .tx-photo--full::after { display: none; }
     /* phones: tighter spacing so the whole card fits on one screen */
     .tx-copy { width: 100%; margin-top: -44px; padding: 0 18px 22px; }
-    .tx-count { margin-bottom: 10px; }
     .tx-note { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; max-width: none; padding: 8px 12px 8px 8px; border-radius: 8px; transform: none; }
     .tx-note span { flex: none; margin: 0; transform: none; }
     .tx-note p { font-size: 14.5px; }
     .tx-link { height: 14px; margin: 6px 0 6px 18px; }
-    .tx-copy h3 { margin: 6px 0 8px; font-size: 23px; }
+    .tx-with { padding: 7px 12px; font-size: 12px; }
+    .tx-copy h3 { margin: 10px 0 8px; font-size: 23px; }
     .tx-desc { margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
     .tx-points { gap: 7px; }
     .tx-points li { font-size: 13.5px; }
@@ -905,17 +901,6 @@
 @media (prefers-reduced-motion: reduce) {
     .tx-panel, .tx-copy > *, .tx-photo img, .tx-note s, .tx-tab { transition: none; }
     .tx.is-playing .tx-tab.is-on .tx-bar::after { animation: none; }
-}
-
-/* Phone: CTA card buttons side by side */
-@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
-    .gx-cta div { flex-wrap: nowrap; gap: 8px; }
-    .gx-cta .gx-btn { flex: 1 1 0; min-width: 0; justify-content: center; padding: 12px 10px; font-size: 13.5px; gap: 6px; white-space: nowrap; }
-    .gx-cta .gx-btn svg { width: 16px; height: 16px; flex: none; }
-}
-
-@media (max-width: 340px) {
-    .gx-cta .gx-btn { font-size: 12.5px; padding: 11px 8px; }
 }
 
 /* Phones and upright tablets: the photo fills the whole card (same size as before)
@@ -927,7 +912,7 @@
     .tx-photo::after, .tx-photo--full::after { display: block; content: ''; position: absolute; inset: 0;
         background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .12) 35%, rgba(0, 0, 0, .45) 100%); }
     .tx-copy { margin-top: 0; padding-top: 170px; }
-    .tx-copy h3, .tx-count, .tx-with { text-shadow: 0 2px 12px rgba(0, 0, 0, .75); }
+    .tx-copy h3 { text-shadow: 0 2px 12px rgba(0, 0, 0, .75); }
     .tx-desc { color: rgba(255, 255, 255, .92); text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
     .tx-points li { text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
 }
@@ -937,4 +922,22 @@
 /* phones only: a little taller so the face in the photo shows above the text */
 @media (max-width: 700px) {
     .tx-copy { padding-top: 215px; }
+}
+
+/* Phones: the whole section fits one screen (under the 71px header). The card keeps its
+   full size; only the space around it and the intro text are reduced. */
+.gx-sub .d-short { display: none; }
+@media (orientation: portrait) and (max-width: 640px) {
+    .gx { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 71px); padding: 10px 0 6px; }
+    .gx-wrap { width: 100%; }
+    .gx-head { margin-bottom: 8px; }
+    .gx-label { padding: 5px 13px; font-size: 10.5px; line-height: 1.5; }
+    .gx-title { margin: 6px 0 4px; font-size: min(32px, calc((100vw - 36px) * .084)); }   /* always two lines */
+    .gx-sub { font-size: 14px; line-height: 1.4; text-wrap: balance; }
+    .gx-sub .d-full { display: none; }
+    .gx-sub .d-short { display: inline; }
+    .tx { gap: 6px; margin-top: 0; }
+    .tx-rail { padding-top: 2px; padding-bottom: 6px; }
+    .tx-tab { padding: 7px 14px 9px 8px; }
+    .gx-note { margin-top: 3px; font-size: 11px; line-height: 1.4; }
 }

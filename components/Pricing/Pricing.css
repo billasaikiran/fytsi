@@ -300,3 +300,24 @@
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
     .pr-ask--compare, .pr-compare { grid-column: 1 / -1; }
 }
+
+/* Phones: the area under the plan card is compact. The three info boxes become
+   slim rows of one card (tap still opens the description), with smaller buttons */
+@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
+    .pr-ask { padding: 12px 20px; font-size: 13.5px; }
+    .pr-ask--compare { margin-top: -8px; }
+    .pr-three .pr-side { gap: 0; margin-top: -14px; }
+    .pr-side .pr-ask { margin-top: 14px; }
+    .pr-side .pr-faq { margin-top: 14px; }
+    .pr-info { gap: 12px; min-height: 46px; padding: 8px 40px 8px 12px; border-radius: 0; border-width: 0 1px 1px; box-shadow: none; }
+    .pr-info:hover { border-color: rgba(20, 17, 15, .08); box-shadow: none; }
+    .pr-info:first-child { border-top-width: 1px; border-radius: 16px 16px 0 0; }
+    .pr-info:nth-child(3) { border-radius: 0 0 16px 16px; }
+    .pr-info-ico { flex-basis: 28px; height: 28px; border-radius: 9px; }
+    .pr-info-ico svg { width: 15px; height: 15px; }
+    .pr-info h4 { font-size: 14px; }
+    .pr-info.is-open h4 { line-height: 28px; }
+    .pr-info.is-open p { margin: 0 0 4px; }
+    .pr-info::after { width: 7px; height: 7px; margin-top: -6px; }
+    .pr-info.is-open::after { top: 21px; }
+}

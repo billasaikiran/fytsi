@@ -132,12 +132,13 @@ export default function Download() {
                                     {' '}
                                     <span className="ap-feed-item" style={{ "--c": "#F59E0B" }}>Payment recorded</span>
                                 </div>
-                                <a className="ap-install" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I%27d%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                                {/* part of the app picture: animation only, not a link */}
+                                <span className="ap-install" aria-hidden="true">
                                     <svg aria-hidden="true">
                                         <use href="#ic-wa" />
                                     </svg>
                                     BOOK YOUR FREE DEMO
-                                </a>
+                                </span>
                             </div>
                         </div>
                         <div className="ap-float f1" style={{ "--c": "#FF6A00", "--i": "0" }}>

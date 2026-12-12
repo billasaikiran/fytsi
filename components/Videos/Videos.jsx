@@ -49,7 +49,9 @@ export default function Videos() {
                             </div>
                         </div>
                         {/* Playlist (built by script.js from APP_VIDEOS) */}
-                        <ol className="vg-list" id="vgList" aria-label="FYTSI videos" />
+                        <div className="vg-listbox">
+                            <ol className="vg-list" id="vgList" aria-label="FYTSI videos" />
+                        </div>
                     </div>
                 </div>
             </section>
@@ -133,6 +135,16 @@ export function initVideoGallery() {
     }).join('');
     const items = [...list.querySelectorAll('.vg-item')];
 
+    // Phones: the list is a scroll box showing three videos and the edge of the next one
+    // (see Videos.css). The edge fades out on whichever side has more to scroll to.
+    const markEdges = () => {
+        list.classList.toggle('more-up', list.scrollTop > 4);
+        list.classList.toggle('more-down', list.scrollTop + list.clientHeight < list.scrollHeight - 4);
+    };
+    list.addEventListener('scroll', markEdges, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(markEdges).observe(list);
+    markEdges();
+
     // Show each video's length on its card; preview it on mouse hover.
     // The preview frame is also copied as the big player's cover image.
     items.forEach((item, k) => {
@@ -160,6 +172,9 @@ export function initVideoGallery() {
         const v = APP_VIDEOS[i];
         const first = current === -1;
         current = i;
+        // keep the chosen card in view inside the scroll box
+        const card = items[i].parentElement;
+        if (card.offsetTop < list.scrollTop || card.offsetTop + card.offsetHeight > list.scrollTop + list.clientHeight + 2) list.scrollTop = card.offsetTop;
 
         items.forEach((it, k) => {
             it.classList.toggle('is-active', k === i);
@@ -210,7 +225,16 @@ export function initVideoGallery() {
 
     items.forEach(item => item.addEventListener('click', () => {
         show(+item.dataset.i, true);
-        if (window.matchMedia('(max-width: 959px), (orientation: portrait) and (max-width: 1024px)').matches) winScroll(document.getElementById('vgPlayer'), 'start');
+        // phones: line up the top of the section; tablets: the player
+        if (window.matchMedia('(orientation: portrait) and (max-width: 640px)').matches) {
+            const head = document.getElementById('mainHeader')?.offsetHeight || 0;
+            const from = window.scrollY;
+            const line = behavior => window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - head, behavior });
+            line(REDUCED ? 'instant' : 'smooth');
+            // the browser can drop a smooth scroll while the YouTube player loads: if the page has not moved, jump
+            setTimeout(() => { if (window.scrollY === from) line('instant'); }, 500);
+        }
+        else if (window.matchMedia('(max-width: 959px), (orientation: portrait) and (max-width: 1024px)').matches) winScroll(document.getElementById('vgPlayer'), 'start');
     }));
     playBtn.addEventListener('click', () => {
         if (APP_VIDEOS[current].youtube) { show(current, true); return; }
