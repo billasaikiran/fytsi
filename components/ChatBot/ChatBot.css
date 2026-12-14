@@ -1,7 +1,7 @@
 /* CHATBOT (prefix cb-). Loaded on the home page only, after Extras.css. */
 
 /* ---------- Chat button ----------
-   Larger screens: sits above the WhatsApp button, and "back to top" moves up one place. */
+   Sits above the WhatsApp button, and "back to top" moves up one place. */
 .cb-btn { position: fixed; right: 22px; bottom: 90px; z-index: 150; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: linear-gradient(135deg, #FF8A1A, #E11D48); color: #fff; cursor: pointer; box-shadow: 0 14px 30px -6px rgba(225, 29, 72, .5); transition: transform .3s var(--ease-spring), bottom .3s; }
 .cb-btn:hover { transform: translateY(-4px) scale(1.06); }
 .go-top { bottom: 160px; }
@@ -11,17 +11,6 @@ body.lc-on .go-top { bottom: 236px; }
 @media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     body.has-bar .cb-btn { bottom: 160px; }
     body.has-bar .go-top { bottom: 230px; }
-}
-
-/* Phones: one button only. It takes the WhatsApp button's place; WhatsApp is inside the chat. */
-@media (max-width: 640px) {
-    .whatsapp-float { display: none; }
-    .cb-btn { bottom: 22px; }
-    .go-top { bottom: 92px; }
-    body.has-bar .cb-btn { bottom: 92px; }
-    body.has-bar .go-top { bottom: 162px; }
-    body.lc-on .cb-btn { bottom: 98px; }
-    body.lc-on .go-top { bottom: 168px; }
 }
 
 /* ---------- Robot and icons ---------- */
@@ -112,4 +101,36 @@ body.cb-open :is(.cb-btn, .whatsapp-float, .go-top, .get-bar) { visibility: hidd
 @media (prefers-reduced-motion: reduce) {
     .cb, .cb-turn, .cb-bot-face circle { animation: none; }
     .cb-btn { transition: none; }
+}
+
+/* ---------- Phones: calm, flat colours ----------
+   One warm accent on soft neutrals, no gradients or coloured glows. */
+@media (max-width: 640px) {
+    .cb-btn, .whatsapp-float { width: 52px; height: 52px; right: 18px; box-shadow: 0 6px 16px rgba(0, 0, 0, .28); }
+    .cb-btn { bottom: 86px; background: #C75B2A; }
+    .whatsapp-float { background: #23A455; }
+    .whatsapp-float::before { display: none; }
+    .go-top { right: 22px; bottom: 150px; }
+
+    .cb { background: #FAF8F5; box-shadow: 0 18px 44px -12px rgba(0, 0, 0, .45); }
+    .cb-head { background: #24201D; }
+    .cb-face { background: #C75B2A; }
+    .cb-bot-face { fill: #A8481E; }
+    .cb-bot-face path { stroke: #A8481E; }
+
+    .cb-menu > *, .cb-msg { border-color: #ECE6DF; }
+    .cb-menu > *:hover { border-color: #D9C9BC; box-shadow: none; }
+    .cb-menu span { background: #F6EEE7; color: #A8481E; }
+    .cb-menu a span { background: #EAF4ED; color: #1B7A40; }
+
+    .cb-me { background: #F1E2D7; color: #3A2418; }
+    .cb-link, .cb-link:hover { background: #A8481E; }
+    .cb-asks button { border-color: #E3D5C9; color: #7A3A1C; }
+    .cb-asks button:hover { background: #F6EEE7; }
+    .cb-asks .cb-all { border-color: transparent; background: #EFEAE4; color: #3F3833; }
+
+    .cb-field { border-color: #DDD5CC; }
+    .cb-field:focus-within { border-color: #C08A6C; box-shadow: 0 0 0 3px rgba(168, 72, 30, .1); }
+    .cb-field button { background: #A8481E; }
+    .cb-field button:disabled { background: #EFEAE4; }
 }

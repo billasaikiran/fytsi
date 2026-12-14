@@ -9,7 +9,7 @@
      k     when to use it: each string is a set of word groups from words.js that must ALL be in the
            visitor's message ("price yearly" = a price word and a yearly word). The fullest match wins.
      a     answer lines: plain text, { b, t } (bold name, then text) or { b, t, s } (price row)
-     link  optional button { text, href }
+     link  optional button { text, href }; DEMO opens the demo details form
      topic entries with the same topic are suggested together
      icon, color   only for the entries on the start screen
 
@@ -35,7 +35,8 @@ const PRICING = { text: 'See the plans', href: '#pricing' };
 const SECURITY = { text: 'Read about security', href: '/security' };
 const PRIVACY = { text: 'Read the privacy policy', href: '/privacy-policy' };
 const TERMS = { text: 'Read the terms', href: '/terms' };
-const DEMO = { text: 'Book a free demo', href: waLink("Hi FYTSI! I'd like to book a free demo for my gym.") };
+/* form: opens the demo details form (the popup in Extras.jsx) instead of WhatsApp */
+const DEMO = { text: 'Book a free demo', form: true, href: waLink("Hi FYTSI! I'd like to book a free demo for my gym.") };
 export const TEAM_LINK = { text: 'Talk to our team', href: waLink('Hi FYTSI! I have a question about your gym software.') };
 
 const planAnswer = (p, i) => ({

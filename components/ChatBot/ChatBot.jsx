@@ -6,7 +6,7 @@
    ./answers.js  the questions and answers (edit these)
    ./words.js    the words it understands, and how a message is matched to an answer
    When it is not sure, it offers the closest questions and a WhatsApp button.
-   Phones: the chat button takes the place of the floating WhatsApp button (WhatsApp is in the chat).
+   The floating WhatsApp button stays below the chat button on every screen size.
    Styles: ./ChatBot.css
    ========================================================================== */
 import { useEffect, useRef, useState } from 'react';
@@ -126,7 +126,8 @@ export default function ChatBot() {
                     )}
                     <div aria-live="polite">
                         {turns.map(({ text: said, entry: { a, link } }, n) => {
-                            const props = link?.href.startsWith('https://wa.me') ? wa : link?.href.startsWith('#') ? { onClick: close } : {};
+                            // demo links have no data-wa-direct, so Extras.jsx opens the details form; the chat closes behind it
+                            const props = link?.form || link?.href.startsWith('#') ? { onClick: close } : link?.href.startsWith('https://wa.me') ? wa : {};
                             return (
                                 <div className="cb-turn" key={n} ref={n === turns.length - 1 ? last : null}>
                                     <p className="cb-me">{said}</p>
