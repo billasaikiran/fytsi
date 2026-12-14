@@ -6,7 +6,7 @@
    ========================================================================== */
 import { useEffect } from 'react';
 import { safely } from '@/lib/base';
-import { FINE_POINTER, REDUCED, liveWhenVisible, makeRail, onceVisible, tiltCards, winScroll } from '@/lib/base';
+import { FINE_POINTER, REDUCED, liveWhenVisible, makeRail, tiltCards, winScroll } from '@/lib/base';
 
 export default function Why() {
     useEffect(start, []);
@@ -529,44 +529,6 @@ export default function Why() {
                             <path d="m6 9 6 6 6-6" />
                         </svg>
                     </button>
-                    <div className="fx-cta" id="fxCta">
-                        <span className="fx-invite">You’re invited</span>
-                        <h3>Get Your Gym Started with FYTSI <em>in Three Simple Steps.</em></h3>
-                        <ol className="fx-steps">
-                            <li>
-                                <i>1</i>
-                                <b>
-                                    <a className="fx-step-go" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Book your free demo</a>
-                                </b>
-                                <span>Tell us about your gym and see how FYTSI fits your daily operations.</span>
-                            </li>
-                            <li>
-                                <i>2</i>
-                                <b>Set up your gym</b>
-                                <span>Our team guides you through your gym profile, membership plans and team access.</span>
-                            </li>
-                            <li>
-                                <i>3</i>
-                                <b>Bring your team on board</b>
-                                <span>Start using the features included in your plan, including QR-based check-in where enabled.</span>
-                            </li>
-                        </ol>
-                        <div className="fx-steps-btns">
-                            <a className="btn-primary" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                                LET'S SET UP YOUR GYM{' '}
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M5 12h14M13 6l6 6-6 6" />
-                                </svg>
-                            </a>
-                            {' '}
-                            <button className="fx-steps-link" data-scroll-to="pricing" type="button">
-                                See plans &amp; pricing{' '}
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M12 5v14M6 13l6 6 6-6" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
                 </div>
             </section>
         </>
@@ -578,16 +540,7 @@ let started = false;
 export function start() {
     if (started) return;
     started = true;
-    safely(setupWhy);
     safely(initWhySection);
-}
-
-function setupWhy() {
-    /* Three-step block: play its animation when it scrolls into view */
-    (function () {
-        const box = document.getElementById('fxCta');
-        if (box) onceVisible(box, el => el.classList.add('is-live'), 0.35);
-    })();
 }
 
 export function initWhySection() {
@@ -597,7 +550,7 @@ export function initWhySection() {
     // Cards are visible right away and the row moves on its own;
     // visitors can drag it, swipe it, use the scrollbar or the arrow buttons.
     makeRail(document.getElementById('fxRail'), { speed: 96 });
-    /* phones: 4 cards in a 2x2 grid, the arrow button shows the other 6 */
+    /* phones: 4 cards in a 2x2 grid, the arrow button shows the rest */
     const fxRailEl = document.getElementById('fxRail'), fxMore = document.getElementById('fxMore');
     fxMore?.addEventListener('click', () => {
         const on = fxRailEl.classList.toggle('fx-open');
@@ -618,20 +571,21 @@ export function initWhySection() {
         if (!on) document.getElementById('why')?.querySelector('.fx-head')?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
     });
 
-    /* phones: swap to the next 2 cards every 2 seconds while the section is on screen */
+    /* phones: swap to the next 4 cards (2x2) every 2 seconds while the section is on screen */
     const real = [...grid.querySelectorAll('.fx-card:not([aria-hidden="true"])')];
     const phone = window.matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 1024px)');
-    let pair = 0, onScreen = false;
-    const showPair = () => real.forEach((c, i) => c.classList.toggle('fx-pick', Math.floor(i / 2) === pair));
-    showPair();
+    const PER_PAGE = 4;
+    let page = 0, onScreen = false;
+    const showPage = () => real.forEach((c, i) => c.classList.toggle('fx-pick', Math.floor(i / PER_PAGE) === page));
+    showPage();
     fxRailEl?.classList.add('fx-auto');
     if (fxRailEl && 'IntersectionObserver' in window) {
         new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: 0.3 }).observe(fxRailEl);
     }
     if (!REDUCED) setInterval(() => {
         if (!phone.matches || !onScreen || document.hidden || fxRailEl.classList.contains('fx-open')) return;
-        pair = (pair + 1) % Math.ceil(real.length / 2);
-        showPair();
+        page = (page + 1) % Math.ceil(real.length / PER_PAGE);
+        showPage();
     }, 2000);
 
     const cards = [...grid.querySelectorAll('.fx-card')];
@@ -642,7 +596,6 @@ export function initWhySection() {
     gsap.registerPlugin(ScrollTrigger);
 
     gsap.from('.fx-head > *', { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.fx-head', start: 'top 88%', once: true } });
-    gsap.from('#fxCta', { y: 50, opacity: 0, scale: 0.95, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '#fxCta', start: 'top 94%', once: true } });
     gsap.utils.toArray('#why .why-orb').forEach((orb, i) => {
         gsap.to(orb, { y: (i % 2 ? -1 : 1) * 120, ease: 'none', scrollTrigger: { trigger: '#why', start: 'top bottom', end: 'bottom top', scrub: 1 } });
     });

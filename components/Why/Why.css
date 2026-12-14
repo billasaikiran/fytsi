@@ -27,22 +27,6 @@
 
 @keyframes fxNudge { 50% { transform: translateY(4px); } }
 
-@keyframes fxRun { 0% { left: calc(50% + 34px); opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(150% - 42px); opacity: 0; } }
-
-@keyframes fxPop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
-
-@keyframes fxUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-
-@keyframes fxRing { 0% { opacity: .9; transform: scale(.85); } 70%, 100% { opacity: 0; transform: scale(1.5); } }
-
-@keyframes fxSide { 50% { transform: translateX(5px); } }
-
-@keyframes fxDown { 50% { transform: translateY(4px); } }
-
-@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
-    @keyframes fxRunV { 0% { top: 46px; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: calc(100% + 16px); opacity: 0; } }
-}
-
 @keyframes fxAllFlow { to { background-position: 0 0, 300% 0; } }
 
 @keyframes fxAllGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); } 50% { box-shadow: 0 8px 26px -8px rgba(255, 106, 0, .7); } }
@@ -204,28 +188,14 @@
 .fx-card:hover .fx-spin { animation-duration: 9s; }
 
 /* Call-to-action box under the cards */
-.fx-cta { position: relative; max-width: 860px; margin: 64px auto 0; padding: 38px 30px 40px; text-align: center; border-radius: 30px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .16); background: linear-gradient(135deg, rgba(255, 122, 26, .16), rgba(167, 139, 250, .10) 50%, rgba(56, 189, 248, .10)), rgba(255, 255, 255, .03); backdrop-filter: blur(14px); }
-
-.fx-cta::before { content: ''; position: absolute; inset: -60% -10% auto; height: 120%; background: radial-gradient(closest-side, rgba(255, 154, 61, .28), transparent); pointer-events: none; }
-
-.fx-cta h3 { position: relative; font-family: var(--ff-display); font-weight: 400; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.15; color: #fff; margin-bottom: 8px; }
-
-.fx-cta p { position: relative; font-size: 14.5px; font-weight: 400; color: rgba(255, 255, 255, .75); margin-bottom: 24px; }
-
-.fx-cta-btn { position: relative; padding: 18px 40px; font-size: 13.5px; background: var(--accent1); animation: none; box-shadow: 0 16px 32px -12px rgba(255, 106, 0, .7); }
 
 /* solid Fytsi orange, like the hero button */
-.fx-cta-btn:hover { background: #FF7A1A; }
 
 #why .label.light { color: var(--accent2); }
-
-.fx-cta-btn::before { content: ''; position: absolute; inset: -5px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .6); animation: ring 2.4s ease-out infinite; pointer-events: none; }
 
 @media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .fx-head { margin-bottom: 36px; }
     .fx-art { padding: 16px 28px 0; }
-    .fx-cta { margin-top: 44px; padding: 30px 20px 32px; }
-    .fx-cta-btn { padding: 16px 28px; }
 }
 
 @media (hover: none) {
@@ -306,14 +276,9 @@
 
 .fx-rail .rail-track { padding: 16px 4vw 20px; }
 
-.fx-cta { margin-top: 28px; padding: 30px 28px 32px; }
-
-.fx-cta p { margin-bottom: 18px; }
-
 @media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .why { padding-top: 28px; padding-bottom: 28px; }
     .fx-head { margin-bottom: 18px; }
-    .fx-cta { margin-top: 18px; padding: 24px 18px 26px; }
     .fx-rail .rail-track { padding-top: 12px; padding-bottom: 16px; }
     .fx-rail.is-snap .rail-track { padding: 12px 9vw 16px; }
 }
@@ -372,107 +337,10 @@
     .fx-more { animation: none; }
 }
 
-/* Features on phones: show 2 cards that change every 2 seconds (script.js); the arrow reveals all */
+/* Features on phones: show 4 cards (2x2) that change every 2 seconds (script.js); the arrow reveals all */
 @media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
-    .fx-rail:not(.fx-open) .fx-grid > .fx-card:nth-child(n+3) { display: none; }
     .fx-rail.fx-auto:not(.fx-open) .fx-grid > .fx-card:nth-child(n) { display: none; }
-    .fx-rail.fx-auto:not(.fx-open) .fx-grid > .fx-card.fx-pick { display: block; animation: fxIn .6s var(--ease-out-expo) both; }
-}
-
-/* Features: three-step block (replaces the old "Ready to transform" box) */
-#why .fx-cta { max-width: 980px; margin-left: auto; margin-right: auto; padding: 8px 0 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; }
-
-#why .fx-cta::before, #why .fx-cta::after { display: none; }
-
-#why .fx-cta h3 { margin: 0 0 26px; font-family: Inter, sans-serif; font-size: clamp(22px, 2.6vw, 34px); font-weight: 800; letter-spacing: -.02em; color: #fff; }
-
-.fx-steps { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 28px; padding: 0; list-style: none; }
-
-.fx-steps li { position: relative; padding: 0 22px; }
-
-.fx-steps li:not(:last-child)::after { content: ''; position: absolute; top: 21px; left: calc(50% + 34px); width: calc(100% - 68px); height: 1px; background: rgba(255, 255, 255, .22); }
-
-.fx-steps i { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 50%; background: #FF6A00; color: #fff; font-style: normal; font-weight: 800; font-size: 17px; }
-
-.fx-steps b { display: block; margin-bottom: 6px; font-size: 17px; color: #fff; }
-
-.fx-steps span { display: block; font-size: 14px; line-height: 1.55; color: rgba(255, 255, 255, .65); }
-
-.fx-steps-btns { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; }
-
-.fx-steps-link { border: 0; background: none; color: #fff; font: 700 14px/1 Inter, sans-serif; cursor: pointer; }
-
-.fx-steps-link:hover { color: #FF8A3D; }
-
-@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
-    #why .fx-cta h3 { margin-bottom: 18px; }
-    .fx-steps { grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; text-align: left; }
-    .fx-steps li { display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; padding: 0 6px; }
-    .fx-steps li::after { display: none; }
-    .fx-steps i { grid-row: span 2; width: 36px; height: 36px; margin: 0; font-size: 14px; }
-    .fx-steps b { margin-bottom: 2px; font-size: 15px; }
-    .fx-steps span { font-size: 13px; }
-    .fx-steps-btns { flex-direction: column; gap: 14px; }
-}
-
-#why .fx-steps-btns .btn-primary { background: #FF6A00; color: #fff; box-shadow: none; }
-
-/* Three steps: colours and motion */
-.fx-steps li:nth-child(1) { --c: #FF6A00; --n: #8B5CF6; --d: .2s; }
-
-.fx-steps li:nth-child(2) { --c: #8B5CF6; --n: #14B8A6; --d: .9s; }
-
-.fx-steps li:nth-child(3) { --c: #14B8A6; --d: 1.6s; }
-
-.fx-invite { display: inline-block; margin-bottom: 12px; padding: 7px 16px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #FFB37A; }
-
-#why .fx-cta h3 em { font-style: normal; background: linear-gradient(90deg, #FF8A3D, #B794FF, #3FDCC5, #FF8A3D); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: fxHue 6s linear infinite; }
-
-.fx-steps i { position: relative; background: var(--c); box-shadow: 0 0 26px -4px var(--c); }
-
-.fx-steps i::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; }
-
-.fx-steps li:not(:last-child)::after { height: 2px; background: linear-gradient(90deg, var(--c), var(--n)); transform: scaleX(0); transform-origin: left; transition: transform .7s ease calc(var(--d) + .25s); }
-
-.fx-steps li:not(:last-child)::before { content: ''; position: absolute; z-index: 1; top: 18px; left: calc(50% + 34px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px var(--n); opacity: 0; }
-
-.fx-cta.is-live .fx-steps li::after { transform: scaleX(1); }
-
-.fx-cta.is-live .fx-steps li::before { animation: fxRun 2.4s ease-in-out calc(var(--d) + 1s) infinite; }
-
-.fx-cta .fx-steps li i, .fx-cta .fx-steps li b, .fx-cta .fx-steps li span { opacity: 0; }
-
-.fx-cta.is-live .fx-steps li i { animation: fxPop .6s cubic-bezier(.3, 1.6, .5, 1) var(--d) forwards; }
-
-.fx-cta.is-live .fx-steps li i::after { animation: fxRing 2.4s ease-out calc(var(--d) + .6s) infinite; }
-
-.fx-cta.is-live .fx-steps li b, .fx-cta.is-live .fx-steps li span { animation: fxUp .6s ease calc(var(--d) + .15s) forwards; }
-
-#why .fx-steps-btns .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(90deg, #FF6A00, #F43F5E, #FF6A00); background-size: 200% 100%; animation: fxHue 4s linear infinite; }
-
-.fx-steps-link { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; }
-
-.fx-steps-btns svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-
-.fx-steps-btns .btn-primary svg { animation: fxSide 1.2s ease-in-out infinite; }
-
-.fx-steps-link svg { animation: fxDown 1.2s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-    #why .fx-cta *, #why .fx-cta *::before, #why .fx-cta *::after { animation: none !important; transition: none !important; }
-    #why .fx-cta .fx-steps li i, #why .fx-cta .fx-steps li b, #why .fx-cta .fx-steps li span { opacity: 1; }
-}
-
-/* Phones: three steps joined by an animated vertical line; buttons side by side */
-@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
-    .fx-steps { gap: 30px; }
-    .fx-steps li:not(:last-child)::after { display: block; top: 46px; bottom: -26px; left: 23px; width: 2px; height: auto; background: linear-gradient(180deg, var(--c), var(--n)); transform: scaleY(0); transform-origin: top; }
-    .fx-cta.is-live .fx-steps li:not(:last-child)::after { transform: scaleY(1); }
-    .fx-steps li:not(:last-child)::before { top: 46px; left: 20px; }
-    .fx-cta.is-live .fx-steps li:not(:last-child)::before { animation-name: fxRunV; }
-    .fx-steps-btns { flex-direction: row; flex-wrap: nowrap; justify-content: center; gap: 10px; }
-    #why .fx-steps-btns .btn-primary, .fx-steps-link { flex: 0 1 auto; justify-content: center; gap: 6px; padding: 13px 14px; font-size: 12px; letter-spacing: .02em; white-space: nowrap; }
-    .fx-steps-btns svg { width: 14px; height: 14px; }
+    .fx-rail.fx-auto:not(.fx-open) .fx-grid > .fx-card.fx-pick { display: block; animation: fxIn .6s var(--ease-out-expo) both; animation-delay: 0s !important; }   /* no stagger: the grid must not flash empty on a swap */
 }
 
 /* ---------- Features (desktop): "View all features" opens all cards in 2 rows, "Close" goes back ---------- */
@@ -524,43 +392,24 @@
     .fx-all, .fx-all::before { animation: none; }
 }
 
-/* Tighter spacing around "Go live in three simple steps" (desktop + phone) */
 .fx-all-row { margin-bottom: 0; }
 
-#why .fx-cta { margin-top: 10px; }
 
-#why { padding-bottom: 14px; }
-
-
-/* step 1 is a link: tapping anywhere on it opens the demo booking */
-.fx-step-go { color: inherit; text-decoration: none; }
-.fx-step-go::after { content: ''; position: absolute; z-index: 2; inset: -6px 0; }
-.fx-step-go:hover { color: #FF8A3D; }
-
-/* ---------- Phones: heading, two cards and the three steps fit one screen ---------- */
+/* ---------- Phones: heading and four cards fit one screen ---------- */
 @media (orientation: portrait) and (max-width: 640px) {
-    .why { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 71px); padding-top: 14px; padding-bottom: 14px; }
-    .why .wrap { width: 100%; }
+    .why { padding-top: 18px; padding-bottom: 16px; }
     .fx-head { margin-bottom: 4px; }
     .fx-head .label { margin-bottom: 6px; }
     .fx-title { margin-bottom: 6px; font-size: min(28px, 6.6vw); line-height: 1.12; }
     .fx-sub { font-size: 14px; line-height: 1.45; text-wrap: balance; }
     .fx-more { width: 36px; height: 36px; margin-top: 8px; }
-    /* steps: names only, one centred button below */
-    #why .fx-cta { margin-top: 10px; padding-top: 0; overflow: visible; border-radius: 0; }
-    .fx-invite, .fx-steps span, .fx-steps-link { display: none; }
-    #why .fx-cta h3 { margin-bottom: 11px; font-size: min(21px, 5.2vw); line-height: 1.2; text-wrap: balance; }
-    /* each step is a soft card in its own colour */
-    .fx-steps { gap: 12px; margin-bottom: 16px; }
-    .fx-steps li { grid-template-columns: 34px 1fr auto; align-items: center; column-gap: 14px; min-height: 48px; padding: 6px 16px 6px 8px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 22%, transparent), rgba(255, 255, 255, .035) 70%); }
-    .fx-steps i { grid-row: auto; width: 34px; height: 34px; border-radius: 11px; font-size: 15px; box-shadow: 0 8px 18px -8px var(--c); }
-    .fx-steps b { margin-bottom: 0; font-size: 15px; font-weight: 600; }
-    .fx-steps li::before, .fx-steps li:not(:last-child)::after, .fx-steps i::after { display: none; }
-    .fx-step-go::after { inset: 0; }
 }
 @media (orientation: portrait) and (max-width: 640px) and (max-device-height: 986px) {
     .fx-sub { display: none; }
     .fx-art svg { max-height: 60px; }
-    .fx-rail:not(.fx-open) .rail-track.fx-grid { min-height: 250px; }   /* same height for every pair, so nothing below moves */
-    .fx-steps { gap: 10px; margin-bottom: 14px; }
+    .fx-rail:not(.fx-open) .rail-track.fx-grid { min-height: 494px; }
+}
+/* both rows share one height, so nothing moves when the four cards change */
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
+    .fx-rail:not(.fx-open) .rail-track.fx-grid { grid-auto-rows: 1fr; }
 }
