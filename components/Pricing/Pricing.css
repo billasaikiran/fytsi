@@ -336,7 +336,7 @@
 
     /* plan card */
     #pricing .pr-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center; padding: 14px 16px; border-radius: 20px; box-shadow: none; }
-    #pricing .pr-card::before { inset: -2px; border-radius: 22px; background: conic-gradient(from var(--pr-angle), #FFB020, #FF6A00, #E11D48, #8B5CF6, #00B8F0, #FFB020); animation: prSpin 6s linear infinite; }
+    #pricing .pr-card::before { inset: -2px; border-radius: 22px; }   /* colours as on laptops: only the Pro card has the moving border */
     #pricing .pr-card::after { border-radius: 20px; }
     #pricing .pr-ribbon.d-only { display: block; top: -10px; left: 16px; transform: none; padding: 4px 11px; font-size: 9.5px; letter-spacing: .1em; }
     #pricing .pr-card.is-featured { padding-top: 20px; }   /* clears the ribbon */

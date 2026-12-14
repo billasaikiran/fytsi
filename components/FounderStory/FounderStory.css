@@ -354,22 +354,19 @@
     #story .fs-visual { display: none; }
     #story .fs-wrap { display: block; }
     #story .fs-copy { display: flex; flex-direction: column; align-items: stretch; }
-    #story .fs-label { align-self: flex-start; gap: 10px; padding: 0; border: 0; border-radius: 0; font-size: 11px; background: none; }
-    #story .fs-label i { width: 24px; height: 2px; border-radius: 2px; animation: none; }
+    #story .fs-label { align-self: flex-start; padding: 6px 12px; font-size: 10px; }
     #story .fs-title { margin: 10px 0; font-size: clamp(26px, 7.6vw, 32px); line-height: 1.12; }
-    #story .fs-title em, #story .fs-title em .rv > span { color: #C2410C; background: none; -webkit-text-fill-color: currentColor; animation: none; }
     #story .fs-lead { font-size: 15px; line-height: 1.6; }
     #story .fs-lead .d-full { display: none; }
     #story .fs-lead .d-short, #story .fs-end { display: inline; }
     #story .fs-actions { order: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-top: 18px; }
     #story .fs-sub { order: 2; display: block; margin-top: 24px; padding-bottom: 10px; font-family: var(--ff-head); font-size: 14px; font-weight: 700; color: #6B6570; }
     #story .fs-points { order: 3; gap: 8px; margin: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
-    #story .fs-btn { width: auto; min-height: 48px; padding: 10px 8px; font-size: 13px; font-weight: 700; background: #141114; box-shadow: none; }
-    #story .fs-btn.ghost { background: transparent; border-color: rgba(20, 17, 20, .22); }
+    #story .fs-btn { width: auto; min-height: 48px; padding: 10px 8px; font-size: 13px; font-weight: 700; }
     #story .fs-btn span { display: none; }
     #story .fs-points li { align-items: center; gap: 12px; padding: 10px 12px 10px 10px; border: 1px solid rgba(20, 17, 20, .07); border-radius: 16px; background: #fff; box-shadow: 0 14px 30px -24px rgba(20, 17, 20, .35); }   /* white cards, as on laptops */
     #story .fs-ico { flex: none; width: 38px; height: 38px; border-radius: 10px; }
     #story .fs-ico svg { width: 18px; height: 18px; }
     #story .fs-points b { margin-bottom: 2px; font-size: min(14.5px, 3.5vw); line-height: 1.3; }
-    #story .fs-points li p { display: block; font-size: 13.5px; line-height: 1.5; color: #5F5963; }
+    #story .fs-points li p { display: block; font-size: 13.5px; line-height: 1.5; }
 }

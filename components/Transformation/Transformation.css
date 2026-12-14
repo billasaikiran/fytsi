@@ -941,3 +941,12 @@
     .tx-tab { padding: 7px 14px 9px 8px; }
     .gx-note { margin-top: 3px; font-size: 11px; line-height: 1.4; }
 }
+
+/* Phones: tab colours as on laptops (white active tab with a soft orange border) */
+@media (max-width: 640px) {
+    .tx-tab { background: transparent; border-color: transparent; box-shadow: none; }
+    .tx-tab.is-on { background: #fff; border-color: rgba(255, 106, 0, .22); box-shadow: 0 6px 16px -12px rgba(11, 16, 38, .5); }
+    .tx-tab.is-on .tx-short { color: #0B1026; }
+    .tx-bar { background: rgba(11, 16, 38, .06); }
+    .tx-desc { color: rgba(255, 255, 255, .95); }
+}
