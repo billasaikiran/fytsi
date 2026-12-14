@@ -5,6 +5,22 @@
 
 .ft-glow { position: absolute; z-index: -1; width: 900px; height: 500px; left: 50%; top: -260px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 106, 0, .22), transparent); }
 
+.ft-cta { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 34px 38px; border-radius: 28px; color: #fff; background: linear-gradient(120deg, #FF6A00, #E11D48 60%, #7C1D6F); background-size: 200% 100%; animation: apShift 10s ease-in-out infinite; box-shadow: 0 40px 80px -40px rgba(225, 29, 72, .8); }
+
+.ft-cta::after { content: ''; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%; border: 40px solid rgba(255, 255, 255, .08); pointer-events: none; }
+
+.ft-cta h2 { font-family: var(--ff-head); font-weight: 900; font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -.02em; line-height: 1.15; }
+
+.ft-cta p { margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, .85); }
+
+.ft-cta-btns { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; }
+
+.ft-btn { padding: 14px 24px; border-radius: 999px; font-weight: 800; font-size: 14px; color: #C2410C; background: #fff; box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .5); transition: transform .3s var(--ease-spring); }
+
+.ft-btn.ghost { color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .4); }
+
+.ft-btn:hover { transform: translateY(-3px) scale(1.03); }
+
 .ft-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding: 60px 0 44px; }
 
 /* tablet: brand on top, then Product · Solutions · Get in touch in one row */
@@ -54,7 +70,12 @@
 .ft-top-btn:hover { background: var(--fire); transform: translateY(-4px); }
 
 @media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
+    .ft-cta { padding: 26px 22px; }
     .ft-bottom { justify-content: center; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ft-cta { animation: none !important; }
 }
 
 /* ---------- fixes ---------- */
@@ -126,12 +147,30 @@ footer .brand-lock { width: 170px; }
 
 .ft-soon { white-space: nowrap; }
 
+/* CTA band on phones and upright tablets: everything centred, the two buttons
+   side by side (laptops keep text left, buttons right) */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
+    .ft-cta { flex-direction: column; justify-content: center; text-align: center; }
+    .ft-cta-btns { flex-wrap: nowrap; justify-content: center; }
+    .ft-btn { white-space: nowrap; text-align: center; }
+}
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
+    .ft-cta-btns { width: 100%; max-width: 420px; gap: 8px; }
+    .ft-btn { flex: 1 1 0; min-width: 0; padding: 13px 10px; font-size: 13px; }
+}
+@media (max-width: 360px) {
+    .ft-btn { padding: 12px 6px; font-size: 12px; }
+}
 
 /* ---------- Phones: the whole footer fits one screen (under the 71px header) ---------- */
 @media (orientation: portrait) and (max-width: 640px) {
     .ft { padding-top: 18px; }
     body.has-bar .ft { padding-bottom: 78px; }   /* keeps the copyright above the "Get the app" bar */
+    .ft-cta { gap: 13px; padding: 20px 18px; border-radius: 24px; }
+    .ft-cta p { margin-top: 4px; font-size: 14px; line-height: 1.5; }
     /* one centred button: Book a free demo */
+    .ft-btn.ghost { display: none; }
+    .ft-btn { flex: 0 1 auto; padding: 12px 34px; line-height: 1.5; }
     .ft-top { gap: 18px; padding: 18px 0 14px; }
     /* logo and intro on their own lines; company (left) and email (right) share one line */
     .ft-brand { flex-flow: row wrap; justify-content: center; gap: 10px; }
@@ -147,6 +186,10 @@ footer .brand-lock { width: 170px; }
 /* shorter phones: the same layout, a little tighter */
 @media (orientation: portrait) and (max-width: 640px) and (max-device-height: 986px) {
     .ft { padding-top: 12px; }
+    .ft-cta { gap: 9px; padding: 13px 16px; }
+    .ft-cta h2 { font-size: 20px; }
+    .ft-cta p { margin-top: 1px; font-size: 13px; }
+    .ft-btn { padding-top: 9px; padding-bottom: 9px; }
     .ft-top { gap: 12px 18px; padding: 12px 0 9px; }
     .ft-brand { gap: 7px; }
     .ft-brand p:not(.ft-company) { font-size: 12.5px; line-height: 1.4; }
@@ -164,4 +207,23 @@ footer .brand-lock { width: 170px; }
 }
 @media (orientation: portrait) and (max-width: 400px) and (max-device-height: 906px) {
     .ft { padding-top: 8px; }
+    .ft-cta { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* ---------- Phones only ----------
+   No call-to-action card, and no link to the steps block (hidden on phones in Why.css).
+   Everything lines up on the left edge. */
+@media (max-width: 640px) {
+    #contact .ft-cta, #contact .ft-how { display: none; }
+    #contact .ft-brand { justify-content: flex-start; text-align: left; }
+    #contact .ft-brand .brand { flex: 0 0 100%; justify-content: flex-start; }
+    #contact .ft-brand p { margin-left: 0; margin-right: 0; text-align: left; }
+    /* breathing room between the blocks, the headings and the links */
+    #contact { padding-top: 28px; }
+    #contact .ft-top { gap: 18px; padding: 0 0 24px; }
+    #contact .ft-brand { gap: 16px 10px; margin-bottom: 10px; }
+    #contact .ft-brand p:not(.ft-company) { font-size: 13.5px; line-height: 1.55; }
+    #contact .ft-col { gap: 10px; }
+    #contact .ft-h { margin-bottom: -3px; }   /* 7px to the first link */
+    #contact .ft-bottom { gap: 6px; justify-content: flex-start; padding: 18px 76px 22px 0; text-align: left; text-wrap: pretty; }   /* clear of the WhatsApp button */
 }

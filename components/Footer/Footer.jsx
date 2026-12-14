@@ -18,6 +18,20 @@ export default function Footer() {
             <footer className="ft" id="contact">
                 <div className="ft-glow" aria-hidden="true" />
                 <div className="wrap">
+                    {/* call to action band */}
+                    <div className="ft-cta">
+                        <div>
+                            <h2>FYTSI — Fit Yourself.</h2>
+                            <p>Free demo · Guided onboarding · No obligation</p>
+                        </div>
+                        <div className="ft-cta-btns">
+                            <a className="ft-btn" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                                BOOK A FREE DEMO
+                            </a>
+                            {' '}
+                            <a className="ft-btn ghost" href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">TALK TO OUR TEAM</a>
+                        </div>
+                    </div>
                     <div className="ft-top">
                         <div className="ft-brand">
                             <a className="brand" href="#top" aria-label="FYTSI home">
@@ -51,6 +65,7 @@ export default function Footer() {
                             <span className="ft-h">Explore</span>
                             <a href="#why">Features</a>
                             <a href="#pricing">Pricing</a>
+                            <a className="ft-how" href="#fxCta">How It Works</a>
                             <a href="#story">Our Story</a>
                         </nav>
                         <div className="ft-col">

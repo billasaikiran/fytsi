@@ -43,12 +43,18 @@ export default function Pricing() {
                                     {' '}
                                     <span className="pr-per"><s className="pr-was">₹{inr(p.monthWas)}</s><br />/ month<br /><small>per gym</small></span>
                                 </div>
-                                <span className="pr-save">Save ₹{inr(p.monthWas - p.month)} per month</span>
+                                <span className="pr-save">Save ₹{inr(p.monthWas - p.month)}<span className="pr-save-per"> per month</span></span>
                                 <p className="pr-daily">or <b>₹{inr(p.year)} / year</b> <s>₹{inr(p.yearWas)}</s>, billed upfront.</p>
-                                <ul className="pr-list">
+                                <ul className="pr-list pr-full">
+                                    {i > 0 && <li className="pr-plus">Everything in {PLANS[i - 1].name}, plus</li>}
+                                    {cardFeatures(p.id, i).map(t => <li key={t}>{t}</li>)}
+                                </ul>
+                                {/* phones: three highlights only; the full list is in the comparison table */}
+                                <ul className="pr-list pr-short">
                                     {i > 0 && <li className="pr-plus">Everything in {PLANS[i - 1].name}, plus</li>}
                                     {p.points.map(t => <li key={t}>{t}</li>)}
                                 </ul>
+                                <p className="pr-same">{p.tagline}</p>
                                 <a className="pr-btn" href={`https://wa.me/917794064866?text=${encodeURIComponent(`Hi FYTSI! I'd like to choose the ${p.name} (₹${inr(p.month)}/month) plan for my gym.`)}`} target="_blank" rel="noopener noreferrer">
                                     Choose {p.name}
                                 </a>
@@ -157,6 +163,56 @@ export function start() {
 }
 
 function setupPricing() {
+    const small = window.matchMedia('(max-width: 640px)');   // phones
+
+    /* Pricing on phones: a Basic / Pro / Premium switch shows one plan card at a time */
+    (function () {
+        const grid = document.querySelector('.pr-grid.pr-three');
+        if (!grid) return;
+        const cards = [...grid.querySelectorAll('.pr-card')];
+        const bar = document.createElement('div');
+        bar.className = 'pr-switch';
+        bar.setAttribute('role', 'group');
+        bar.setAttribute('aria-label', 'Choose a plan');
+        bar.innerHTML = PLANS.map(p => `<button type="button">${p.name}</button>`).join('');
+        grid.prepend(bar);
+        const pick = i => {
+            cards.forEach((c, n) => c.classList.toggle('is-picked', n === i));
+            [...bar.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+        };
+        [...bar.children].forEach((b, i) => b.addEventListener('click', () => pick(i)));
+        pick(0);
+    })();
+
+    /* Phones: each plan card reads exactly like the original single card; only the plan changes.
+       .m-only shows on phones, .d-only on larger screens. */
+    (function () {
+        const cards = [...document.querySelectorAll('.pr-grid.pr-three .pr-card')];
+        const price = PLANS.map(p => `₹${inr(p.month)} / month`);
+        const year = PLANS.map(p => `₹${inr(p.year)}`);
+        const name = PLANS.map(p => `FYTSI ${p.name}`);
+        const tag = PLANS.map(p => p.ribbon);
+        const demo = "https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym.";
+        cards.forEach((card, i) => {
+            const q = s => card.querySelector(s);
+            let ribbon = q('.pr-ribbon');
+            ribbon?.classList.add('d-only');
+            card.insertAdjacentHTML('afterbegin', `<span class="pr-ribbon m-only">${tag[i]}</span>`);
+            q('.pr-card-top').classList.add('d-only');
+            q('.pr-card-top').insertAdjacentHTML('afterend',
+                `<div class="pr-card-top m-only"><h3>${name[i]}</h3><p>${q('.pr-card-top p').textContent}</p></div>`);
+            const daily = q('.pr-daily');
+            daily.insertAdjacentHTML('beforebegin', `<p class="pr-daily m-only">or <b>${year[i]} / year</b> <s>₹${inr(PLANS[i].yearWas)}</s>, billed upfront.</p>`);
+            daily.classList.add('d-only');
+            const btn = q('.pr-btn');
+            btn.classList.add('d-only');
+            btn.insertAdjacentHTML('afterend',
+                `<a class="pr-btn m-only" href="${btn.href}" target="_blank" rel="noopener noreferrer">Choose this plan · ${price[i]}</a>`
+                + `<a class="pr-btn ghost m-only" href="${demo}" target="_blank" rel="noopener noreferrer">BOOK A DEMO</a>`
+                + '<p class="pr-fine m-only">Prices in Indian Rupees (INR). Confirm applicable taxes, plan limits and renewal terms before purchase.</p>');
+        });
+    })();
+
     /* Pricing: the full feature table stays hidden until the button is clicked */
     (function () {
         const box = document.getElementById('prCompare');
@@ -170,7 +226,7 @@ function setupPricing() {
         const set = open => {
             box.hidden = !open;
             btn.setAttribute('aria-expanded', String(open));
-            btn.firstChild.textContent = open ? 'Hide feature comparison' : 'Compare all features';
+            btn.firstChild.textContent = small.matches ? (open ? 'Hide features' : 'Compare features') : (open ? 'Hide feature comparison' : 'Compare all features');
         };
         btn.addEventListener('click', () => set(box.hidden));
         set(false);
@@ -189,7 +245,7 @@ function setupPricing() {
         const set = open => {
             faq.hidden = !open;
             btn.setAttribute('aria-expanded', String(open));
-            btn.firstChild.textContent = open ? 'Hide questions' : 'Have questions? Ask here';
+            btn.firstChild.textContent = open ? 'Hide questions' : (small.matches ? 'Have questions?' : 'Have questions? Ask here');
         };
         btn.addEventListener('click', () => set(faq.hidden));
         set(false);
@@ -221,7 +277,7 @@ export function initPricing() {
 /* ---------- Plans and features (from FYTSI-Pricing.html) ---------- */
 const inr = n => n.toLocaleString('en-IN');
 
-/* points: the three highlights on the plan card; the full list is in the comparison table */
+/* points: the three highlights on the phone cards */
 export const PLANS = [
     { id: 'basic', name: 'Basic', ribbon: 'Limited-time offer', tagline: 'Daily front-desk essentials.', month: 1499, monthWas: 1999, year: 14990, yearWas: 19990,
         points: ['Member profiles and attendance', 'Fee and dues tracking', 'Automatic payment reminders'] },
@@ -231,27 +287,27 @@ export const PLANS = [
         points: ['AI coach for members', 'AI workout and meal plans', 'AI business and revenue insights'] },
 ];
 
-/* every row of the "Compare all features" table */
+/* card: shown on the plan card (summary replaces the name there); every row is in the comparison table */
 const FEATURES = [
-    { name: 'Owner and reception access', basic: 1, pro: 1, premium: 1 },
-    { name: 'Member profiles and membership details', basic: 1, pro: 1, premium: 1 },
-    { name: 'Manual attendance tracking', basic: 1, pro: 1, premium: 1 },
-    { name: 'Fee and dues tracking', basic: 1, pro: 1, premium: 1 },
-    { name: 'Automatic payment reminders and smart notifications', basic: 1, pro: 1, premium: 1 },
-    { name: 'Flexible membership plans and pricing', basic: 1, pro: 1, premium: 1 },
-    { name: 'Gym-wide announcements and reminders', basic: 1, pro: 1, premium: 1 },
-    { name: 'Revenue and expense management', basic: 1, pro: 1, premium: 1 },
-    { name: 'Collect UPI payments through PhonePe', basic: 0, pro: 1, premium: 1 },
-    { name: 'QR self-check-in and live attendance', basic: 0, pro: 1, premium: 1 },
-    { name: 'Lead and enquiry tracking', basic: 0, pro: 1, premium: 1 },
-    { name: 'Trainer and client management', basic: 0, pro: 1, premium: 1 },
+    { name: 'Owner and reception access', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Member profiles and membership details', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Manual attendance tracking', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Fee and dues tracking', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Automatic payment reminders and smart notifications', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Flexible membership plans and pricing', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Gym-wide announcements and reminders', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Revenue and expense management', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Collect UPI payments through PhonePe', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'QR self-check-in and live attendance', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'Lead and enquiry tracking', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'Trainer and client management', basic: 0, pro: 1, premium: 1, card: 1, summary: 'Manage trainers, clients, PT packages, and sessions' },
     { name: 'Personal training packages and session tracking', basic: 0, pro: 1, premium: 1 },
-    { name: 'Trainer-created workout plans', basic: 0, pro: 1, premium: 1 },
+    { name: 'Trainer-created workout plans', basic: 0, pro: 1, premium: 1, card: 1, summary: 'Create workout and diet plans and track member progress' },
     { name: 'Personalized diet plans', basic: 0, pro: 1, premium: 1 },
     { name: 'Body measurements and member progress tracking', basic: 0, pro: 1, premium: 1 },
-    { name: 'Monthly AI performance reports for members and trainers', basic: 0, pro: 1, premium: 1 },
-    { name: 'Weekly AI performance reports for gym owners', basic: 0, pro: 1, premium: 1 },
-    { name: 'Downloadable reports for any date range', basic: 0, pro: 1, premium: 1 },
+    { name: 'Monthly AI performance reports for members and trainers', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'Weekly AI performance reports for gym owners', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'Downloadable reports for any date range', basic: 0, pro: 1, premium: 1, card: 1 },
     { name: 'In-gym shop — sell supplements, gear & merchandise', basic: 0, pro: 1, premium: 1 },
     { name: 'Built-in FYTSI chat for owners, staff & members', basic: 0, pro: 1, premium: 1 },
     { name: 'Digital member consent & waiver records', basic: 0, pro: 1, premium: 1 },
@@ -260,12 +316,18 @@ const FEATURES = [
     { name: 'Rewards, badges & group class booking', basic: 0, pro: 1, premium: 1 },
     { name: 'In-app member support & ticketing', basic: 0, pro: 1, premium: 1 },
     { name: 'Staff roles & access permissions', basic: 0, pro: 1, premium: 1 },
-    { name: 'AI coach for members', basic: 0, pro: 0, premium: 1 },
-    { name: 'AI-generated workout and meal plans', basic: 0, pro: 0, premium: 1 },
-    { name: 'Wearable and fitness tracker integration', basic: 0, pro: 0, premium: 1 },
-    { name: 'AI business and revenue insights for gym owners', basic: 0, pro: 0, premium: 1 },
-    { name: 'In-app promotions & marketing campaigns', basic: 0, pro: 0, premium: 1 },
-    { name: 'Campaign performance analytics', basic: 0, pro: 0, premium: 1 },
+    { name: 'AI coach for members', basic: 0, pro: 0, premium: 1, card: 1 },
+    { name: 'AI-generated workout and meal plans', basic: 0, pro: 0, premium: 1, card: 1 },
+    { name: 'Wearable and fitness tracker integration', basic: 0, pro: 0, premium: 1, card: 1 },
+    { name: 'AI business and revenue insights for gym owners', basic: 0, pro: 0, premium: 1, card: 1 },
+    { name: 'In-app promotions & marketing campaigns', basic: 0, pro: 0, premium: 1, card: 1 },
+    { name: 'Campaign performance analytics', basic: 0, pro: 0, premium: 1, card: 1 },
 ];
+
+/* the card lists only what this plan adds over the plan before it */
+function cardFeatures(id, i) {
+    const prev = i > 0 ? PLANS[i - 1].id : null;
+    return FEATURES.filter(f => f.card && f[id] && !(prev && f[prev])).map(f => f.summary || f.name);
+}
 
 export const COST_ANSWER = `FYTSI offers three plans: ${PLANS.map(p => `${p.name} at ₹${inr(p.month)}/month or ₹${inr(p.year)}/year`).join(', ').replace(/, ([^,]*)$/, ', and $1')}. Each plan includes a different set of features. Compare the plans to find the right fit for your gym.`;

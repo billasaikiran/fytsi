@@ -14,7 +14,7 @@ export default function FounderStory() {
         <>
             {/* =====================================================
                9. FOUNDER STORY  (prefix fs-). The button opens the story popup below.
-               Popup photo: Pexels (free licence).
+               Photos: Pexels (free licence).
                ===================================================== */}
             <section className="fs" id="story" aria-labelledby="fsTitle">
                 <div className="wrap fs-wrap">
@@ -23,19 +23,10 @@ export default function FounderStory() {
                         <h2 className="fs-title" id="fsTitle">Built from a Simple Belief: <em>Every Gym Deserves Better Tools.</em></h2>
                         <p className="fs-lead">
                             <span className="d-full">
-                                FYTSI began with a simple observation: gyms are built on commitment — from owners who build their businesses, trainers who guide people every day and members who keep showing up. Yet many everyday tasks still depend on paper records and disconnected processes. We believed there could be a simpler way. That belief became FYTSI.
+                                FYTSI began with a simple observation: gyms are built on commitment — from owners who build their businesses, trainers who guide people every day and members who keep showing up. Yet many everyday tasks still depend on paper records and disconnected processes. We believed there could be a simpler way.
                             </span>
-                            <span className="d-short">Gyms are built on commitment, yet many everyday tasks still depend on paper records. We believed there could be a simpler way. That belief became FYTSI.</span>
+                            <span className="d-short">Gyms are built on commitment, yet many everyday tasks still depend on paper records. We believed there could be a simpler way.<span className="fs-end"> That belief became FYTSI.</span></span>
                         </p>
-                        <div className="fs-actions">
-                            <button className="fs-btn" id="openStoryModal" type="button">Read the founder's story <span aria-hidden="true">→</span></button>
-                            {' '}
-                            <a className="fs-btn ghost" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                                Book a free demo
-                            </a>
-                        </div>
-                    </div>
-                    <div className="fs-beliefs">
                         <h3 className="fs-sub">What we believe</h3>
                         <ul className="fs-points">
                             <li style={{ "--c": "#FF6A00" }}>
@@ -45,7 +36,7 @@ export default function FounderStory() {
                                     </svg>
                                 </span>
                                 <div>
-                                    <h4>Every gym deserves to grow</h4>
+                                    <b>Every gym deserves to grow</b>
                                     <p>Clearer information for owners who build their businesses.</p>
                                 </div>
                             </li>
@@ -56,7 +47,7 @@ export default function FounderStory() {
                                     </svg>
                                 </span>
                                 <div>
-                                    <h4>Every trainer deserves better tools</h4>
+                                    <b>Every trainer deserves better tools</b>
                                     <p>Organised plans and progress for trainers who guide people every day.</p>
                                 </div>
                             </li>
@@ -67,12 +58,47 @@ export default function FounderStory() {
                                     </svg>
                                 </span>
                                 <div>
-                                    <h4>Every member deserves a better experience</h4>
+                                    <b>Every member deserves a better experience</b>
                                     <p>A connected experience for members who keep showing up.</p>
                                 </div>
                             </li>
                         </ul>
+                        <div className="fs-actions">
+                            <button className="fs-btn" id="openStoryModal" type="button">Read the founder's story <span aria-hidden="true">→</span></button>
+                            {' '}
+                            <a className="fs-btn ghost" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
+                                Book a free demo
+                            </a>
+                        </div>
                     </div>
+                    <figure className="fs-visual">
+                        <img src={"/images/our-story.webp"} alt="Gym owner and trainer talking with a member on the gym floor" width="1194" height="1317" loading="lazy" />
+                        {' '}
+                        <span className="fs-badge">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
+                            </svg>
+                            Built for gyms everywhere
+                        </span>
+                        <figcaption className="fs-quote">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M9.5 6C6.5 7.4 4.6 10 4.6 13.4V18h6v-6H7.4c.2-2 1.4-3.5 3.2-4.4zm9 0c-3 1.4-4.9 4-4.9 7.4V18h6v-6h-3.2c.2-2 1.4-3.5 3.2-4.4z" />
+                            </svg>
+                            <p>A platform that brings gym operations and the people behind them together. <em>That belief became FYTSI.</em></p>
+                            <div className="fs-sign">
+                                <span className="fs-avatar" aria-hidden="true">
+                                    <svg>
+                                        <use href="#fy-logo" />
+                                    </svg>
+                                </span>
+                                {' '}
+                                <span>
+                                    <b>Founder &amp; CEO</b>
+                                    <small>Ramagiri Essor Private Limited</small>
+                                </span>
+                            </div>
+                        </figcaption>
+                    </figure>
                 </div>
             </section>
         </>
