@@ -49,7 +49,7 @@ export default function Pricing() {
                                     {i > 0 && <li className="pr-plus">Everything in {PLANS[i - 1].name}, plus</li>}
                                     {cardFeatures(p.id, i).map(t => <li key={t}>{t}</li>)}
                                 </ul>
-                                {/* phones: three highlights only; the full list is in the comparison table */}
+                                {/* phones and upright tablets: three highlights only; the full list is in the comparison table */}
                                 <ul className="pr-list pr-short">
                                     {i > 0 && <li className="pr-plus">Everything in {PLANS[i - 1].name}, plus</li>}
                                     {p.points.map(t => <li key={t}>{t}</li>)}
@@ -163,7 +163,7 @@ export function start() {
 }
 
 function setupPricing() {
-    const small = window.matchMedia('(max-width: 640px)');   // phones
+    const small = window.matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 1024px)');   // phones and upright tablets
 
     /* Pricing on phones: a Basic / Pro / Premium switch shows one plan card at a time */
     (function () {
@@ -229,6 +229,7 @@ function setupPricing() {
             btn.firstChild.textContent = small.matches ? (open ? 'Hide features' : 'Compare features') : (open ? 'Hide feature comparison' : 'Compare all features');
         };
         btn.addEventListener('click', () => set(box.hidden));
+        small.addEventListener('change', () => set(!box.hidden));   // new label when a tablet is turned
         set(false);
     })();
 
@@ -248,6 +249,7 @@ function setupPricing() {
             btn.firstChild.textContent = open ? 'Hide questions' : (small.matches ? 'Have questions?' : 'Have questions? Ask here');
         };
         btn.addEventListener('click', () => set(faq.hidden));
+        small.addEventListener('change', () => set(!faq.hidden));
         set(false);
     })();
 }
@@ -277,7 +279,7 @@ export function initPricing() {
 /* ---------- Plans and features (from FYTSI-Pricing.html) ---------- */
 const inr = n => n.toLocaleString('en-IN');
 
-/* points: the three highlights on the phone cards */
+/* points: the three highlights on the phone and upright-tablet cards */
 export const PLANS = [
     { id: 'basic', name: 'Basic', ribbon: 'Limited-time offer', tagline: 'Daily front-desk essentials.', month: 1499, monthWas: 1999, year: 14990, yearWas: 19990,
         points: ['Member profiles and attendance', 'Fee and dues tracking', 'Automatic payment reminders'] },
@@ -287,27 +289,28 @@ export const PLANS = [
         points: ['AI coach for members', 'AI workout and meal plans', 'AI business and revenue insights'] },
 ];
 
-/* card: shown on the plan card (summary replaces the name there); every row is in the comparison table */
+/* card: one of the four points on each laptop and sideways-tablet plan card (summary replaces the name there);
+   every row is in the comparison table, opened by "Compare all features" */
 export const FEATURES = [
-    { name: 'Owner and reception access', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Owner and reception access', basic: 1, pro: 1, premium: 1 },
     { name: 'Member profiles and membership details', basic: 1, pro: 1, premium: 1, card: 1 },
     { name: 'Manual attendance tracking', basic: 1, pro: 1, premium: 1, card: 1 },
     { name: 'Fee and dues tracking', basic: 1, pro: 1, premium: 1, card: 1 },
     { name: 'Automatic payment reminders and smart notifications', basic: 1, pro: 1, premium: 1, card: 1 },
-    { name: 'Flexible membership plans and pricing', basic: 1, pro: 1, premium: 1, card: 1 },
-    { name: 'Gym-wide announcements and reminders', basic: 1, pro: 1, premium: 1, card: 1 },
-    { name: 'Revenue and expense management', basic: 1, pro: 1, premium: 1, card: 1 },
+    { name: 'Flexible membership plans and pricing', basic: 1, pro: 1, premium: 1 },
+    { name: 'Gym-wide announcements and reminders', basic: 1, pro: 1, premium: 1 },
+    { name: 'Revenue and expense management', basic: 1, pro: 1, premium: 1 },
     { name: 'Collect UPI payments through PhonePe', basic: 0, pro: 1, premium: 1, card: 1 },
     { name: 'QR self-check-in and live attendance', basic: 0, pro: 1, premium: 1, card: 1 },
-    { name: 'Lead and enquiry tracking', basic: 0, pro: 1, premium: 1, card: 1 },
-    { name: 'Trainer and client management', basic: 0, pro: 1, premium: 1, card: 1, summary: 'Manage trainers, clients, PT packages, and sessions' },
+    { name: 'Lead and enquiry tracking', basic: 0, pro: 1, premium: 1 },
+    { name: 'Trainer and client management', basic: 0, pro: 1, premium: 1, card: 1, summary: 'Trainers, workout and diet plans' },
     { name: 'Personal training packages and session tracking', basic: 0, pro: 1, premium: 1 },
-    { name: 'Trainer-created workout plans', basic: 0, pro: 1, premium: 1, card: 1, summary: 'Create workout and diet plans and track member progress' },
+    { name: 'Trainer-created workout plans', basic: 0, pro: 1, premium: 1 },
     { name: 'Personalized diet plans', basic: 0, pro: 1, premium: 1 },
     { name: 'Body measurements and member progress tracking', basic: 0, pro: 1, premium: 1 },
-    { name: 'Monthly AI performance reports for members and trainers', basic: 0, pro: 1, premium: 1, card: 1 },
-    { name: 'Weekly AI performance reports for gym owners', basic: 0, pro: 1, premium: 1, card: 1 },
-    { name: 'Downloadable reports for any date range', basic: 0, pro: 1, premium: 1, card: 1 },
+    { name: 'Monthly AI performance reports for members and trainers', basic: 0, pro: 1, premium: 1, card: 1, summary: 'AI performance reports for members, trainers and owners' },
+    { name: 'Weekly AI performance reports for gym owners', basic: 0, pro: 1, premium: 1 },
+    { name: 'Downloadable reports for any date range', basic: 0, pro: 1, premium: 1 },
     { name: 'In-gym shop — sell supplements, gear & merchandise', basic: 0, pro: 1, premium: 1 },
     { name: 'Built-in FYTSI chat for owners, staff & members', basic: 0, pro: 1, premium: 1 },
     { name: 'Digital member consent & waiver records', basic: 0, pro: 1, premium: 1 },
@@ -320,8 +323,8 @@ export const FEATURES = [
     { name: 'AI-generated workout and meal plans', basic: 0, pro: 0, premium: 1, card: 1 },
     { name: 'Wearable and fitness tracker integration', basic: 0, pro: 0, premium: 1, card: 1 },
     { name: 'AI business and revenue insights for gym owners', basic: 0, pro: 0, premium: 1, card: 1 },
-    { name: 'In-app promotions & marketing campaigns', basic: 0, pro: 0, premium: 1, card: 1 },
-    { name: 'Campaign performance analytics', basic: 0, pro: 0, premium: 1, card: 1 },
+    { name: 'In-app promotions & marketing campaigns', basic: 0, pro: 0, premium: 1 },
+    { name: 'Campaign performance analytics', basic: 0, pro: 0, premium: 1 },
 ];
 
 /* the card lists only what this plan adds over the plan before it */

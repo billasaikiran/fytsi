@@ -209,7 +209,7 @@
 /* ---------- Phones: the whole section fits one screen (under the 71px header) ----------
    The playlist shows three videos; the rest scroll inside it. No scrollbar: the
    next card peeks in and fades out at the edge, which shows there is more. */
-@media (orientation: portrait) and (max-width: 640px) {
+@media (orientation: portrait) and (max-width: 1024px) {
     .vg { padding-top: 18px; padding-bottom: 16px; }
     .vg-head { margin-bottom: 12px; }
     .vg-label { font-size: 11px; line-height: 1.4; }
@@ -251,4 +251,17 @@
 }
 @media (orientation: portrait) and (max-width: 640px) and (max-device-height: 860px) {
     .vg-sub { display: none; }
+}
+
+/* Upright tablets: phone layout, larger text and rows */
+@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
+    .vg { padding-top: 28px; padding-bottom: 24px; }
+    .vg-title { font-size: 42px; }
+    .vg-sub { font-size: 17px; }
+    .vg-badge { font-size: 13px; }
+    .vg-now-title { font-size: 23px; }
+    .vg-desc { font-size: 16px; }
+    .vg-listbox { --row: 92px; --gap: 10px; --peek: 24px; }
+    .vg-item { grid-template-columns: 134px minmax(0, 1fr); }
+    .vg-item-title { font-size: 17px; }
 }

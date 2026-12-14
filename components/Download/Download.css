@@ -363,7 +363,7 @@
     .ap-store { min-height: 50px; padding: 7px 10px; }
     .ap-visual { flex: none; padding: 0; }
 }
-@media (orientation: portrait) and (max-width: 640px) {
+@media (orientation: portrait) and (max-width: 1024px) {
     .ap-phone { width: 236px; height: clamp(290px, calc(100svh - 375px), 430px); aspect-ratio: auto; padding: 7px; border-radius: 34px; }
     .ap-screen { padding: 32px 11px 11px; gap: 8px; border-radius: 28px; }
     .ap-notch { top: 8px; height: 15px; }

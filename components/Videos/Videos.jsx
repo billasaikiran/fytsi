@@ -225,8 +225,8 @@ export function initVideoGallery() {
 
     items.forEach(item => item.addEventListener('click', () => {
         show(+item.dataset.i, true);
-        // phones: line up the top of the section; tablets: the player
-        if (window.matchMedia('(orientation: portrait) and (max-width: 640px)').matches) {
+        // phones and upright tablets: line up the top of the section; other small screens: the player
+        if (window.matchMedia('(orientation: portrait) and (max-width: 1024px)').matches) {
             const head = document.getElementById('mainHeader')?.offsetHeight || 0;
             const from = window.scrollY;
             const line = behavior => window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - head, behavior });

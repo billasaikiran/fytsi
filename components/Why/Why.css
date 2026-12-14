@@ -538,7 +538,7 @@
 .fx-step-go:hover { color: #FF8A3D; }
 
 /* ---------- Phones: heading, two cards and the three steps fit one screen ---------- */
-@media (orientation: portrait) and (max-width: 640px) {
+@media (orientation: portrait) and (max-width: 1024px) {
     .why { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 71px); padding-top: 14px; padding-bottom: 14px; }
     .why .wrap { width: 100%; }
     .fx-head { margin-bottom: 4px; }
@@ -566,10 +566,22 @@
 }
 
 /* ---------- Phones only: four cards (2x2) that change together, no steps block, natural height ---------- */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     #why { display: block; min-height: 0; padding-top: 18px; padding-bottom: 16px; }
     #why .fx-cta { display: none; }
     #why .fx-more { margin-top: 12px; }
     #why .fx-rail:not(.fx-open) .rail-track.fx-grid { grid-auto-rows: 1fr; min-height: 494px; }   /* same height for both sets, so nothing below moves */
     #why .fx-rail.fx-auto:not(.fx-open) .fx-card.fx-pick { animation-delay: 0s !important; }   /* no stagger: the grid must not flash empty on a swap */
+}
+
+/* Upright tablets: phone layout, larger text in the feature cards */
+@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
+    #why { padding-top: 28px; padding-bottom: 26px; }
+    .fx-title { margin-bottom: 10px; font-size: 42px; }
+    .fx-sub { font-size: 17px; }
+    #why .fx-rail:not(.fx-open) .rail-track.fx-grid { min-height: 600px; }
+    #why .fx-art svg { max-height: 110px; }
+    #why .fx-card h3 { font-size: 20px; }
+    #why .fx-card p { font-size: 15.5px; line-height: 1.5; }
+    .fx-more { width: 44px; height: 44px; }
 }

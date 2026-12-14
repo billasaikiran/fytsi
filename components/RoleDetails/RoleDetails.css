@@ -282,7 +282,7 @@
 /* ---------- Phones: an opened role fits one screen (under the 71px header) ----------
    The photo takes the height the rest leaves; "Show more" makes the panel longer.
    Roles are switched with the four round buttons, so the two bottom buttons are hidden. */
-@media (orientation: portrait) and (max-width: 640px) {
+@media (orientation: portrait) and (max-width: 1024px) {
     .pf-inner { min-height: calc(100svh - 71px); padding: 12px 0 16px; }
     .pf-top { gap: 10px; margin-bottom: 12px; }
     .pf-label { gap: 7px; font-size: clamp(9px, 2.55vw, 11px); letter-spacing: .07em; white-space: nowrap; }
@@ -301,4 +301,16 @@
     .pf-feat p { font-size: 12px; line-height: 1.4; }
     .pf-more { display: flex; width: fit-content; margin: 0 auto; }
     .pf-actions { display: none; }
+}
+
+/* Upright tablets: phone layout, larger text and photo */
+@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
+    .pf-inner { padding: 24px 0; }
+    .pf-label { font-size: 12.5px; }
+    .pf-visual { height: clamp(300px, calc(100svh - 71px - 600px), 480px) !important; }
+    .pf-title { font-size: 34px; }
+    .pf-desc { font-size: 17px; }
+    .pf-feats { gap: 12px; }
+    .pf-feat { padding: 14px 16px; }
+    .pf-feat p { font-size: 14.5px; }
 }

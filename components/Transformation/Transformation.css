@@ -927,7 +927,7 @@
 /* Phones: the whole section fits one screen (under the 71px header). The card keeps its
    full size; only the space around it and the intro text are reduced. */
 .gx-sub .d-short { display: none; }
-@media (orientation: portrait) and (max-width: 640px) {
+@media (orientation: portrait) and (max-width: 1024px) {
     .gx { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 71px); padding: 10px 0 6px; }
     .gx-wrap { width: 100%; }
     .gx-head { margin-bottom: 8px; }
@@ -943,10 +943,23 @@
 }
 
 /* Phones: tab colours as on laptops (white active tab with a soft orange border) */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .tx-tab { background: transparent; border-color: transparent; box-shadow: none; }
     .tx-tab.is-on { background: #fff; border-color: rgba(255, 106, 0, .22); box-shadow: 0 6px 16px -12px rgba(11, 16, 38, .5); }
     .tx-tab.is-on .tx-short { color: #0B1026; }
     .tx-bar { background: rgba(11, 16, 38, .06); }
     .tx-desc { color: rgba(255, 255, 255, .95); }
+}
+
+/* Upright tablets: phone layout, taller photo, no empty space around it */
+@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
+    .gx { display: block; min-height: 0; padding: 30px 0 24px; }
+    .gx-head { margin-bottom: 14px; }
+    .gx-label { font-size: 12px; }
+    .gx-title { margin: 12px 0 8px; font-size: 46px; }
+    .gx-sub { font-size: 17px; }
+    .tx { gap: 12px; }
+    .tx-copy { padding-top: 330px; }
+    .tx-desc { font-size: 17px; }
+    .tx-points li { font-size: 16px; }
 }

@@ -163,7 +163,7 @@ footer .brand-lock { width: 170px; }
 }
 
 /* ---------- Phones: the whole footer fits one screen (under the 71px header) ---------- */
-@media (orientation: portrait) and (max-width: 640px) {
+@media (orientation: portrait) and (max-width: 1024px) {
     .ft { padding-top: 18px; }
     body.has-bar .ft { padding-bottom: 78px; }   /* keeps the copyright above the "Get the app" bar */
     .ft-cta { gap: 13px; padding: 20px 18px; border-radius: 24px; }
@@ -213,7 +213,7 @@ footer .brand-lock { width: 170px; }
 /* ---------- Phones only ----------
    No call-to-action card, and no link to the steps block (hidden on phones in Why.css).
    Everything lines up on the left edge. */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     #contact .ft-cta, #contact .ft-how { display: none; }
     #contact .ft-brand { justify-content: flex-start; text-align: left; }
     #contact .ft-brand .brand { flex: 0 0 100%; justify-content: flex-start; }
@@ -226,4 +226,15 @@ footer .brand-lock { width: 170px; }
     #contact .ft-col { gap: 10px; }
     #contact .ft-h { margin-bottom: -3px; }   /* 7px to the first link */
     #contact .ft-bottom { gap: 6px; justify-content: flex-start; padding: 18px 76px 22px 0; text-align: left; text-wrap: pretty; }   /* clear of the WhatsApp button */
+}
+
+/* Upright tablets: phone layout, larger text */
+@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
+    #contact { padding-top: 36px; }
+    #contact .ft-brand p:not(.ft-company) { font-size: 16px; }
+    .ft-brand .ft-company, .ft-brand .ft-company strong { font-size: 14px; }
+    .ft-mail { font-size: 15px; }
+    .ft-col a { font-size: 16px; }
+    .ft-h { font-size: 13px; }
+    .ft-bottom { font-size: 13.5px; }
 }

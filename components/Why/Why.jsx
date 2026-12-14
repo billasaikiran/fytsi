@@ -618,22 +618,20 @@ export function initWhySection() {
         if (!on) document.getElementById('why')?.querySelector('.fx-head')?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
     });
 
-    /* phones: swap to the next 4 cards (upright tablets: 2) every 2 seconds while the section is on screen */
+    /* phones and upright tablets: swap to the next 4 cards every 2 seconds while the section is on screen */
     const real = [...grid.querySelectorAll('.fx-card:not([aria-hidden="true"])')];
     const phone = window.matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 1024px)');
-    const small = window.matchMedia('(max-width: 640px)');
-    const perPage = () => (small.matches ? 4 : 2);
+    const perPage = 4;
     let page = 0, onScreen = false;
-    const showPage = () => real.forEach((c, i) => c.classList.toggle('fx-pick', Math.floor(i / perPage()) === page));
+    const showPage = () => real.forEach((c, i) => c.classList.toggle('fx-pick', Math.floor(i / perPage) === page));
     showPage();
-    small.addEventListener('change', () => { page = 0; showPage(); });
     fxRailEl?.classList.add('fx-auto');
     if (fxRailEl && 'IntersectionObserver' in window) {
         new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: 0.3 }).observe(fxRailEl);
     }
     if (!REDUCED) setInterval(() => {
         if (!phone.matches || !onScreen || document.hidden || fxRailEl.classList.contains('fx-open')) return;
-        page = (page + 1) % Math.ceil(real.length / perPage());
+        page = (page + 1) % Math.ceil(real.length / perPage);
         showPage();
     }, 2000);
 

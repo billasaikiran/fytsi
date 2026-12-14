@@ -291,7 +291,7 @@
 
 .sx-cta { padding: 14px 24px; font-size: 14.5px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-photo { height: 200px; }
     .sx-panel-body { padding: 12px 18px 20px; }
     .sx-quote { font-size: 20px; }
@@ -460,7 +460,7 @@
 
 .sx-panel-foot { row-gap: 12px; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
     .sx-btns .sx-cta { width: 100%; justify-content: center; padding: 13px 10px; font-size: 13px; white-space: nowrap; }
 }
@@ -468,7 +468,7 @@
 /* ---------- Ecosystem panel on phones: narrower, shorter, 2 features + "Show 1 more" ---------- */
 .sx-more { display: none; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-panel { width: 94%; max-width: 420px; margin: 0 auto; border-radius: 20px; }
     .sx-photo { height: 140px; }
     .sx-panel-body { padding: 4px 14px 16px; }
@@ -488,7 +488,7 @@
 }
 
 /* Ecosystem panel (phones): 2 features + a round arrow button beside them; arrow opens the other 2 */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-feats-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
     .sx-feats-row .sx-feats { flex: 1; min-width: 0; margin-bottom: 0; }
     .sx-feats li:nth-child(n+3) { display: none; }
@@ -500,7 +500,7 @@
 /* Ecosystem panel on phones: short copy, no Explore button, demo button centred */
 .sx-panel .d-short { display: none; }
 
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-panel .d-full { display: none; }
     .sx-panel .d-short { display: inline; }
     .sx-desc { -webkit-line-clamp: unset; line-clamp: unset; display: block; }
@@ -511,7 +511,7 @@
 }
 
 /* Ecosystem panel (phones): narrower box, taller photo, slimmer demo button */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-panel { width: 88%; max-width: 380px; }
     .sx-photo { height: 210px; }
     .sx-photo img { object-position: center 25%; }
@@ -519,7 +519,7 @@
 }
 
 /* Phones: orbit only — the role card beside it is hidden (the Roles section below covers each role) */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     .sx-panel { display: none; }
     .sx-grid { gap: 0; }
 }
