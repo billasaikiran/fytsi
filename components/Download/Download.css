@@ -363,7 +363,7 @@
     .ap-store { min-height: 50px; padding: 7px 10px; }
     .ap-visual { flex: none; padding: 0; }
 }
-@media (orientation: portrait) and (max-width: 1024px) {
+@media (orientation: portrait) and (max-width: 640px) {
     .ap-phone { width: 236px; height: clamp(290px, calc(100svh - 375px), 430px); aspect-ratio: auto; padding: 7px; border-radius: 34px; }
     .ap-screen { padding: 32px 11px 11px; gap: 8px; border-radius: 28px; }
     .ap-notch { top: 8px; height: 15px; }
@@ -404,4 +404,26 @@
     .ap-phone { height: clamp(440px, calc(100svh - 465px), 580px); }
     .ap-stores .ap-qr, .ap-hello { display: none; }   /* the QR card is for computers */
     .ap-install { padding: 12px 6px; font-size: 11.5px; white-space: nowrap; }
+}
+
+/* ---------- Upright tablets: everything centred above the phone ---------- */
+@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
+    .ap { padding: 34px 0 36px; }
+    .ap-copy { text-align: center; }
+    .ap-title { font-size: clamp(46px, 6vw, 56px); }
+    .ap-sub { font-size: 18px; }
+    .ap-points { justify-content: center; }
+    .ap-points li { font-size: 16px; }
+    .ap-stores { grid-template-columns: repeat(2, minmax(0, 250px)); justify-content: center; gap: 14px; }
+    .ap-store { min-height: 66px; gap: 12px; }
+    .ap-store svg { width: 28px; height: 28px; }
+    .ap-store small { font-size: 10px; }
+    .ap-store b { font-size: 19px; }
+    .ap-float { padding: 10px 15px 10px 10px; gap: 10px; }
+    /* beside the phone, so they never cover its text */
+    .ap-float.f1, .ap-float.f3 { margin-left: -62px; }
+    .ap-float.f2, .ap-float.f4 { margin-right: -62px; }
+    .ap-float-ico { flex-basis: 34px; height: 34px; }
+    .ap-float small { font-size: 10px; }
+    .ap-float b { font-size: 13px; }
 }

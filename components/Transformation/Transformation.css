@@ -927,7 +927,7 @@
 /* Phones: the whole section fits one screen (under the 71px header). The card keeps its
    full size; only the space around it and the intro text are reduced. */
 .gx-sub .d-short { display: none; }
-@media (orientation: portrait) and (max-width: 1024px) {
+@media (orientation: portrait) and (max-width: 640px) {
     .gx { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 71px); padding: 10px 0 6px; }
     .gx-wrap { width: 100%; }
     .gx-head { margin-bottom: 8px; }
@@ -943,7 +943,7 @@
 }
 
 /* Phones: tab colours as on laptops (white active tab with a soft orange border) */
-@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
+@media (max-width: 640px) {
     .tx-tab { background: transparent; border-color: transparent; box-shadow: none; }
     .tx-tab.is-on { background: #fff; border-color: rgba(255, 106, 0, .22); box-shadow: 0 6px 16px -12px rgba(11, 16, 38, .5); }
     .tx-tab.is-on .tx-short { color: #0B1026; }
@@ -951,15 +951,27 @@
     .tx-desc { color: rgba(255, 255, 255, .95); }
 }
 
-/* Upright tablets: phone layout, taller photo, no empty space around it */
+/* ---------- Upright tablets: as on laptops, the six topics on the left, exactly as tall as the photo card; symbol and short name, as on phones ---------- */
 @media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
-    .gx { display: block; min-height: 0; padding: 30px 0 24px; }
-    .gx-head { margin-bottom: 14px; }
-    .gx-label { font-size: 12px; }
-    .gx-title { margin: 12px 0 8px; font-size: 46px; }
-    .gx-sub { font-size: 17px; }
-    .tx { gap: 12px; }
-    .tx-copy { padding-top: 330px; }
-    .tx-desc { font-size: 17px; }
-    .tx-points li { font-size: 16px; }
+    .gx { padding: 32px 0 28px; }
+    .gx-title { font-size: clamp(42px, 5.8vw, 54px); }
+    .gx-sub { max-width: 640px; margin-left: auto; margin-right: auto; font-size: 17px; line-height: 1.55; text-wrap: balance; }
+    .tx { grid-template-columns: clamp(172px, 22vw, 214px) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+    .tx-rail { display: grid; grid-template-rows: repeat(6, minmax(0, 1fr)); align-content: stretch; gap: 10px; margin: 0; padding: 0; overflow: visible; }
+    .tx-tab { justify-content: flex-start; gap: 12px; width: 100%; height: 100%; padding: 8px 12px; border-radius: 20px; background: rgba(255, 255, 255, .65); border-color: rgba(11, 16, 38, .07); box-shadow: none; }
+    .tx-tab.is-on { background: #fff; border-color: rgba(255, 106, 0, .35); box-shadow: 0 14px 28px -18px rgba(11, 16, 38, .55); }
+    .tx-tab-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* still read out by screen readers */
+    .tx-short { display: block; font-size: 16.5px; }
+    .tx-tab.is-on .tx-short { color: #0B1026; }
+    .tx-ico { width: 48px; height: 48px; border-radius: 15px; }
+    .tx-ico svg { width: 24px; height: 24px; }
+    .tx-bar { left: 18px; right: 18px; bottom: 0; height: 3px; background: rgba(11, 16, 38, .06); }
+    .tx-stage { border-radius: 26px; }
+    .tx-copy { padding: clamp(240px, calc(100svh - 850px), 360px) 26px 28px; }
+    .tx-note p { font-size: 16px; }
+    .tx-with { font-size: 13px; }
+    .tx-copy h3 { margin: 14px 0 10px; font-size: 29px; }
+    .tx-desc { margin-bottom: 16px; font-size: 16px; }
+    .tx-points { gap: 10px; }
+    .tx-points li { font-size: 15.5px; }
 }

@@ -209,7 +209,7 @@
 /* ---------- Phones: the whole section fits one screen (under the 71px header) ----------
    The playlist shows three videos; the rest scroll inside it. No scrollbar: the
    next card peeks in and fades out at the edge, which shows there is more. */
-@media (orientation: portrait) and (max-width: 1024px) {
+@media (orientation: portrait) and (max-width: 640px) {
     .vg { padding-top: 18px; padding-bottom: 16px; }
     .vg-head { margin-bottom: 12px; }
     .vg-label { font-size: 11px; line-height: 1.4; }
@@ -253,15 +253,17 @@
     .vg-sub { display: none; }
 }
 
-/* Upright tablets: phone layout, larger text and rows */
+/* ---------- Upright tablets: the player on top, the four videos in two columns below it ---------- */
 @media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
-    .vg { padding-top: 28px; padding-bottom: 24px; }
-    .vg-title { font-size: 42px; }
-    .vg-sub { font-size: 17px; }
-    .vg-badge { font-size: 13px; }
-    .vg-now-title { font-size: 23px; }
-    .vg-desc { font-size: 16px; }
-    .vg-listbox { --row: 92px; --gap: 10px; --peek: 24px; }
-    .vg-item { grid-template-columns: 134px minmax(0, 1fr); }
-    .vg-item-title { font-size: 17px; }
+    .vg { padding-top: 32px; padding-bottom: 36px; }
+    .vg-wrap { padding: 0 30px; }
+    .vg-title { font-size: clamp(40px, 5.4vw, 50px); }
+    .vg-sub { max-width: 600px; margin-left: auto; margin-right: auto; font-size: 17px; line-height: 1.55; text-wrap: balance; }
+    .vg-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 16px; }
+    .vg-now-title { margin: 0; font-size: 23px; }
+    .vg-desc { flex: 0 0 100%; margin: 0; font-size: 16px; }
+    .vg-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .vg-item { grid-template-columns: 124px minmax(0, 1fr); height: 100%; }
+    .vg-item:hover { transform: none; }
+    .vg-item-title { font-size: 15.5px; }
 }

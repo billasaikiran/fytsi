@@ -315,6 +315,19 @@
 /* Upright tablets: hero is shorter than the screen so the next section peeks in,
    and the photos move up so the empty wall at the top is cut off */
 @media (min-width: 761px) and (orientation: portrait) and (max-width: 1024px) {
+    .hx { min-height: 94vh; min-height: 94svh; }
     .hx-photos .hx-photo,
     .hx-photo-1, .hx-photo-2, .hx-photo-3, .hx-photo-4 { object-position: center 20%; }
+}
+
+/* ---------- Upright tablets: larger text, the two buttons side by side ---------- */
+@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
+    .hx-inner { padding: 24px 30px 40px; }
+    .hx-eyebrow { margin-bottom: 18px; font-size: 13px; }
+    .hx-title { max-width: 700px; font-size: clamp(50px, 7vw, 66px); }
+    .hx-tagline { font-size: 23px; }
+    .hx-sub { max-width: 620px; margin-bottom: 28px; font-size: 18px; line-height: 1.6; }
+    .hx-actions { flex-wrap: nowrap; width: 100%; max-width: 560px; }
+    .hx-btn { flex: 1 1 0; width: auto; min-height: 58px; padding: 0 18px; font-size: 16px; white-space: nowrap; }
+    .hx-trust { font-size: 14.5px; }
 }

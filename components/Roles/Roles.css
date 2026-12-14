@@ -270,3 +270,17 @@
     .rl-title { margin: 8px 0 6px; font-size: clamp(25px, 7.2vw, 30px); line-height: 1.08; }
     .rl-sub { font-size: 13.5px; line-height: 1.45; }
 }
+
+/* ---------- Upright tablets: the four photos fill one screen ---------- */
+@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
+    .rl { padding-top: 32px; padding-bottom: 32px; }
+    .rl-head { margin-bottom: 24px; }
+    .rl-label { font-size: 11.5px; }
+    .rl-title { margin: 12px 0 10px; font-size: clamp(40px, 5.4vw, 50px); text-wrap: balance; }
+    .rl-sub { max-width: 560px; margin-left: auto; margin-right: auto; font-size: 17px; line-height: 1.5; text-wrap: balance; }
+    .rl-grid { gap: 16px; }
+    .rl-card { aspect-ratio: auto; height: clamp(330px, calc((100svh - 340px) / 2), 480px); border-radius: 24px; }
+    .rl-for { left: 20px; right: 20px; bottom: 68px; font-size: 21px; }
+    .rl-for::before { width: 30px; margin-bottom: 10px; }
+    .rl-card::after, .rl-card:hover::after, .rl-card.is-active::after { left: 20px; bottom: 20px; padding: 9px 18px; font-size: 14px; }
+}

@@ -251,17 +251,6 @@
 
 .pr-three .pr-faq[hidden] { display: none; }
 
-/* Tablet: the phone-style plan card (with the 1 / 6 / 12 month switch on top) on the left,
-   the three billing rows and the "Have questions?" button on the right */
-@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
-    .pr-grid.pr-three { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 30px 28px; align-items: start; }
-    .pr-switch { grid-column: 1 / -1; justify-self: center; width: min(440px, 100%); }
-    .pr-three .pr-card { grid-column: 1; grid-row: 2; padding: 34px 24px 24px; }
-    .pr-three .pr-amount { font-size: 64px; }
-    .pr-three .pr-side { grid-column: 2; grid-row: 2; grid-template-columns: 1fr; margin-top: 0; }
-    .pr-ask { justify-self: start; }
-}
-
 /* ---------- Plan offers: struck regular price, saving tag, "Everything in …, plus" row ---------- */
 .pr-was { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, .5); text-decoration: line-through; text-decoration-color: #FF6A6A; }
 .pr-daily s { color: rgba(255, 255, 255, .45); text-decoration-color: #FF6A6A; }
@@ -297,9 +286,6 @@
     .pr-table td { width: 17%; }
     .pr-yes { width: 20px; height: 20px; font-size: 11px; }
 }
-@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
-    .pr-ask--compare, .pr-compare { grid-column: 1 / -1; }
-}
 
 /* Phones: the area under the plan card is compact. The three info boxes become
    slim rows of one card (tap still opens the description), with smaller buttons */
@@ -327,7 +313,7 @@
    Not shown here because it repeats the cards, the table or the questions: subtitle, taglines, "limited-time" ribbons and the three info boxes. */
 #pricing .pr-short { display: none; }
 
-@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
+@media (max-width: 640px) {
     #pricing .pr-switch, #pricing .m-only, #pricing .pr-full, #pricing .pr-sub, #pricing .pr-info, #pricing .pr-card-top p, #pricing .pr-card:not(.is-featured) .pr-ribbon { display: none; }
     #pricing { padding-top: 24px; padding-bottom: 24px; }
     #pricing .pr-head { margin-bottom: 22px; }
@@ -373,24 +359,64 @@
     #pricing .pr-save-per { display: none; }   /* the price next to it already says / month */
 }
 
-/* Upright tablets: phone layout, wider cards and larger text */
-@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
-    #pricing .pr-grid { width: min(100%, 680px); margin-left: auto; margin-right: auto; gap: 22px 12px; }
-    #pricing .pr-card { max-width: none; padding: 22px 26px; border-radius: 24px; }
+/* ---------- Tablets, upright or sideways: the three plans side by side, as on laptops ---------- */
+@media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait), (min-width: 768px) and (max-width: 1023px) {
+    #pricing .pr-switch, #pricing .pr-card .m-only { display: none; }
+    #pricing .pr-card .d-only { display: block; }
+    #pricing .pr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 14px; }
+    #pricing .pr-card { display: flex; max-width: none; margin: 0; padding: 30px 18px 20px; border-radius: 24px; }
     #pricing .pr-card::before { border-radius: 26px; }
     #pricing .pr-card::after { border-radius: 24px; }
-    #pricing .pr-card.is-featured { padding-top: 28px; }
-    #pricing .pr-ribbon.d-only { top: -12px; left: 24px; padding: 5px 14px; font-size: 11px; }
-    #pricing .pr-card-top h3 { font-size: 23px; }
-    #pricing .pr-save { margin-top: 6px; padding: 5px 11px; font-size: 13px; }
-    #pricing .pr-cur { margin-top: 5px; font-size: 21px; }
-    #pricing .pr-amount { font-size: 48px; }
-    #pricing .pr-per { font-size: 15px; }
-    #pricing .pr-per small, #pricing .pr-was { font-size: 13.5px; }
-    #pricing .pr-daily.d-only { margin: 14px 0 12px; padding-top: 14px; font-size: 16px; }
-    #pricing .pr-short { gap: 9px; margin-bottom: 18px; }
-    #pricing .pr-short li { padding-left: 32px; font-size: 16.5px; }
-    #pricing .pr-short li::before { width: 22px; height: 22px; top: 0; font-size: 12px; }
-    #pricing .pr-btn.d-only { padding: 15px 18px; border-radius: 15px; font-size: 16.5px; }
-    #pricing .pr-ask { min-height: 50px; font-size: 15px; }
+    #pricing .pr-ribbon { padding: 6px 12px; font-size: 10px; letter-spacing: .1em; }
+    #pricing .pr-card-top h3 { font-size: 21px; }
+    #pricing .pr-card-top p { min-height: 2.9em; font-size: 14px; line-height: 1.45; }
+    #pricing .pr-price { flex-wrap: nowrap; gap: 2px; margin: 12px 0 8px; }
+    #pricing .pr-cur { margin-top: 4px; font-size: 20px; }
+    #pricing .pr-amount { font-size: clamp(42px, 5.6vw, 54px); }
+    #pricing .pr-per { margin: 2px 0 0 6px; font-size: 13px; white-space: nowrap; }
+    #pricing .pr-per small, #pricing .pr-was { font-size: 12px; }
+    #pricing .pr-daily { margin-bottom: 16px; padding-bottom: 16px; font-size: 13.5px; line-height: 1.5; }
+    #pricing .pr-full { display: grid; align-content: start; gap: 11px; margin-bottom: 20px; }
+    #pricing .pr-full li { padding-left: 28px; font-size: 14.5px; line-height: 1.4; }
+    #pricing .pr-full li.pr-plus { padding-left: 0; }
+    #pricing .pr-btn.d-only { margin-top: auto; padding: 16px 10px; }
+    #pricing .pr-ask { padding: 15px 24px; font-size: 14.5px; }
+    #pricing .pr-ask--compare { margin-top: 0; }
+    #pricing .pr-side { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 0; }
+    #pricing .pr-info { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; border-width: 1px; border-radius: 20px; cursor: default; }
+    #pricing .pr-info::after { display: none; }
+    #pricing .pr-info-ico { flex: none; width: 42px; height: 42px; border-radius: 13px; }
+    #pricing .pr-info-ico svg { width: 20px; height: 20px; }
+    #pricing .pr-info h4 { margin-bottom: 5px; font-size: 16px; line-height: 1.3; }
+    #pricing .pr-info p { display: block; margin: 0; font-size: 14px; animation: none; }
+    #pricing .pr-side .pr-ask { margin-top: 6px; }
+    #pricing .pr-compare { padding: 24px; }
+    #pricing .pr-compare h3 { font-size: 22px; }
+    #pricing .pr-table { font-size: 14.5px; }
+    #pricing .pr-table th, #pricing .pr-table td { padding: 11px 10px; }
+    #pricing .pr-table thead th { font-size: 12px; }
+}
+@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
+    #pricing { padding-top: 34px; padding-bottom: 36px; }
+    #pricing .pr-head { margin-bottom: 34px; }
+    #pricing .pr-title { font-size: clamp(40px, 5.6vw, 52px); }
+    #pricing .pr-sub { font-size: 17px; }
+    /* three short points, as on phones */
+    #pricing .pr-full { display: none; }
+    #pricing .pr-short { display: grid; align-content: start; gap: 12px; margin-bottom: 24px; }
+    #pricing .pr-short li { padding-left: 27px; font-size: 14.5px; line-height: 1.4; text-wrap: balance; color: rgba(255, 255, 255, .8); }
+    #pricing .pr-short li::before { width: 18px; height: 18px; top: 1px; font-size: 10px; }
+    #pricing .pr-short li.pr-plus { padding-left: 0; font-size: 13.5px; font-weight: 700; white-space: nowrap; color: #FFB37A; }
+    #pricing .pr-card-top h3 { font-size: 21px; }
+    #pricing .pr-card-top p { font-size: 14px; }
+    #pricing .pr-daily { font-size: 13.5px; }
+    #pricing .pr-btn.d-only { padding: 14px 10px; font-size: 15px; }
+    #pricing .pr-ask { font-size: 14.5px; }
+    /* no info boxes here; the two buttons sit side by side under the plans */
+    #pricing .pr-info { display: none; }
+    #pricing .pr-side { display: contents; }
+    #pricing .pr-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    #pricing .pr-card { grid-column: span 2; }
+    #pricing .pr-ask, #pricing .pr-side .pr-ask { grid-column: span 3; order: 1; justify-self: stretch; justify-content: center; min-height: 50px; margin: 0; }
+    #pricing .pr-compare, #pricing .pr-faq { grid-column: 1 / -1; order: 2; margin-top: 0; }
 }

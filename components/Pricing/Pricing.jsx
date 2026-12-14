@@ -49,7 +49,7 @@ export default function Pricing() {
                                     {i > 0 && <li className="pr-plus">Everything in {PLANS[i - 1].name}, plus</li>}
                                     {cardFeatures(p.id, i).map(t => <li key={t}>{t}</li>)}
                                 </ul>
-                                {/* phones and upright tablets: three highlights only; the full list is in the comparison table */}
+                                {/* phones: three highlights only; the full list is in the comparison table */}
                                 <ul className="pr-list pr-short">
                                     {i > 0 && <li className="pr-plus">Everything in {PLANS[i - 1].name}, plus</li>}
                                     {p.points.map(t => <li key={t}>{t}</li>)}
@@ -163,7 +163,7 @@ export function start() {
 }
 
 function setupPricing() {
-    const small = window.matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 1024px)');   // phones and upright tablets
+    const small = window.matchMedia('(max-width: 640px)');   // phones
 
     /* Pricing on phones: a Basic / Pro / Premium switch shows one plan card at a time */
     (function () {
@@ -261,7 +261,7 @@ export function initPricing() {
         box.tabIndex = 0;
         box.setAttribute('aria-expanded', 'false');
         const toggle = () => {
-            if (!window.matchMedia('(max-width: 600px), (orientation: portrait) and (max-width: 1024px)').matches) return;
+            if (!window.matchMedia('(max-width: 640px)').matches) return;
             const on = box.classList.toggle('is-open');
             box.setAttribute('aria-expanded', String(on));
         };
@@ -279,7 +279,7 @@ export function initPricing() {
 /* ---------- Plans and features (from FYTSI-Pricing.html) ---------- */
 const inr = n => n.toLocaleString('en-IN');
 
-/* points: the three highlights on the phone and upright-tablet cards */
+/* points: the three highlights on the phone cards */
 export const PLANS = [
     { id: 'basic', name: 'Basic', ribbon: 'Limited-time offer', tagline: 'Daily front-desk essentials.', month: 1499, monthWas: 1999, year: 14990, yearWas: 19990,
         points: ['Member profiles and attendance', 'Fee and dues tracking', 'Automatic payment reminders'] },
@@ -289,7 +289,7 @@ export const PLANS = [
         points: ['AI coach for members', 'AI workout and meal plans', 'AI business and revenue insights'] },
 ];
 
-/* card: one of the four points on each laptop and sideways-tablet plan card (summary replaces the name there);
+/* card: one of the four points on each laptop and tablet plan card (summary replaces the name there);
    every row is in the comparison table, opened by "Compare all features" */
 export const FEATURES = [
     { name: 'Owner and reception access', basic: 1, pro: 1, premium: 1 },
