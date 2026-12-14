@@ -15,6 +15,7 @@ import Download from '@/components/Download/Download';
 import FounderStory, { StoryPopup } from '@/components/FounderStory/FounderStory';
 import Footer from '@/components/Footer/Footer';
 import Extras from '@/components/Extras/Extras';
+import ChatBot from '@/components/ChatBot/ChatBot';
 
 export default function Home() {
     return (
@@ -38,6 +39,7 @@ export default function Home() {
             <StoryPopup />
             <Footer />
             <Extras />
+            <ChatBot />
         </>
     );
 }

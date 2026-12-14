@@ -179,6 +179,7 @@ function setupExtras() {
                 if (Date.now() - start < 30000) return;
                 if (store.get() === 'done' || ss.get('fyLeadAuto')) { clearInterval(timer); return; }
                 if (!pop.hidden) return;                       // form already open: wait until it closes
+                if (document.body.classList.contains('cb-open')) return;   // chatbot open: don't interrupt it
                 clearInterval(timer); ss.set('fyLeadAuto', 'shown');
                 if (window.matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 1024px)').matches && card) { card.hidden = false; document.body.classList.add('lc-on'); requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('is-in'))); }
                 else open('auto');

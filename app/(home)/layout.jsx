@@ -16,6 +16,7 @@ import '@/components/Download/Download.css';
 import '@/components/FounderStory/FounderStory.css';
 import '@/components/Footer/Footer.css';
 import '@/components/Extras/Extras.css';
+import '@/components/ChatBot/ChatBot.css';
 import '@/app/legal-pages.css';
 import Script from 'next/script';
 import SiteScripts from '@/components/SiteScripts';

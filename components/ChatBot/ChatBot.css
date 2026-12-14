@@ -1,0 +1,115 @@
+/* CHATBOT (prefix cb-). Loaded on the home page only, after Extras.css. */
+
+/* ---------- Chat button ----------
+   Larger screens: sits above the WhatsApp button, and "back to top" moves up one place. */
+.cb-btn { position: fixed; right: 22px; bottom: 90px; z-index: 150; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: linear-gradient(135deg, #FF8A1A, #E11D48); color: #fff; cursor: pointer; box-shadow: 0 14px 30px -6px rgba(225, 29, 72, .5); transition: transform .3s var(--ease-spring), bottom .3s; }
+.cb-btn:hover { transform: translateY(-4px) scale(1.06); }
+.go-top { bottom: 160px; }
+body.lc-on .cb-btn { bottom: 166px; }
+body.lc-on .go-top { bottom: 236px; }
+
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
+    body.has-bar .cb-btn { bottom: 160px; }
+    body.has-bar .go-top { bottom: 230px; }
+}
+
+/* Phones: one button only. It takes the WhatsApp button's place; WhatsApp is inside the chat. */
+@media (max-width: 640px) {
+    .whatsapp-float { display: none; }
+    .cb-btn { bottom: 22px; }
+    .go-top { bottom: 92px; }
+    body.has-bar .cb-btn { bottom: 92px; }
+    body.has-bar .go-top { bottom: 162px; }
+    body.lc-on .cb-btn { bottom: 98px; }
+    body.lc-on .go-top { bottom: 168px; }
+}
+
+/* ---------- Robot and icons ---------- */
+.cb-bot { width: 34px; height: 34px; fill: #fff; }
+.cb-bot-line { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.cb-bot-face { fill: #C2410C; }
+.cb-bot-face path { fill: none; stroke: #C2410C; stroke-width: 1.8; stroke-linecap: round; }
+.cb-bot-face circle { transform-box: fill-box; transform-origin: center; animation: cbBlink 5s infinite; }
+.cb-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cb-wa-ico { width: 19px; height: 19px; fill: currentColor; }
+.cb-face { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #FF8A1A, #E11D48); }
+.cb-face .cb-bot { width: 27px; height: 27px; }
+
+/* ---------- Chat window ---------- */
+body.cb-open :is(.cb-btn, .whatsapp-float, .go-top, .get-bar) { visibility: hidden; }
+
+.cb { position: fixed; right: 22px; bottom: 22px; z-index: 960; display: flex; flex-direction: column; width: 392px; height: min(620px, calc(100dvh - 110px)); overflow: hidden; border-radius: 24px; background: #F7F5F2; color: #1C1917; color-scheme: light; box-shadow: 0 30px 70px -18px rgba(0, 0, 0, .55), 0 0 0 1px rgba(28, 25, 23, .08); animation: cbIn .35s var(--ease-out-expo); }
+.cb[hidden] { display: none; }
+.cb:focus { outline: none; }
+.cb :is(a, button):focus-visible { outline: 2px solid #C2410C; outline-offset: 2px; }
+.cb button { cursor: pointer; }
+
+.cb-head { flex: none; display: flex; align-items: center; gap: 12px; padding: 16px 12px 16px 18px; background: radial-gradient(130% 180% at 0 0, #4A1D0B, #17110D 62%); color: #fff; }
+.cb-name { flex: 1; min-width: 0; }
+.cb-name h2 { margin: 0; font-family: var(--ff-head); font-size: 17px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; color: #fff; }
+.cb-name p { margin: 2px 0 0; font-size: 13px; line-height: 1.3; color: rgba(255, 255, 255, .74); }
+.cb-x { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; transition: background .2s; }
+.cb-x:hover { background: rgba(255, 255, 255, .12); }
+.cb .cb-x:focus-visible { outline-color: #FFB020; outline-offset: -3px; }
+
+.cb-log { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px; }
+
+/* start: greeting and question tiles */
+.cb-hi { margin: 0 2px 16px; font-size: 15px; line-height: 1.45; color: #57534E; }
+.cb-hi b { display: block; margin-bottom: 2px; font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; color: #1C1917; }
+.cb-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cb-menu > * { display: flex; align-items: center; gap: 10px; min-height: 66px; padding: 10px; border: 1px solid rgba(28, 25, 23, .09); border-radius: 16px; background: #fff; color: #1C1917; font: 600 13.5px/1.3 var(--ff-body); text-align: left; transition: border-color .2s, box-shadow .2s; }
+.cb-menu > *:hover { border-color: var(--c); box-shadow: 0 8px 18px -12px var(--c); }
+.cb-menu span { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
+
+/* conversation */
+.cb-turn { padding-bottom: 14px; animation: cbIn .35s var(--ease-out-expo); }
+.cb-me { width: fit-content; max-width: 82%; margin: 0 0 12px auto; padding: 10px 15px; border-radius: 18px 18px 5px 18px; background: #C2410C; color: #fff; font-size: 14.5px; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
+.cb-reply { display: flex; align-items: flex-start; gap: 8px; }
+.cb-reply .cb-face { width: 30px; height: 30px; }
+.cb-reply .cb-bot { width: 19px; height: 19px; }
+.cb-reply .cb-bot-face circle { animation: none; }
+.cb-msg { min-width: 0; padding: 12px 15px; border: 1px solid rgba(28, 25, 23, .08); border-radius: 5px 18px 18px 18px; background: #fff; font-size: 14.5px; line-height: 1.5; }
+.cb-msg p { margin: 0 0 8px; font-size: inherit; line-height: inherit; color: #292524; }
+.cb-msg p:last-child { margin-bottom: 0; }
+.cb-msg b { font-weight: 700; color: #1C1917; }
+.cb-msg p:not(.cb-price) > b { display: block; }
+.cb-msg .cb-price { display: flex; justify-content: space-between; gap: 20px; margin: 0; padding: 9px 0; border-top: 1px solid rgba(28, 25, 23, .1); }
+.cb-price span { text-align: right; font-weight: 700; }
+.cb-price small { display: block; font-size: 12.5px; font-weight: 400; color: #57534E; }
+.cb-link { display: flex; align-items: center; justify-content: center; min-height: 42px; margin-top: 10px; padding: 0 18px; border-radius: 12px; background: #1C1917; color: #fff; font-size: 14px; font-weight: 700; transition: background .2s; }
+.cb-link:hover { background: #C2410C; }
+
+.cb-asks { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 38px; }
+.cb-asks button { min-height: 40px; padding: 8px 14px; border: 1px solid rgba(194, 65, 12, .4); border-radius: 999px; background: #fff; color: #9A3412; font-size: 13.5px; font-weight: 600; text-align: left; transition: background .2s; }
+.cb-asks button:hover { background: #FFEDE2; }
+.cb-asks .cb-all { border-color: transparent; background: #E7E2DC; color: #292524; }
+.cb-asks .cb-all:hover { background: #DCD5CD; }
+
+/* type a question */
+.cb-form { flex: none; padding: 12px 14px 11px; border-top: 1px solid rgba(28, 25, 23, .08); background: #fff; }
+.cb-field { display: flex; align-items: center; gap: 6px; padding: 4px; border: 1px solid rgba(28, 25, 23, .2); border-radius: 999px; background: #fff; }
+.cb-field:focus-within { border-color: #C2410C; box-shadow: 0 0 0 3px rgba(194, 65, 12, .16); }
+.cb-field input { flex: 1; min-width: 0; height: 42px; padding: 0 6px 0 15px; border: 0; background: none; color: #1C1917; font: inherit; font-size: 16px; outline: none; }
+.cb-field input::placeholder { color: #6B645E; opacity: 1; }
+.cb-field button { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: #C2410C; color: #fff; transition: background .2s; }
+.cb-field button:disabled { background: #E7E2DC; color: #78716C; cursor: default; }
+.cb-form p { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 8px 0 0; font-size: 12px; line-height: 1.35; color: #57534E; }
+
+@media (max-width: 640px) {
+    .cb { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; height: min(630px, calc(100dvh - 88px)); }
+}
+@media (max-width: 385px) {
+    .cb-log { padding: 14px 12px; }
+    .cb-menu { gap: 8px; }
+    .cb-menu > * { gap: 8px; padding: 8px; font-size: 13px; }
+    .cb-menu span { width: 32px; height: 32px; }
+}
+
+@keyframes cbIn { from { opacity: 0; transform: translateY(14px); } }
+@keyframes cbBlink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .cb, .cb-turn, .cb-bot-face circle { animation: none; }
+    .cb-btn { transition: none; }
+}

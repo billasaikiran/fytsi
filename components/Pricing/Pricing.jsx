@@ -288,7 +288,7 @@ export const PLANS = [
 ];
 
 /* card: shown on the plan card (summary replaces the name there); every row is in the comparison table */
-const FEATURES = [
+export const FEATURES = [
     { name: 'Owner and reception access', basic: 1, pro: 1, premium: 1, card: 1 },
     { name: 'Member profiles and membership details', basic: 1, pro: 1, premium: 1, card: 1 },
     { name: 'Manual attendance tracking', basic: 1, pro: 1, premium: 1, card: 1 },
