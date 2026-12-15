@@ -147,7 +147,10 @@ export default function ChatBot() {
                     {turns.length > 0 && (
                         <div className="cb-asks">
                             {next.map(e => <button type="button" key={e.id} onClick={() => ask(e)}>{e.q}</button>)}
-                            <button className="cb-all" type="button" onClick={() => { setTurns([]); panel.current?.focus({ preventScroll: true }); }}>All questions</button>
+                            <div className="cb-nav">
+                                <button className="cb-all" type="button" onClick={() => { setTurns(list => list.slice(0, -1)); panel.current?.focus({ preventScroll: true }); }}>← Back</button>
+                                <button className="cb-all" type="button" onClick={() => { setTurns([]); panel.current?.focus({ preventScroll: true }); }}>All questions</button>
+                            </div>
                         </div>
                     )}
                 </div>
