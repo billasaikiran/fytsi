@@ -24,9 +24,9 @@ export default function Why() {
                 <div className="wrap why-wide">
                     <div className="fx-head">
                         <span className="label light">Features</span>
-                        <h2 className="fx-title" id="whyTitle">Everything Your Gym Needs <em>to Run Better.</em></h2>
+                        <h2 className="fx-title" id="whyTitle">Everything Your Gym Needs. <em>All in One Place.</em></h2>
                         <p className="fx-sub">
-                            From the first member check-in to the end-of-month review, FYTSI helps bring essential gym operations into one organised platform.
+                            Run daily operations. Manage your people. Know your numbers.
                         </p>
                     </div>
                     <div className="rail fx-rail" id="fxRail" tabIndex="0" aria-label="FYTSI features (scroll sideways)">
@@ -72,8 +72,8 @@ export default function Why() {
                                             <div className="fx-meta">
                                                 <span className="fx-label">Owner</span>
                                             </div>
-                                            <h3>Business Dashboard</h3>
-                                            <p>See key collections, membership activity and attendance in one place.</p>
+                                            <h3>Gym Owner Dashboard</h3>
+                                            <p>Your business at a glance. Collections, renewals and attendance in one view.</p>
                                             <ul className="fx-tags">
                                                 <li>Collections</li>
                                                 <li>Attendance</li>
@@ -135,8 +135,8 @@ export default function Why() {
                                             <div className="fx-meta">
                                                 <span className="fx-label">Check-in</span>
                                             </div>
-                                            <h3>QR Attendance</h3>
-                                            <p>Make member check-in easier with QR-based attendance on compatible phones or tablets.</p>
+                                            <h3>Smart QR Attendance</h3>
+                                            <p>Check-ins made easy. Scan, record and review visits.</p>
                                             <ul className="fx-tags">
                                                 <li>QR scan</li>
                                                 <li>Attendance</li>
@@ -210,7 +210,7 @@ export default function Why() {
                                                 <span className="fx-label">Core</span>
                                             </div>
                                             <h3>Member Management</h3>
-                                            <p>Keep member profiles and membership details organised.</p>
+                                            <p>Every member in one place. Profiles, plans and renewals.</p>
                                             <ul className="fx-tags">
                                                 <li>Profiles</li>
                                                 <li>Memberships</li>
@@ -265,8 +265,8 @@ export default function Why() {
                                             <div className="fx-meta">
                                                 <span className="fx-label">Coaching</span>
                                             </div>
-                                            <h3>Trainer &amp; Workout Management</h3>
-                                            <p>Organise trainer assignments and member workout plans.</p>
+                                            <h3>Trainer Management</h3>
+                                            <p>Trainers organised. Assign members and plan workouts.</p>
                                             <ul className="fx-tags">
                                                 <li>Assignments</li>
                                                 <li>Workout plans</li>
@@ -323,7 +323,7 @@ export default function Why() {
                                                 <span className="fx-label">Progress</span>
                                             </div>
                                             <h3>Progress Tracking</h3>
-                                            <p>Help members and trainers follow progress over time.</p>
+                                            <p>See real progress. Measurements, milestones and workouts.</p>
                                             <ul className="fx-tags">
                                                 <li>Members</li>
                                                 <li>Trainers</li>
@@ -373,8 +373,8 @@ export default function Why() {
                                             <div className="fx-meta">
                                                 <span className="fx-label">Payments</span>
                                             </div>
-                                            <h3>Payment Records</h3>
-                                            <p>Record collections, review pending dues and access payment history.</p>
+                                            <h3>Payments &amp; Collections</h3>
+                                            <p>Never miss a due. Record payments and track pending fees.</p>
                                             <ul className="fx-tags">
                                                 <li>Collections</li>
                                                 <li>Pending dues</li>
@@ -414,8 +414,8 @@ export default function Why() {
                                             <div className="fx-meta">
                                                 <span className="fx-label">Insights</span>
                                             </div>
-                                            <h3>Reports</h3>
-                                            <p>Review business and membership activity with available reports.</p>
+                                            <h3>Business Reports</h3>
+                                            <p>Know your numbers. Revenue, memberships and attendance trends.</p>
                                             <ul className="fx-tags">
                                                 <li>Business</li>
                                                 <li>Membership</li>
@@ -503,8 +503,8 @@ export default function Why() {
                                             <div className="fx-meta">
                                                 <span className="fx-label">All roles</span>
                                             </div>
-                                            <h3>One Connected Platform</h3>
-                                            <p>Owner, trainer, reception and member each get a role-based experience on one connected platform.</p>
+                                            <h3>Member Experience</h3>
+                                            <p>Everything members need. Workouts, nutrition, payments and updates.</p>
                                             <ul className="fx-tags">
                                                 <li>4 roles</li>
                                                 <li>One platform</li>
@@ -531,24 +531,24 @@ export default function Why() {
                     </button>
                     <div className="fx-cta" id="fxCta">
                         <span className="fx-invite">You’re invited</span>
-                        <h3>Get Your Gym Started with FYTSI <em>in Three Simple Steps.</em></h3>
+                        <h3>Getting Started with FYTSI <em>Is Simple.</em></h3>
                         <ol className="fx-steps">
                             <li>
                                 <i>1</i>
                                 <b>
-                                    <a className="fx-step-go" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Book your free demo</a>
+                                    <a className="fx-step-go" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Discover FYTSI</a>
                                 </b>
-                                <span>Tell us about your gym and see how FYTSI fits your daily operations.</span>
+                                <span>Book a free demo. See the platform. Pick your package.</span>
                             </li>
                             <li>
                                 <i>2</i>
                                 <b>Set up your gym</b>
-                                <span>Our team guides you through your gym profile, membership plans and team access.</span>
+                                <span>Add your gym profile, plans, staff roles and members.</span>
                             </li>
                             <li>
                                 <i>3</i>
-                                <b>Bring your team on board</b>
-                                <span>Start using the features included in your plan, including QR-based check-in where enabled.</span>
+                                <b>Connect your team</b>
+                                <span>Invite reception, trainers and members. Run your gym from one platform.</span>
                             </li>
                         </ol>
                         <div className="fx-steps-btns">

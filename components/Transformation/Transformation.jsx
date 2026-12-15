@@ -21,10 +21,10 @@ export default function Transformation() {
                 <div className="wrap gx-wrap">
                     <div className="gx-head">
                         <span className="gx-label">Before FYTSI → With FYTSI</span>
-                        <h2 className="gx-title" id="gxTitle">From Daily Admin to <em>a Gym That Runs in Sync.</em></h2>
+                        <h2 className="gx-title" id="gxTitle">A Smarter Way <em>to Run Your Gym.</em></h2>
                         <p className="gx-sub">
-                            <span className="d-full">Less time chasing information. More clarity across your gym. FYTSI brings key tasks into one connected workflow — helping owners, trainers, reception teams and members stay organised.</span>
-                            <span className="d-short">Less time chasing information. More clarity across your gym.</span>
+                            <span className="d-full">From attendance to payments, workouts to memberships — manage your entire gym in one place.</span>
+                            <span className="d-short">Attendance, payments, workouts and memberships — all in one place.</span>
                         </p>
                     </div>
                     <div className="tx" id="tx">
@@ -65,20 +65,6 @@ export default function Transformation() {
                         </div>
                     </div>
                     <p className="gx-note">Photos are illustrations.</p>
-                    <div className="gx-cta">
-                        <h3>Ready to bring your gym in sync?</h3>
-                        <p>Plans start at ₹1,499 a month. Compare Basic, Pro and Premium.</p>
-                        <div>
-                            <a className="gx-btn" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                                <svg aria-hidden="true">
-                                    <use href="#ic-wa" />
-                                </svg>
-                                Book a free demo
-                            </a>
-                            {' '}
-                            <a className="gx-btn ghost" href="#pricing">See pricing</a>
-                        </div>
-                    </div>
                 </div>
             </section>
         </>

@@ -32,10 +32,10 @@ export default function Shop() {
                                     <span>Store</span>
                                 </span>
                                 {' '}
-                                <span className="shp-line">Is on the Way.</span>
+                                <span className="shp-line">Coming Soon.</span>
                             </h2>
                         </div>
-                        <p className="shp-sub">We're working on a curated collection of fitness essentials for your training journey. Join our updates list to hear when the store launches.</p>
+                        <p className="shp-sub">Your fitness journey deserves the right essentials. Accessories, training gear and FYTSI merchandise. Launching soon.</p>
                     </div>
                 </div>
                 <div className="rail shp-rail" id="shopRail" tabIndex="0" aria-label="Upcoming FYTSI Store products (scroll sideways)">
@@ -44,7 +44,7 @@ export default function Shop() {
                 <p className="shp-foot wrap">
                     Product photos are for preview only. Products are not yet available to order.{' '}
                     <a href="https://wa.me/917794064866?text=Hi%20FYTSI!%20Please%20notify%20me%20when%20the%20FYTSI%20Shop%20launches." target="_blank" rel="noopener noreferrer">
-                        NOTIFY ME WHEN IT LAUNCHES →
+                        GET STORE LAUNCH UPDATES →
                     </a>
                 </p>
             </section>

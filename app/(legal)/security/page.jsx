@@ -5,11 +5,11 @@ export default function Page() {
     return (
         <>
             <title>Security at Fytsi — How We Protect Your Gym’s Data</title>
-            <meta name="description" content="How Fytsi protects gym data: encryption in transit and at rest, role-based access, verified sign-in, daily backups and DPDP Act 2023 aligned privacy." />
+            <meta name="description" content="How Fytsi protects gym data: encryption in transit and at rest, role-based access, account protection, backups and DPDP Act 2023 aligned privacy." />
             <link rel="canonical" href="https://www.fytsi.com/security" />
             <meta property="og:url" content="https://www.fytsi.com/security" />
             <meta property="og:title" content="Security at Fytsi — How We Protect Your Gym’s Data" />
-            <meta property="og:description" content="How Fytsi protects gym data: encryption in transit and at rest, role-based access, verified sign-in, daily backups and DPDP Act 2023 aligned privacy." />
+            <meta property="og:description" content="How Fytsi protects gym data: encryption in transit and at rest, role-based access, account protection, backups and DPDP Act 2023 aligned privacy." />
             {/* Logo, drawn once and reused everywhere with <svg><use href="#fy-logo"/></svg> */}
             <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
                 <defs>
@@ -362,516 +362,283 @@ export default function Page() {
                     <i />
                 </div>
                 {/* =====================================================
-                   SECURITY & PRIVACY  (prefix sc-)
+                   SECURITY  (same layout as Terms and Privacy, prefix lg-)
                    Zigzag rows: each protection = animated visual + its explanation, joined by a scroll spine.
                    Cipher/OTP visuals: security block in script.js; reveal, spine, tilt: sx block.
                    ===================================================== */}
-                <section className="sc" id="security" aria-labelledby="scTitle">
-                    <div className="sc-bg" aria-hidden="true">
+                <section className="lg-hero lg-hx">
+                    <div className="lg-blobs" aria-hidden="true">
+                        <i />
                         <i />
                         <i />
                     </div>
-                    <div className="wrap">
-                        <header className="sc-head">
-                            <span className="sc-label"><i aria-hidden="true" />Security</span>
-                            <h1 className="sc-title" id="scTitle">Your gym’s data, locked down. <em>Your members’ trust, kept.</em></h1>
-                            <p className="sc-sub">
-                                Member details, fee records and attendance history are the heart of your business. Here’s exactly how Fytsi keeps them safe, in plain words and without the jargon.
-                            </p>
-                            <ul className="sc-chips" aria-label="Security at a glance">
-                                <li>
+                    <div className="wrap lg-hero-grid">
+                        <div className="lg-hero-copy">
+                            <span className="sc-eyebrow"><i aria-hidden="true" />Security</span>
+                            <h1>Security at <em>FYTSI</em></h1>
+                            <p className="lg-hero-sub">Your Gym’s Data Deserves the Highest Level of Care. Security, privacy and controlled access are built in. We review our practices as FYTSI grows.</p>
+                            <div className="lg-meta">
+                                <span>
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <rect x="5" y="10.5" width="14" height="10" rx="2.5" />
-                                        <path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" />
+                                        <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+                                        <path d="M3.5 10h17M8 3v4M16 3v4" />
                                     </svg>
-                                    TLS in transit
+                                    Last updated 15 December 2026
+                                </span>
+                                <span>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9" />
+                                        <path d="M12 7v5l3.5 2" />
+                                    </svg>
+                                    About 3 min read
+                                </span>
+                            </div>
+                            <ul className="lg-promise" aria-label="Security at a glance">
+                                <li style={{ "--c1": "#FF2D78", "--c2": "#FF6A00" }}>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="m5 12.5 4.5 4.5L19 7.5" />
+                                    </svg>
+                                    Role-based access
                                 </li>
-                                <li>
+                                <li style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <ellipse cx="12" cy="6" rx="7" ry="2.8" />
-                                        <path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8" />
+                                        <path d="M18 6 6 18M6 6l12 12" />
                                     </svg>
-                                    Encrypted at rest
+                                    Never sold
                                 </li>
-                                <li>
+                                <li style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                                        <path d="M3 3v5h5M12 7.5V12l3 2" />
+                                        <circle cx="12" cy="12" r="9" />
+                                        <path d="M12 7v5l3.5 2" />
                                     </svg>
-                                    Daily backups
+                                    Your data stays yours
                                 </li>
-                                <li>
+                                <li style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M12 3 19.5 6v5.5c0 4.4-3.1 8.2-7.5 9.5-4.4-1.3-7.5-5.1-7.5-9.5V6z" />
-                                        <path d="m9 12 2.2 2.2L15.5 10" />
+                                        <path d="M12 3v18M5 21h14" />
                                     </svg>
-                                    DPDP Act 2023
+                                    Privacy by design
                                 </li>
                             </ul>
-                        </header>
-                        <div className="sz" data-sz="">
-                            <span className="sz-spine" aria-hidden="true">
+                        </div>
+                        <div className="lg-art" aria-hidden="true">
+                            <span className="lg-ring r1" />
+                            <span className="lg-ring r2">
+                                <i />
                                 <i />
                             </span>
-                            <div className="sz-row" id="encryption" style={{ "--a1": "#FF6A00", "--a2": "#FF2D78" }}>
-                                <div className="sz-vis">
-                                    <span className="sz-glow" aria-hidden="true" />
-                                    <div className="sz-card">
-                                        <div className="sc-stage" aria-hidden="true">
-                                            <span className="sc-status"><i />Encrypted</span>
-                                            <div className="sc-flow">
-                                                <div className="sc-node">
-                                                    <span className="sc-node-ic">
-                                                        <svg viewBox="0 0 24 24">
-                                                            <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
-                                                            <path d="M11 18.5h2" />
-                                                        </svg>
-                                                    </span>
-                                                    {' '}
-                                                    <b>Fytsi app</b>
-                                                    {' '}
-                                                    <small className="sc-plain">Ravi Kumar · ₹2,500</small>
-                                                </div>
-                                                <div className="sc-pipe">
-                                                    <span className="sc-pipe-line" />
-                                                    {' '}
-                                                    <span className="sc-packet" />
-                                                    <span className="sc-packet p2" />
-                                                    <span className="sc-packet p3" />
-                                                    {' '}
-                                                    <span className="sc-pipe-lock">
-                                                        <svg viewBox="0 0 24 24">
-                                                            <rect x="5" y="10.5" width="14" height="10" rx="2.5" />
-                                                            <path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" />
-                                                        </svg>
-                                                    </span>
-                                                    {' '}
-                                                    <span className="sc-pipe-tag">TLS</span>
-                                                </div>
-                                                <div className="sc-node">
-                                                    <span className="sc-node-ic hot">
-                                                        <svg viewBox="0 0 24 24">
-                                                            <ellipse cx="12" cy="6" rx="7" ry="2.8" />
-                                                            <path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8" />
-                                                        </svg>
-                                                    </span>
-                                                    {' '}
-                                                    <b>Secure cloud</b>
-                                                    {' '}
-                                                    <small className="sc-cipher" data-sc-cipher="">9f3a·c71e·b04d·e2</small>
-                                                </div>
-                                            </div>
-                                            <div className="sc-flow-legend">
-                                                <span><b>In transit</b> TLS</span>
-                                                <span><b>At rest</b> Encrypted storage</span>
-                                            </div>
-                                        </div>
-                                    </div>
+                            <div className="lg-doc">
+                                <div className="lg-doc-top">
+                                    <i />
+                                    <i />
+                                    <i />
+                                    <b>Your gym’s data</b>
                                 </div>
-                                <span className="sz-node" aria-hidden="true">
-                                    <b>01</b>
-                                </span>
-                                <div className="sz-copy">
-                                    <span className="sz-kicker">
-                                        <i aria-hidden="true">
-                                            <svg viewBox="0 0 24 24">
-                                                <rect x="5" y="10.5" width="14" height="10" rx="2.5" />
-                                                <path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" />
-                                            </svg>
-                                        </i>
-                                        01 · Encryption
-                                    </span>
-                                    <h2>Locked the moment it leaves the phone</h2>
-                                    <p className="sz-lead">
-                                        Every check-in, payment and member record is encrypted before it travels, and stays encrypted while it’s stored. Anyone who intercepted it would see only scrambled code.
-                                    </p>
-                                    <ul className="sz-points">
-                                        <li>
-                                            <b>In transit</b>
-                                            <span>Data between the Fytsi app and our servers moves over TLS, the technology behind the padlock in your browser.</span>
-                                        </li>
-                                        <li>
-                                            <b>At rest</b>
-                                            <span>Records on our servers are stored encrypted, so they can’t be read without the keys.</span>
-                                        </li>
-                                        <li>
-                                            <b>Always on</b>
-                                            <span>Encryption is switched on by default for every gym. There’s nothing for you to set up.</span>
-                                        </li>
-                                    </ul>
+                                <div className="lg-row">
+                                    <span>Owner of the data</span>
+                                    <em className="lg-tg on">Your gym</em>
                                 </div>
+                                <div className="lg-row">
+                                    <span>Access by role</span>
+                                    <em className="lg-tg on">On</em>
+                                </div>
+                                <div className="lg-row">
+                                    <span>Sold to others</span>
+                                    <em className="lg-tg off">Never</em>
+                                </div>
+                                <div className="lg-row">
+                                    <span>Ad trackers</span>
+                                    <em className="lg-tg off">None</em>
+                                </div>
+                                <div className="lg-scan" />
                             </div>
-                            <div className="sz-row flip" id="access" style={{ "--a1": "#8B5CF6", "--a2": "#EC4899" }}>
-                                <div className="sz-vis">
-                                    <span className="sz-glow" aria-hidden="true" />
-                                    <div className="sz-card">
-                                        <div className="sc-stage sc-stage-table">
-                                            <div className="sc-matrix" role="table" aria-label="Who can see what, by role">
-                                                <div className="sc-mrow sc-mhead" role="row">
-                                                    <span role="columnheader">Role</span>
-                                                    <span role="columnheader">Members</span>
-                                                    <span role="columnheader">Attendance</span>
-                                                    <span role="columnheader">Revenue</span>
-                                                </div>
-                                                <div className="sc-mrow" role="row">
-                                                    <span role="rowheader">Owner</span>
-                                                    <span role="cell" className="ok">
-                                                        <span className="sr">Full access</span>
-                                                    </span>
-                                                    <span role="cell" className="ok">
-                                                        <span className="sr">Full access</span>
-                                                    </span>
-                                                    <span role="cell" className="ok">
-                                                        <span className="sr">Full access</span>
-                                                    </span>
-                                                </div>
-                                                <div className="sc-mrow" role="row">
-                                                    <span role="rowheader">Trainer</span>
-                                                    <span role="cell" className="ok">
-                                                        <span className="sr">Full access</span>
-                                                    </span>
-                                                    <span role="cell" className="ok">
-                                                        <span className="sr">Full access</span>
-                                                    </span>
-                                                    <span role="cell" className="no">
-                                                        <span className="sr">No access</span>
-                                                    </span>
-                                                </div>
-                                                <div className="sc-mrow" role="row">
-                                                    <span role="rowheader">Front desk</span>
-                                                    <span role="cell" className="ok">
-                                                        <span className="sr">Full access</span>
-                                                    </span>
-                                                    <span role="cell" className="ok">
-                                                        <span className="sr">Full access</span>
-                                                    </span>
-                                                    <span role="cell" className="no">
-                                                        <span className="sr">No access</span>
-                                                    </span>
-                                                </div>
-                                                <div className="sc-mrow" role="row">
-                                                    <span role="rowheader">Member</span>
-                                                    <span role="cell" className="own">Own</span>
-                                                    <span role="cell" className="own">Own</span>
-                                                    <span role="cell" className="no">
-                                                        <span className="sr">No access</span>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <ul className="sc-legend" aria-label="Legend">
-                                                <li><span className="ok" aria-hidden="true" />Full access</li>
-                                                <li><span className="own" aria-hidden="true">Own</span>Only their own records</li>
-                                                <li><span className="no" aria-hidden="true" />No access</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <span className="sz-node" aria-hidden="true">
-                                    <b>02</b>
-                                </span>
-                                <div className="sz-copy">
-                                    <span className="sz-kicker">
-                                        <i aria-hidden="true">
-                                            <svg viewBox="0 0 24 24">
-                                                <circle cx="8" cy="14" r="4" />
-                                                <path d="m11 11 9-9M17 5l2 2M15 7l2 2" />
-                                            </svg>
-                                        </i>
-                                        02 · Access control
-                                    </span>
-                                    <h2>Everyone sees exactly what their job needs</h2>
-                                    <p className="sz-lead">
-                                        A gym runs on a team, but not everyone should see everything. Fytsi gives each person a role, and that role decides what they can open.
-                                    </p>
-                                    <ul className="sz-points">
-                                        <li>
-                                            <b>Owners</b>
-                                            <span>The full picture: revenue, fee records and every report.</span>
-                                        </li>
-                                        <li>
-                                            <b>Trainers and front desk</b>
-                                            <span>Members and attendance for their daily work. Revenue stays hidden.</span>
-                                        </li>
-                                        <li>
-                                            <b>Members</b>
-                                            <span>Only their own profile, visits and workout plan.</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div className="sz-row" id="sign-in" style={{ "--a1": "#06B6D4", "--a2": "#3B82F6" }}>
-                                <div className="sz-vis">
-                                    <span className="sz-glow" aria-hidden="true" />
-                                    <div className="sz-card">
-                                        <div className="sc-stage sc-otp" aria-hidden="true">
-                                            <span className="sc-status sc-otp-ok"><i />Verified mobile</span>
-                                            <div className="sc-otp-boxes" data-sc-otp="">
-                                                <i />
-                                                <i />
-                                                <i />
-                                                <i />
-                                                <i />
-                                                <i />
-                                            </div>
-                                            <span className="sc-otp-num">Code sent to +91 98•• •••210</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <span className="sz-node" aria-hidden="true">
-                                    <b>03</b>
-                                </span>
-                                <div className="sz-copy">
-                                    <span className="sz-kicker">
-                                        <i aria-hidden="true">
-                                            <svg viewBox="0 0 24 24">
-                                                <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
-                                                <path d="M11 18.5h2" />
-                                            </svg>
-                                        </i>
-                                        03 · Sign-in
-                                    </span>
-                                    <h2>Only the right phone gets in</h2>
-                                    <p className="sz-lead">
-                                        No shared passwords written on a sticky note at the front desk. Every account is tied to a verified mobile number and opened with a one-time code.
-                                    </p>
-                                    <ul className="sz-points">
-                                        <li>
-                                            <b>Verified numbers</b>
-                                            <span>Each account belongs to one real, verified mobile number.</span>
-                                        </li>
-                                        <li>
-                                            <b>One-time codes</b>
-                                            <span>A fresh code is sent at sign-in, so there’s no password to guess or leak.</span>
-                                        </li>
-                                        <li>
-                                            <b>One-tap revoke</b>
-                                            <span>If a trainer leaves or loses their phone, remove their access in a single tap.</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div className="sz-row flip" id="backups" style={{ "--a1": "#10B981", "--a2": "#0EA5E9" }}>
-                                <div className="sz-vis">
-                                    <span className="sz-glow" aria-hidden="true" />
-                                    <div className="sz-card">
-                                        <div className="sc-stage sc-backup" aria-hidden="true">
-                                            <div className="sc-backup-head">
-                                                <b>Backup status</b>
-                                                <span className="sc-status"><i />Protected</span>
-                                            </div>
-                                            <p className="sc-backup-last">
-                                                <span className="tick" />
-                                                Last backup completed
-                                                <small>Daily automated backup · Illustrative status</small>
-                                            </p>
-                                            <div className="sc-week">
-                                                <span><i />M</span>
-                                                <span><i />T</span>
-                                                <span><i />W</span>
-                                                <span><i />T</span>
-                                                <span><i />F</span>
-                                                <span><i />S</span>
-                                                <span className="today"><i />S</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <span className="sz-node" aria-hidden="true">
-                                    <b>04</b>
-                                </span>
-                                <div className="sz-copy">
-                                    <span className="sz-kicker">
-                                        <i aria-hidden="true">
-                                            <svg viewBox="0 0 24 24">
-                                                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                                                <path d="M3 3v5h5M12 7.5V12l3 2" />
-                                            </svg>
-                                        </i>
-                                        04 · Backups
-                                    </span>
-                                    <h2>A bad day never becomes lost data</h2>
-                                    <p className="sz-lead">
-                                        Phones get dropped, stolen and replaced. Your gym’s records don’t depend on any one device, because they’re backed up automatically every day.
-                                    </p>
-                                    <ul className="sz-points">
-                                        <li>
-                                            <b>Every day, automatically</b>
-                                            <span>No buttons to press and no reminders to set.</span>
-                                        </li>
-                                        <li>
-                                            <b>Everything that matters</b>
-                                            <span>Members, memberships, fee records and attendance history.</span>
-                                        </li>
-                                        <li>
-                                            <b>Back in minutes</b>
-                                            <span>Sign in on a new phone and your data is right where you left it.</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div className="sz-row" id="your-data" style={{ "--a1": "#F59E0B", "--a2": "#EF4444" }}>
-                                <div className="sz-vis">
-                                    <span className="sz-glow" aria-hidden="true" />
-                                    <div className="sz-card">
-                                        <div className="sc-stage sc-export" aria-hidden="true">
-                                            <div className="sc-file">
-                                                <span className="sc-file-ic">
-                                                    <svg viewBox="0 0 24 24">
-                                                        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                                        <path d="M14 3v5h5" />
-                                                    </svg>
-                                                </span>
-                                                {' '}
-                                                <span className="sc-file-name">
-                                                    <b>gym-data-export</b>
-                                                    <small>Members · Attendance · Payments</small>
-                                                </span>
-                                                {' '}
-                                                <span className="sc-status"><i />Ready</span>
-                                            </div>
-                                            <div className="sc-bar">
-                                                <i />
-                                            </div>
-                                            <span className="sc-dl">
-                                                <svg viewBox="0 0 24 24">
-                                                    <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
-                                                </svg>
-                                                Export all data
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <span className="sz-node" aria-hidden="true">
-                                    <b>05</b>
-                                </span>
-                                <div className="sz-copy">
-                                    <span className="sz-kicker">
-                                        <i aria-hidden="true">
-                                            <svg viewBox="0 0 24 24">
-                                                <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
-                                            </svg>
-                                        </i>
-                                        05 · Ownership
-                                    </span>
-                                    <h2>Your data works for your gym, not for us</h2>
-                                    <p className="sz-lead">
-                                        The members you sign up and the records you build belong to your gym. Our job is to look after them, never to profit from them.
-                                    </p>
-                                    <ul className="sz-points">
-                                        <li>
-                                            <b>Never sold</b>
-                                            <span>We don’t sell your data to anyone. Not now, not ever.</span>
-                                        </li>
-                                        <li>
-                                            <b>No advertisers</b>
-                                            <span>Your members’ details are never shared for ads or marketing.</span>
-                                        </li>
-                                        <li>
-                                            <b>Take it with you</b>
-                                            <span>
-                                                Ask for a full export of your gym’s data at any time by writing to{' '}
-                                                <a href="mailto:contact@fytsi.com">contact@fytsi.com</a>
-                                                .
-                                            </span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div className="sz-row flip" id="privacy" style={{ "--a1": "#F43F5E", "--a2": "#8B5CF6" }}>
-                                <div className="sz-vis">
-                                    <span className="sz-glow" aria-hidden="true" />
-                                    <div className="sz-card">
-                                        <div className="sc-stage sz-priv" aria-hidden="true">
-                                            <span className="sz-radar" />
-                                            <span className="sz-radar r2" />
-                                            <span className="sz-radar r3" />
-                                            {' '}
-                                            <span className="sz-ring" />
-                                            <div className="sz-shield">
-                                                <svg viewBox="0 0 64 64">
-                                                    <defs>
-                                                        <linearGradient id="sxSh" x1="0" y1="0" x2="1" y2="1">
-                                                            <stop offset="0" stopColor="#F43F5E" />
-                                                            <stop offset="1" stopColor="#8B5CF6" />
-                                                        </linearGradient>
-                                                    </defs>
-                                                    <path d="M32 4 55 13v17c0 14-9.6 25.6-23 30-13.4-4.4-23-16-23-30V13z" fill="url(#sxSh)" />
-                                                    <path d="M32 9.5 50 16.6v13.2c0 11.2-7.4 20.5-18 24.3" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="2" />
-                                                    <path className="sz-chk" pathLength="1" d="m21.5 32 7.5 7.5 13.5-14.5" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-                                                </svg>
-                                            </div>
-                                            <span className="sz-chip c1"><i />Never sold</span>
-                                            {' '}
-                                            <span className="sz-chip c2"><i />No ad trackers</span>
-                                            {' '}
-                                            <span className="sz-chip c3"><i />Minimal data</span>
-                                            {' '}
-                                            <span className="sz-chip c4"><i />DPDP Act 2023</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <span className="sz-node" aria-hidden="true">
-                                    <b>06</b>
-                                </span>
-                                <div className="sz-copy">
-                                    <span className="sz-kicker">
-                                        <i aria-hidden="true">
-                                            <svg viewBox="0 0 24 24">
-                                                <path d="M12 3 19.5 6v5.5c0 4.4-3.1 8.2-7.5 9.5-4.4-1.3-7.5-5.1-7.5-9.5V6z" />
-                                                <path d="m9 12 2.2 2.2L15.5 10" />
-                                            </svg>
-                                        </i>
-                                        06 · Privacy by design
-                                    </span>
-                                    <h2>We collect only what’s needed</h2>
-                                    <p className="sz-lead">
-                                        Less data stored means less that can go wrong. We ask only for what Fytsi needs to run your gym, and handle it in line with India’s Digital Personal Data Protection Act, 2023.
-                                    </p>
-                                    <ul className="sz-points">
-                                        <li>
-                                            <b>Minimal by design</b>
-                                            <span>No unnecessary personal details and no tracking for ads.</span>
-                                        </li>
-                                        <li>
-                                            <b>Rights respected</b>
-                                            <span>Members can ask to see, correct or delete their data through their gym.</span>
-                                        </li>
-                                        <li>
-                                            <b>Written down clearly</b>
-                                            <span>Read exactly what we collect and why in our <a href="/privacy-policy">Privacy Policy</a>.</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
+                            <span className="lg-fl f1"><i style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }} />Role-based access</span>
+                            {' '}
+                            <span className="lg-fl f2"><i style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }} />Privacy by design</span>
+                            {' '}
+                            <span className="lg-fl f3"><i style={{ "--c1": "#FF2D78", "--c2": "#FF6A00" }} />Never sold</span>
                         </div>
-                        <div className="sz-end">
-                            <div className="sz-report">
-                                <span className="sz-report-ic" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M12 3 2.5 20h19z" />
-                                        <path d="M12 10v4.5M12 17.2h.01" />
-                                    </svg>
-                                </span>
-                                <div id="report">
-                                    <h2>Found a security issue?</h2>
-                                    <p>
-                                        Email{' '}
-                                        <a href="mailto:contact@fytsi.com?subject=Security%20issue">contact@fytsi.com</a>
-                                        {' '}with the subject “Security issue”. Please don’t share details publicly until we’ve fixed it.
-                                    </p>
+                    </div>
+                </section>
+                <section className="lg">
+                    <div className="wrap lg-wrap">
+                        <aside className="lg-toc" aria-label="On this page">
+                            <span>On this page</span>
+                            <nav>
+                                <a href="#encryption">Encryption</a>
+                                {' '}
+                                <a href="#access">Role-based access</a>
+                                {' '}
+                                <a href="#sign-in">Account protection</a>
+                                {' '}
+                                <a href="#backups">Backups and recovery</a>
+                                {' '}
+                                <a href="#your-data">Data ownership</a>
+                                {' '}
+                                <a href="#monitoring">Monitoring</a>
+                                {' '}
+                                <a href="#privacy">Privacy by design</a>
+                                {' '}
+                                <a href="#report">Security contact</a>
+                            </nav>
+                        </aside>
+                        <article className="lg-body">
+                            <p className="lg-lead">
+                                Member details, fee records and attendance history are the heart of your gym. This page explains, in plain words, how FYTSI protects them.
+                            </p>
+                            <div className="lg-glance lg-rv" aria-label="The short version">
+                                <span className="lg-glance-t">The short version</span>
+                                <div className="lg-glance-grid">
+                                    <div style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
+                                        <b>Right access only</b>
+                                        <span>Each role sees only what its work needs.</span>
+                                    </div>
+                                    <div style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
+                                        <b>Never sold</b>
+                                        <span>No advertisers, no data brokers.</span>
+                                    </div>
+                                    <div style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
+                                        <b>Your data stays yours</b>
+                                        <span>Your gym owns its member records.</span>
+                                    </div>
+                                    <div style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
+                                        <b>Only what’s needed</b>
+                                        <span>We collect only what FYTSI needs.</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div className="sz-ask">
-                                <div>
-                                    <strong>Still have a question?</strong>
-                                    <span>We’ll walk you through how your gym’s data is handled.</span>
-                                </div>
-                                <a className="sc-btn main" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                                    Book a free demo{' '}
-                                    <span aria-hidden="true">→</span>
-                                </a>
-                            </div>
-                        </div>
+                            <section className="lg-sec lg-rv" id="encryption" style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>01</small>
+                                        <h2>Encryption in transit and at rest</h2>
+                                    </div>
+                                </header>
+                                <p>Connections to FYTSI are protected using <mark className="lg-todo">[TLS version / configuration]</mark>. Data stored by FYTSI and its providers is protected using <mark className="lg-todo">[encryption-at-rest details]</mark>.</p>
+                            </section>
+                            <section className="lg-sec lg-rv" id="access" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>02</small>
+                                        <h2>Role-based access</h2>
+                                    </div>
+                                </header>
+                                <p>FYTSI uses role-based permissions to help ensure users can access only the information and features appropriate to their role.</p>
+                                <ul>
+                                    <li><strong>Owners:</strong> the full picture — revenue, fee records and every report.</li>
+                                    <li><strong>Trainers and reception:</strong> members and attendance for their daily work.</li>
+                                    <li><strong>Members:</strong> only their own profile, visits and workout plan.</li>
+                                </ul>
+                            </section>
+                            <section className="lg-sec lg-rv" id="sign-in" style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>03</small>
+                                        <h2>Authentication and account protection</h2>
+                                    </div>
+                                </header>
+                                <p>FYTSI uses <mark className="lg-todo">[authentication methods]</mark> to help protect accounts. Each person signs in to their own account, and the gym owner can remove someone’s access when they leave. <mark className="lg-todo">[session expiry, account recovery and abuse protections]</mark></p>
+                            </section>
+                            <section className="lg-sec lg-rv" id="backups" style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>04</small>
+                                        <h2>Backups and recovery</h2>
+                                    </div>
+                                </header>
+                                <p>We maintain backups according to <mark className="lg-todo">[backup schedule]</mark> and periodically test recovery procedures. Your gym’s records are stored on our servers, not on any one phone.</p>
+                            </section>
+                            <section className="lg-sec lg-rv" id="your-data" style={{ "--c1": "#F59E0B", "--c2": "#EF4444" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>05</small>
+                                        <h2>Data ownership and customer control</h2>
+                                    </div>
+                                </header>
+                                <p>Gyms retain their rights in the business and member information they submit to FYTSI. Access, export, retention and deletion are governed by the service agreement and <a href="/privacy-policy">Privacy Policy</a>.</p>
+                                <p>We never sell your data and never share it with advertisers. To ask for an export, write to <a href="mailto:contact@fytsi.com">contact@fytsi.com</a>.</p>
+                            </section>
+                            <section className="lg-sec lg-rv" id="monitoring" style={{ "--c1": "#6366F1", "--c2": "#A855F7" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>06</small>
+                                        <h2>Monitoring and incident response</h2>
+                                    </div>
+                                </header>
+                                <p><mark className="lg-todo">[describe only implemented logging, alerting, dependency updates, vulnerability testing, incident response, breach assessment and notification procedures]</mark></p>
+                            </section>
+                            <section className="lg-sec lg-rv" id="privacy" style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>07</small>
+                                        <h2>Privacy by design</h2>
+                                    </div>
+                                </header>
+                                <p>We aim to collect and use only the information needed to provide and improve FYTSI. Access to information is limited according to role and business need. Read more in our <a href="/privacy-policy">Privacy Policy</a>.</p>
+                            </section>
+                            <section className="lg-sec lg-rv" id="report" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>08</small>
+                                        <h2>Security contact</h2>
+                                    </div>
+                                </header>
+                                <p className="lg-card">
+                                    <strong>Security concerns:</strong>{' '}<a href="mailto:contact@fytsi.com?subject=Security%20issue">contact@fytsi.com</a> (subject “Security issue”)
+                                    <br />
+                                    <strong>Privacy requests:</strong>{' '}<a href="mailto:contact@fytsi.com?subject=Privacy%20request">contact@fytsi.com</a> (subject “Privacy request”)
+                                </p>
+                                <p>Please don’t share details of a security issue publicly until we’ve fixed it.</p>
+                            </section>
+                        </article>
                     </div>
                 </section>
             </main>
@@ -888,8 +655,8 @@ export default function Page() {
                     <button className="ld-x" type="button" data-ld-close="" aria-label="Close">×</button>
                     <div className="ld-form-wrap">
                         <span className="ld-tag">Free demo · No obligation</span>
-                        <h3 id="ldTitle">Let's See What FYTSI Can Do <em>for Your Gym.</em></h3>
-                        <p className="ld-sub">Share a few details and our team will contact you to arrange a free, no-obligation demo.</p>
+                        <h3 id="ldTitle">Let's Build a Smarter Gym <em>Together.</em></h3>
+                        <p className="ld-sub">Tell us about your gym. We’ll contact you to set up your free demo.</p>
                         <form className="ld-form" id="leadForm" noValidate>
                             <label>
                                 <span>Your name</span>
@@ -914,7 +681,7 @@ export default function Page() {
                                 </div>
                             </label>
                             <p className="ld-err" id="leadErr" aria-live="polite" />
-                            <button className="ld-send" type="submit">BOOK MY FREE DEMO</button>
+                            <button className="ld-send" type="submit">SCHEDULE MY FREE DEMO</button>
                             <p className="ld-note">By submitting, you agree that the FYTSI team may contact you about your demo request. Read our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
                         </form>
                     </div>

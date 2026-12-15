@@ -45,7 +45,7 @@ export default function Footer() {
                                     </svg>
                                 </span>
                             </a>
-                            <p>A connected gym management platform helping owners, trainers, reception teams and members work better together.</p>
+                            <p>Smart gym management. Owners, trainers, reception and members — connected.</p>
                             <p className="ft-company">A product of <strong>Ramagiri Essor Private Limited</strong></p>
                             <a className="ft-mail" href="mailto:contact@fytsi.com">
                                 <svg viewBox="0 0 24 24" aria-hidden="true">

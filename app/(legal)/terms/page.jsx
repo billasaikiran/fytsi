@@ -378,14 +378,14 @@ export default function Page() {
                                         <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
                                         <path d="M3.5 10h17M8 3v4M16 3v4" />
                                     </svg>
-                                    Last updated 4 December 2026
+                                    Last updated 15 December 2026
                                 </span>
                                 <span>
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
                                         <circle cx="12" cy="12" r="9" />
                                         <path d="M12 7v5l3.5 2" />
                                     </svg>
-                                    About 6 min read
+                                    About 9 min read
                                 </span>
                             </div>
                             <ul className="lg-promise" aria-label="What these terms mean for you">
@@ -460,33 +460,41 @@ export default function Page() {
                         <aside className="lg-toc" aria-label="On this page">
                             <span>On this page</span>
                             <nav>
-                                <a href="#about">Who we are</a>
+                                <a href="#about">About these terms</a>
                                 {' '}
-                                <a href="#accept">Accepting these terms</a>
+                                <a href="#accept">Acceptance</a>
                                 {' '}
-                                <a href="#accounts">Accounts</a>
+                                <a href="#accounts">Accounts and access</a>
                                 {' '}
-                                <a href="#plans">Plans, payments and renewals</a>
+                                <a href="#service">The service</a>
                                 {' '}
-                                <a href="#gyms">Gyms and their members</a>
+                                <a href="#fees">Plans and payment</a>
+                                {' '}
+                                <a href="#renewal">Renewal and refunds</a>
+                                {' '}
+                                <a href="#gyms">Gyms and members</a>
                                 {' '}
                                 <a href="#use">Acceptable use</a>
                                 {' '}
-                                <a href="#content">Your data and content</a>
+                                <a href="#data">Your data</a>
                                 {' '}
-                                <a href="#ip">Our brand and software</a>
+                                <a href="#ip">Brand and software</a>
                                 {' '}
-                                <a href="#availability">Service availability</a>
+                                <a href="#third">Third parties</a>
                                 {' '}
-                                <a href="#liability">Limits of our responsibility</a>
+                                <a href="#support">Availability and support</a>
                                 {' '}
-                                <a href="#ending">Ending the service</a>
+                                <a href="#ai">AI features</a>
+                                {' '}
+                                <a href="#end">Termination</a>
+                                {' '}
+                                <a href="#liability">Liability</a>
                                 {' '}
                                 <a href="#law">Governing law</a>
                                 {' '}
-                                <a href="#changes">Changes to these terms</a>
+                                <a href="#changes">Changes</a>
                                 {' '}
-                                <a href="#contact">Contact us</a>
+                                <a href="#contact">Contact</a>
                             </nav>
                         </aside>
                         <article className="lg-body">
@@ -518,286 +526,310 @@ export default function Page() {
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <path d="M4 21V8l8-5 8 5v13" />
-                                            <path d="M9 21v-6h6v6M4 21h16" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>01</small>
-                                        <h2>Who we are</h2>
+                                        <h2>About these terms</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    Fytsi is a gym management product of{' '}
-                                    <strong>Ramagiri Essor Private Limited</strong>
-                                    {' '}(“Fytsi”, “we”, “us”), a company registered in India. Registered office:{' '}
-                                    <mark className="lg-todo">[registered office address]</mark>
-                                    .
-                                </p>
-                                <p>
-                                    These Terms and Conditions (“Terms”) apply to the Fytsi website, the Fytsi apps for owners, trainers, reception and members, and any related services (together, the “Service”).
-                                </p>
+                                <p>These Terms govern access to and use of the FYTSI website, applications and related services (the “Service”). FYTSI is operated by <strong>Ramagiri Essor Private Limited</strong>, registered at <mark className="lg-todo">[insert address]</mark> (“FYTSI”, “we”, “us” or “our”).</p>
                             </section>
                             <section className="lg-sec lg-rv" id="accept" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <path d="M6 3h9l4 4v14H6z" />
-                                            <path d="M14 3v5h5M9 13h7M9 17h5" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>02</small>
-                                        <h2>Accepting these terms</h2>
+                                        <h2>Acceptance and authority</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    By creating an account, signing up for a plan or using the Service, you agree to these Terms and to our{' '}
-                                    <a href="/privacy-policy">Privacy Policy</a>
-                                    . If you do not agree, please do not use the Service.
-                                </p>
-                                <p>If you use Fytsi on behalf of a gym or business, you confirm that you are allowed to accept these Terms for it.</p>
+                                <p>By accessing or using the Service, you agree to these Terms and our <a href="/privacy-policy">Privacy Policy</a>. If you use FYTSI on behalf of a gym or organisation, you confirm that you are authorised to bind that organisation. If you do not agree, do not use the Service.</p>
                             </section>
                             <section className="lg-sec lg-rv" id="accounts" style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <circle cx="12" cy="8" r="3.6" />
-                                            <path d="M4.5 20.5c0-4 3.4-6.8 7.5-6.8s7.5 2.8 7.5 6.8" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>03</small>
-                                        <h2>Accounts</h2>
+                                        <h2>Accounts and access</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    You must give accurate details when you sign up and keep them up to date. You are responsible for everything done through your account, so keep your login details private and tell us straight away at{' '}
-                                    <a href="mailto:contact@fytsi.com">contact@fytsi.com</a>
-                                    {' '}if you think someone else has used them.
-                                </p>
-                                <p>Gym owners decide who on their team (trainers, reception staff) gets access, and are responsible for removing access when someone leaves.</p>
+                                <p>You must provide accurate information, protect your login details and tell us promptly at <a href="mailto:contact@fytsi.com">contact@fytsi.com</a> if you suspect unauthorised access.</p>
+                                <p>The gym account administrator is responsible for assigning appropriate roles and removing access when staff or members no longer need it. <mark className="lg-todo">[account eligibility and verification]</mark></p>
                             </section>
-                            <section className="lg-sec lg-rv" id="plans" style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
+                            <section className="lg-sec lg-rv" id="service" style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
-                                            <path d="M3 10h18M7 15h4" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>04</small>
-                                        <h2>Plans, payments and renewals</h2>
+                                        <h2>Service description and changes</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    Paid plans are billed in advance, monthly or for the period you choose. Current prices are shown on our{' '}
-                                    <a href="/#pricing">pricing</a>
-                                    {' '}section and are in Indian Rupees (INR) unless stated otherwise. Applicable taxes such as GST are added where required.
-                                </p>
-                                <p>
-                                    Plans renew automatically at the end of each period unless you cancel before the renewal date. If a payment fails, we may pause access to paid features until it is settled.
-                                </p>
-                                <p>Refunds: <mark className="lg-todo">[refund rule, e.g. fees already paid are non-refundable except where required by law]</mark>.</p>
-                                <p>If we change our prices, we will tell you in advance; the new price applies from your next renewal.</p>
+                                <p>FYTSI provides gym management features for owners, trainers, reception staff and members, on compatible phones and tablets with an internet connection. Some features may be offered as beta or preview features. <mark className="lg-todo">[confirm supported devices and service dependencies]</mark></p>
+                                <p>Features may change or be updated. We will tell you about material changes, interruptions or retirement of features <mark className="lg-todo">[how they will be communicated]</mark>.</p>
                             </section>
-                            <section className="lg-sec lg-rv" id="gyms" style={{ "--c1": "#F59E0B", "--c2": "#EF4444" }}>
+                            <section className="lg-sec lg-rv" id="fees" style={{ "--c1": "#F59E0B", "--c2": "#EF4444" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <circle cx="9" cy="8" r="3.2" />
-                                            <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-                                            <circle cx="17" cy="9" r="2.4" />
-                                            <path d="M16 14.2c2.9.3 5 2.7 5 5.8" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>05</small>
-                                        <h2>Gyms and their members</h2>
+                                        <h2>Plans, fees, taxes and payment</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    Gyms use Fytsi to manage their own members, fees and workouts. The gym, not Fytsi, sets its own membership prices, rules and refunds for its members. Any dispute about a gym membership is between the member and the gym.
-                                </p>
-                                <p>Gyms must have their members’ permission to add their details to Fytsi and must use that data only for running the gym.</p>
+                                <p>The current Basic, Pro and Premium prices are shown in our <a href="/#pricing">pricing section</a> or order form. Prices are in Indian Rupees (INR); applicable taxes such as GST are added where required.</p>
+                                <p>Plans are billed monthly or yearly, in advance. Payment methods: <mark className="lg-todo">[insert]</mark>. Invoices: <mark className="lg-todo">[insert invoice process]</mark>. If a payment fails, we may pause access to paid features until it is settled <mark className="lg-todo">[grace period, if any]</mark>. If we change our prices, we will tell you in advance and the new price applies from your next renewal.</p>
+                                <p>Online collection of member payments is available only where it is enabled for your plan.</p>
                             </section>
-                            <section className="lg-sec lg-rv" id="use" style={{ "--c1": "#6366F1", "--c2": "#A855F7" }}>
+                            <section className="lg-sec lg-rv" id="renewal" style={{ "--c1": "#6366F1", "--c2": "#A855F7" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <circle cx="12" cy="12" r="9" />
-                                            <path d="m5.6 5.6 12.8 12.8" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>06</small>
-                                        <h2>Acceptable use</h2>
+                                        <h2>Subscription, renewal, cancellation and refunds</h2>
                                     </div>
                                 </header>
-                                <p>When using Fytsi, you agree not to:</p>
-                                <ul>
-                                    <li>break any law or use the Service for fraud;</li>
-                                    <li>upload content that is false, offensive or that you have no right to share;</li>
-                                    <li>try to access other gyms’ data, other accounts, or our systems without permission;</li>
-                                    <li>copy, resell, reverse-engineer or overload the Service;</li>
-                                    <li>send spam or harmful code.</li>
-                                </ul>
-                                <p>We may suspend or close accounts that break these rules.</p>
+                                <p className="lg-card">
+                                    <strong>Subscription term:</strong>{' '}monthly or yearly, as chosen
+                                    <br />
+                                    <strong>Automatic renewal:</strong>{' '}yes — plans renew at the end of each period unless cancelled before the renewal date
+                                    <br />
+                                    <strong>Cancellation method and notice:</strong>{' '}<mark className="lg-todo">[insert]</mark>
+                                    <br />
+                                    <strong>Effect of cancellation:</strong>{' '}access continues until the end of the period already paid for
+                                    <br />
+                                    <strong>Refund policy:</strong>{' '}<mark className="lg-todo">[insert clear policy]</mark>
+                                    <br />
+                                    <strong>Prorated refunds:</strong>{' '}<mark className="lg-todo">[insert / not offered, subject to legal review]</mark>
+                                    <br />
+                                    <strong>Suspension for non-payment:</strong>{' '}access to paid features may be paused until payment is settled
+                                </p>
                             </section>
-                            <section className="lg-sec lg-rv" id="content" style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
+                            <section className="lg-sec lg-rv" id="gyms" style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>07</small>
-                                        <h2>Your data and content</h2>
+                                        <h2>Gyms, members and data responsibilities</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    Data you add to Fytsi (members, attendance, payments, workout plans) stays yours. You give us permission to store and process it only to run the Service for you, as explained in our{' '}
-                                    <a href="/privacy-policy">Privacy Policy</a>
-                                    .
-                                </p>
-                                <p>
-                                    You can ask for a copy of your data or close your account at any time. After closing, we delete or anonymise data as described in the Privacy Policy, except where the law requires us to keep it.
-                                </p>
+                                <p>The gym is responsible for the accuracy and lawful collection of the information it enters into FYTSI, the notices and permissions given to its members and staff, its role assignments, and its own customer relationships. The gym sets its own membership prices, rules and refunds; any dispute about a gym membership is between the member and the gym.</p>
+                                <p>FYTSI hosts and processes that information only to provide the Service, as explained in our <a href="/privacy-policy">Privacy Policy</a>. <mark className="lg-todo">[link to any data-processing agreement]</mark></p>
                             </section>
-                            <section className="lg-sec lg-rv" id="ip" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
+                            <section className="lg-sec lg-rv" id="use" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>08</small>
-                                        <h2>Our brand and software</h2>
+                                        <h2>Acceptable use</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    The Fytsi name, logo, apps, website and designs belong to Ramagiri Essor Private Limited. Using the Service does not give you ownership of them. You may not use our name or logo without our written permission.
-                                </p>
+                                <p>You must not:</p>
+                                <ul>
+                                    <li>misuse the Service or interfere with its security or operation;</li>
+                                    <li>attempt unauthorised access to other gyms’ data, other accounts or our systems;</li>
+                                    <li>upload unlawful or infringing content;</li>
+                                    <li>distribute malware;</li>
+                                    <li>scrape or reverse engineer the Service, except where the law permits; or</li>
+                                    <li>use the Service to harass, defraud or violate others’ rights.</li>
+                                </ul>
+                                <p>We may suspend or close accounts that break these rules.</p>
                             </section>
-                            <section className="lg-sec lg-rv" id="availability" style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
+                            <section className="lg-sec lg-rv" id="data" style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 12a8 8 0 0 1 14-5.3L20 9" />
-                                            <path d="M20 4v5h-5M4 20v-5h5" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>09</small>
-                                        <h2>Service availability</h2>
+                                        <h2>Customer content and data export</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    We work hard to keep Fytsi running all the time, but we cannot promise it will never be interrupted. We may carry out maintenance, add or change features, or fix problems, and we will try to give notice of planned downtime.
-                                </p>
-                                <p>Payments made by members through third-party payment providers are also subject to those providers’ terms.</p>
+                                <p>Data you add to FYTSI (members, attendance, payments, workout plans) remains yours. You give us permission to use it only to provide the Service.</p>
+                                <p>You can ask for a copy of your data by writing to <a href="mailto:contact@fytsi.com">contact@fytsi.com</a>. Export formats, process, fees and timing: <mark className="lg-todo">[insert]</mark>. After termination, we delete or anonymise data as described in the Privacy Policy; backups are kept for <mark className="lg-todo">[backup retention period]</mark>.</p>
                             </section>
-                            <section className="lg-sec lg-rv" id="liability" style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
+                            <section className="lg-sec lg-rv" id="ip" style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <path d="M12 3 19.5 6v5.5c0 4.4-3.1 8.2-7.5 9.5-4.4-1.3-7.5-5.1-7.5-9.5V6z" />
-                                            <path d="M12 8v4M12 15.5h.01" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>10</small>
-                                        <h2>Limits of our responsibility</h2>
+                                        <h2>Intellectual property and branding</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    The Service is provided “as is”. Fytsi is a management tool; it does not give medical, fitness or legal advice, and gyms and trainers are responsible for the workouts and guidance they give members.
-                                </p>
-                                <p>
-                                    To the extent the law allows, we are not responsible for indirect losses such as lost profits or lost data, and our total liability for any claim is limited to{' '}
-                                    <mark className="lg-todo">[e.g. the fees you paid us in the 3 months before the claim]</mark>
-                                    .
-                                </p>
+                                <p>FYTSI and its licensors retain all rights in the software, platform, design, logos, trademarks and documentation. You receive a limited, non-exclusive, non-transferable right to use the Service during your subscription term, subject to these Terms. We will not display your gym’s logo or testimonials without your permission.</p>
                             </section>
-                            <section className="lg-sec lg-rv" id="ending" style={{ "--c1": "#F59E0B", "--c2": "#EF4444" }}>
+                            <section className="lg-sec lg-rv" id="third" style={{ "--c1": "#F59E0B", "--c2": "#EF4444" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <circle cx="12" cy="12" r="9" />
-                                            <path d="M9 9l6 6M15 9l-6 6" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>11</small>
-                                        <h2>Ending the service</h2>
+                                        <h2>Third-party services</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    You can cancel your plan at any time; access continues until the end of the period you have paid for. We may suspend or end your access if you break these Terms or do not pay, and we will tell you why where we can.
-                                </p>
+                                <p>Some parts of the Service rely on third parties such as cloud hosting, app stores, payment gateways, messaging or analytics, which may have their own terms. Their availability is outside FYTSI’s direct control. Integrations currently available: <mark className="lg-todo">[list the integrations actually available]</mark>.</p>
                             </section>
-                            <section className="lg-sec lg-rv" id="law" style={{ "--c1": "#6366F1", "--c2": "#A855F7" }}>
+                            <section className="lg-sec lg-rv" id="support" style={{ "--c1": "#6366F1", "--c2": "#A855F7" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <path d="M12 3v18M5 21h14M6 7h12M6 7l-3 6a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>12</small>
-                                        <h2>Governing law</h2>
+                                        <h2>Availability, maintenance and support</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    These Terms are governed by the laws of India. Any dispute will be handled by the courts of{' '}
-                                    <mark className="lg-todo">[city, e.g. Hyderabad, Telangana]</mark>
-                                    . We will always try to sort out a problem with you directly first.
-                                </p>
+                                <p>We work hard to keep FYTSI running, but we cannot promise the Service will never be interrupted. We will try to give notice of planned maintenance.</p>
+                                <p>Support is available by email at <a href="mailto:contact@fytsi.com">contact@fytsi.com</a> and by phone or WhatsApp at <a href="tel:+917794064866">+91 77940 64866</a>. Operating hours and response targets: <mark className="lg-todo">[insert, if any]</mark>.</p>
                             </section>
-                            <section className="lg-sec lg-rv" id="changes" style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
+                            <section className="lg-sec lg-rv" id="ai" style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 12a8 8 0 0 1 14-5.3L20 9" />
-                                            <path d="M20 4v5h-5M4 20v-5h5" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>13</small>
-                                        <h2>Changes to these terms</h2>
+                                        <h2>AI features</h2>
                                     </div>
                                 </header>
-                                <p>
-                                    If we change these Terms, we will update the date at the top of this page. For significant changes, we will also let gym owners know through the app or by email. Continuing to use Fytsi after changes means you accept the updated Terms.
-                                </p>
+                                <p>Where AI features are enabled, their outputs may be incomplete or inaccurate and should be reviewed. Owner approval is required before AI carries out any supported action. WhatsApp messages prepared by AI are drafts for you to send manually. You remain responsible for reviewing outputs and for your decisions.</p>
                             </section>
-                            <section className="lg-sec lg-rv" id="contact" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
+                            <section className="lg-sec lg-rv" id="end" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
                                 <header className="lg-sec-head">
                                     <span className="lg-ic" aria-hidden="true">
                                         <svg viewBox="0 0 24 24">
-                                            <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                                            <path d="m4 7 8 6 8-6" />
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
                                         </svg>
                                     </span>
                                     <div>
                                         <small>14</small>
-                                        <h2>Contact us</h2>
+                                        <h2>Suspension and termination</h2>
                                     </div>
                                 </header>
-                                <p>Questions about these Terms can be sent to:</p>
+                                <p>You can cancel your plan at any time; access continues until the end of the period you have paid for. We may suspend or end access for security reasons, misuse or non-payment, and we will tell you why where we can. In an emergency, we may suspend access immediately to protect the Service or other users.</p>
+                                <p>Notice and cure periods: <mark className="lg-todo">[insert]</mark>. Data export window after termination: <mark className="lg-todo">[insert]</mark>.</p>
+                            </section>
+                            <section className="lg-sec lg-rv" id="liability" style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>15</small>
+                                        <h2>Disclaimers and limitation of liability</h2>
+                                    </div>
+                                </header>
+                                <p>FYTSI is a management tool. It does not give medical, fitness or legal advice; gyms and trainers are responsible for the workouts and guidance they give members.</p>
+                                <p>To the extent the law allows, we are not responsible for indirect losses such as lost profits.</p>
+                            </section>
+                            <section className="lg-sec lg-rv" id="law" style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>16</small>
+                                        <h2>Governing law</h2>
+                                    </div>
+                                </header>
+                                <p>These Terms are governed by the laws of India. If there is a problem, we will always try to sort it out with you directly first.</p>
+                            </section>
+                            <section className="lg-sec lg-rv" id="changes" style={{ "--c1": "#F59E0B", "--c2": "#EF4444" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>17</small>
+                                        <h2>Changes to these Terms</h2>
+                                    </div>
+                                </header>
+                                <p>If we change these Terms, we will publish the updated Terms on this page with a new date. For significant changes, we will also let gym owners know through the app or by email. Continuing to use FYTSI after changes take effect means you accept the updated Terms.</p>
+                            </section>
+                            <section className="lg-sec lg-rv" id="contact" style={{ "--c1": "#6366F1", "--c2": "#A855F7" }}>
+                                <header className="lg-sec-head">
+                                    <span className="lg-ic" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <small>18</small>
+                                        <h2>Contact</h2>
+                                    </div>
+                                </header>
                                 <p className="lg-card">
-                                    Ramagiri Essor Private Limited
+                                    <strong>Legal entity:</strong>{' '}Ramagiri Essor Private Limited
                                     <br />
-                                    Email:{' '}
-                                    <a href="mailto:contact@fytsi.com">contact@fytsi.com</a>
+                                    <strong>Registered office:</strong>{' '}<mark className="lg-todo">[insert address]</mark>
                                     <br />
-                                    Phone / WhatsApp:{' '}
-                                    <a href="tel:+917794064866">+91 77940 64866</a>
+                                    <strong>Email:</strong>{' '}<a href="mailto:contact@fytsi.com">contact@fytsi.com</a>
                                     <br />
-                                    <mark className="lg-todo">[registered office address]</mark>
+                                    <strong>Phone / WhatsApp:</strong>{' '}<a href="tel:+917794064866">+91 77940 64866</a>
                                 </p>
                             </section>
                         </article>
@@ -817,8 +849,8 @@ export default function Page() {
                     <button className="ld-x" type="button" data-ld-close="" aria-label="Close">×</button>
                     <div className="ld-form-wrap">
                         <span className="ld-tag">Free demo · No obligation</span>
-                        <h3 id="ldTitle">Let's See What FYTSI Can Do <em>for Your Gym.</em></h3>
-                        <p className="ld-sub">Share a few details and our team will contact you to arrange a free, no-obligation demo.</p>
+                        <h3 id="ldTitle">Let's Build a Smarter Gym <em>Together.</em></h3>
+                        <p className="ld-sub">Tell us about your gym. We’ll contact you to set up your free demo.</p>
                         <form className="ld-form" id="leadForm" noValidate>
                             <label>
                                 <span>Your name</span>
@@ -843,7 +875,7 @@ export default function Page() {
                                 </div>
                             </label>
                             <p className="ld-err" id="leadErr" aria-live="polite" />
-                            <button className="ld-send" type="submit">BOOK MY FREE DEMO</button>
+                            <button className="ld-send" type="submit">SCHEDULE MY FREE DEMO</button>
                             <p className="ld-note">By submitting, you agree that the FYTSI team may contact you about your demo request. Read our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
                         </form>
                     </div>

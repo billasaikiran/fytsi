@@ -23,10 +23,10 @@ export default function Pricing() {
                 <div className="pr-glow g2" aria-hidden="true" />
                 <div className="wrap">
                     <div className="pr-head">
-                        <span className="pr-label">Simple, transparent pricing</span>
-                        <h2 className="pr-title" id="prTitle">Choose the Right FYTSI Plan <em>for Your Gym.</em></h2>
+                        <span className="pr-label">Simple pricing</span>
+                        <h2 className="pr-title" id="prTitle">Simple Pricing. <em>Powerful Gym Management.</em></h2>
                         <p className="pr-sub">
-                            Choose the tools your gym needs today — upgrade as your business grows.
+                            Pick your package. Start simple. Upgrade as you grow.
                         </p>
                     </div>
                     <div className="pr-grid pr-three">
@@ -41,17 +41,15 @@ export default function Pricing() {
                                     <span className="pr-cur">₹</span>
                                     <span className="pr-amount" data-count={p.month}>{inr(p.month)}</span>
                                     {' '}
-                                    <span className="pr-per"><s className="pr-was">₹{inr(p.monthWas)}</s><br />/ month<br /><small>per gym</small></span>
+                                    <span className="pr-per">{p.monthWas > 0 && <><s className="pr-was">₹{inr(p.monthWas)}</s><br /></>}/ month<br /><small>per gym</small></span>
                                 </div>
-                                <span className="pr-save">Save ₹{inr(p.monthWas - p.month)}<span className="pr-save-per"> per month</span></span>
-                                <p className="pr-daily">or <b>₹{inr(p.year)} / year</b> <s>₹{inr(p.yearWas)}</s>, billed upfront.</p>
+                                {p.monthWas > 0 && <span className="pr-save">Save ₹{inr(p.monthWas - p.month)}<span className="pr-save-per"> per month</span></span>}
+                                <p className="pr-daily">or <b>₹{inr(p.year)} / year</b>{p.yearWas > 0 && <> <s>₹{inr(p.yearWas)}</s></>}, billed upfront.</p>
                                 <ul className="pr-list pr-full">
-                                    {i > 0 && <li className="pr-plus">Everything in {PLANS[i - 1].name}, plus</li>}
-                                    {cardFeatures(p.id, i).map(t => <li key={t}>{t}</li>)}
+                                    {p.points.map(t => <li key={t}>{t}</li>)}
                                 </ul>
                                 {/* phones: three highlights only; the full list is in the comparison table */}
                                 <ul className="pr-list pr-short">
-                                    {i > 0 && <li className="pr-plus">Everything in {PLANS[i - 1].name}, plus</li>}
                                     {p.points.map(t => <li key={t}>{t}</li>)}
                                 </ul>
                                 <p className="pr-same">{p.tagline}</p>
@@ -69,7 +67,7 @@ export default function Pricing() {
                                         <tr><th scope="col">Feature</th>{PLANS.map(p => <th scope="col" key={p.id}>{p.name}</th>)}</tr>
                                     </thead>
                                     <tbody>
-                                        {FEATURES.map(f => (
+                                        {COMPARE.map(f => (
                                             <tr key={f.name}>
                                                 <th scope="row">{f.name}</th>
                                                 {PLANS.map(p => (
@@ -202,7 +200,7 @@ function setupPricing() {
             q('.pr-card-top').insertAdjacentHTML('afterend',
                 `<div class="pr-card-top m-only"><h3>${name[i]}</h3><p>${q('.pr-card-top p').textContent}</p></div>`);
             const daily = q('.pr-daily');
-            daily.insertAdjacentHTML('beforebegin', `<p class="pr-daily m-only">or <b>${year[i]} / year</b> <s>₹${inr(PLANS[i].yearWas)}</s>, billed upfront.</p>`);
+            daily.insertAdjacentHTML('beforebegin', `<p class="pr-daily m-only">or <b>${year[i]} / year</b>${PLANS[i].yearWas ? ` <s>₹${inr(PLANS[i].yearWas)}</s>` : ''}, billed upfront.</p>`);
             daily.classList.add('d-only');
             const btn = q('.pr-btn');
             btn.classList.add('d-only');
@@ -279,18 +277,36 @@ export function initPricing() {
 /* ---------- Plans and features (from FYTSI-Pricing.html) ---------- */
 const inr = n => n.toLocaleString('en-IN');
 
-/* points: the three highlights on the phone cards */
+/* points: the six points on every plan card (all screen sizes); the full list is in the comparison table */
 export const PLANS = [
-    { id: 'basic', name: 'Basic', ribbon: 'Limited-time offer', tagline: 'Daily front-desk essentials.', month: 1499, monthWas: 1999, year: 14990, yearWas: 19990,
-        points: ['Member profiles and attendance', 'Fee and dues tracking', 'Automatic payment reminders'] },
-    { id: 'pro', name: 'Pro', ribbon: 'Recommended', featured: true, tagline: 'Payments, trainers and AI reports.', month: 1999, monthWas: 2999, year: 19990, yearWas: 29990,
-        points: ['UPI payments and QR check-in', 'Trainers, workout and diet plans', 'AI performance reports'] },
-    { id: 'premium', name: 'Premium', ribbon: 'Limited-time offer', tagline: 'AI coaching and business insights.', month: 2999, monthWas: 3499, year: 29990, yearWas: 34990,
-        points: ['AI coach for members', 'AI workout and meal plans', 'AI business and revenue insights'] },
+    { id: 'basic', name: 'Basic', ribbon: 'Limited-time offer', tagline: 'Essential gym management. For gyms going digital.', month: 1499, monthWas: 1999, year: 14990, yearWas: 19990,
+        points: ['Owner access', 'Reception access', 'Basic member access', 'Member profiles', 'Membership management', 'Attendance management'] },
+    { id: 'pro', name: 'Pro', ribbon: 'Recommended', featured: true, tagline: 'Advanced gym management. For growing gyms that need more control.', month: 1999, monthWas: 2999, year: 19990, yearWas: 29990,
+        points: ['Advanced gym management', 'Trainer management', 'Workout and nutrition management', 'QR attendance', 'Payments and reports', 'Member engagement tools'] },
+    { id: 'premium', name: 'Premium', ribbon: 'Limited-time offer', tagline: 'Advanced tools and business intelligence. For gyms that want AI and deeper insights.', month: 2999, monthWas: 3499, year: 29990, yearWas: 34990,
+        points: ['Everything in Pro', 'Premium AI capabilities', 'Advanced business insights', 'Member engagement and promotions', 'Advanced reporting capabilities', 'Premium features as enabled'] },
 ];
 
 /* card: one of the four points on each laptop and tablet plan card (summary replaces the name there);
    every row is in the comparison table, opened by "Compare all features" */
+/* COMPARE: the rows of the "Compare all features" table (owner's V2.0 PDF list) */
+export const COMPARE = [
+    { name: 'Owner access', basic: 1, pro: 1, premium: 1 },
+    { name: 'Reception access', basic: 1, pro: 1, premium: 1 },
+    { name: 'Basic member access', basic: 1, pro: 1, premium: 1 },
+    { name: 'Member management', basic: 1, pro: 1, premium: 1 },
+    { name: 'Membership management', basic: 1, pro: 1, premium: 1 },
+    { name: 'Attendance', basic: 1, pro: 1, premium: 1 },
+    { name: 'Trainer management', basic: 0, pro: 1, premium: 1 },
+    { name: 'Workout management', basic: 0, pro: 1, premium: 1 },
+    { name: 'Nutrition management', basic: 0, pro: 1, premium: 1 },
+    { name: 'QR attendance', basic: 0, pro: 1, premium: 1 },
+    { name: 'Advanced reports', basic: 0, pro: 1, premium: 1 },
+    { name: 'AI business insights', basic: 0, pro: 0, premium: 1 },
+    { name: 'Marketing campaigns', basic: 0, pro: 0, premium: 1 },
+];
+
+/* FEATURES: detailed feature list, used only by the chatbot's "which plan has it" answers */
 export const FEATURES = [
     { name: 'Owner and reception access', basic: 1, pro: 1, premium: 1 },
     { name: 'Member profiles and membership details', basic: 1, pro: 1, premium: 1, card: 1 },
@@ -328,9 +344,4 @@ export const FEATURES = [
 ];
 
 /* the card lists only what this plan adds over the plan before it */
-function cardFeatures(id, i) {
-    const prev = i > 0 ? PLANS[i - 1].id : null;
-    return FEATURES.filter(f => f.card && f[id] && !(prev && f[prev])).map(f => f.summary || f.name);
-}
-
-export const COST_ANSWER = `FYTSI offers three plans: ${PLANS.map(p => `${p.name} at ₹${inr(p.month)}/month or ₹${inr(p.year)}/year`).join(', ').replace(/, ([^,]*)$/, ', and $1')}. Each plan includes a different set of features. Compare the plans to find the right fit for your gym.`;
+export const COST_ANSWER = `Plans start at ₹${inr(PLANS[0].month)} per month. FYTSI offers three plans: ${PLANS.map(p => `${p.name} at ₹${inr(p.month)}/month or ₹${inr(p.year)}/year`).join(', ').replace(/, ([^,]*)$/, ', and $1')}. Each plan includes a different set of features. Compare the plans to find the right fit for your gym.`;

@@ -54,8 +54,8 @@ export default function Extras() {
                     <button className="ld-x" type="button" data-ld-close="" aria-label="Close">×</button>
                     <div className="ld-form-wrap">
                         <span className="ld-tag">Free demo · No obligation</span>
-                        <h3 id="ldTitle">Let's See What FYTSI Can Do <em>for Your Gym.</em></h3>
-                        <p className="ld-sub">Share a few details and our team will contact you to arrange a free, no-obligation demo.</p>
+                        <h3 id="ldTitle">Let's Build a Smarter Gym <em>Together.</em></h3>
+                        <p className="ld-sub">Tell us about your gym. We’ll contact you to set up your free demo.</p>
                         <form className="ld-form" id="leadForm" noValidate>
                             <label>
                                 <span>Your name</span>
@@ -80,7 +80,7 @@ export default function Extras() {
                                 </div>
                             </label>
                             <p className="ld-err" id="leadErr" aria-live="polite" />
-                            <button className="ld-send" type="submit">BOOK MY FREE DEMO</button>
+                            <button className="ld-send" type="submit">SCHEDULE MY FREE DEMO</button>
                             <p className="ld-note">By submitting, you agree that the FYTSI team may contact you about your demo request. Read our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
                         </form>
                     </div>

@@ -14,7 +14,7 @@ import { ICON, REDUCED, waLink } from '@/lib/base';
 import { ANSWERS, TEAM_LINK } from './answers';
 import { findAnswer } from './words';
 
-const MENU = ANSWERS.filter(e => e.icon);   // the start screen
+const MENU = ANSWERS.filter(e => e.icon).sort((x, y) => (y.id === 'what') - (x.id === 'what'));   // the start screen
 
 /* the reply to a typed message */
 function replyTo(message) {
@@ -115,7 +115,7 @@ export default function ChatBot() {
                 <div className="cb-log" ref={log}>
                     {!turns.length && (
                         <>
-                            <p className="cb-hi"><b>Hi there! 👋</b>What would you like to know?</p>
+                            <p className="cb-hi"><b>Hello! Welcome to FYTSI. 👋</b>Ask me about plans, features or demos.</p>
                             <div className="cb-menu">
                                 {MENU.map(e => (
                                     <button type="button" key={e.id} style={{ '--c': e.color }} onClick={() => ask(e)}><span><Icon name={e.icon} /></span>{e.q}</button>

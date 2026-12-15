@@ -394,3 +394,16 @@
     .sm-body { padding: 30px 34px 34px; }
     .sm-label { left: 34px; }
 }
+
+/* Laptop / desktop (landscape, wider than 960px): the whole Our Story section fits one screen below the 71px header */
+@media (min-width: 961px) and (orientation: landscape) {
+    .fs { display: flex; align-items: center; min-height: calc(100svh - 71px); padding: 22px 0; }
+    .fs-wrap { width: 100%; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; }
+    .fs-title { margin: 10px 0 8px; font-size: clamp(30px, min(3.1vw, 5.4svh), 46px); line-height: 1.05; }
+    .fs-lead { max-width: 600px; font-size: clamp(14px, 2svh, 16px); line-height: 1.55; }
+    .fs-points { gap: 8px; margin: 14px 0 16px; }
+    .fs-points li { padding: 8px 14px 8px 10px; }
+    .fs-points .fs-ico { flex-basis: 34px; height: 34px; }
+    .fs-btn { padding: 12px 22px; }
+    .fs-visual { height: min(560px, calc(100svh - 71px - 44px)); min-height: 0; }
+}

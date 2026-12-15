@@ -27,7 +27,7 @@ export default function Ecosystem() {
                     <div className="sx-head">
                         <span className="sx-label"><i />The FYTSI Ecosystem</span>
                         <h2 className="sx-title" id="sxTitle">One Gym. Four Roles. <em>One Connected Platform.</em></h2>
-                        <p className="sx-sub">Your gym works best when everyone works together. FYTSI connects owners, trainers, reception teams and members through role-based access — so everyday gym operations stay organised and everyone knows what they need to do.</p>
+                        <p className="sx-sub">Owners lead. Trainers coach. Reception runs the desk. Members stay motivated. Everyone gets the right tools — and you see it all.</p>
                     </div>
                     <div className="sx-grid">
                         <div className="sx-system" id="sxSystem">
@@ -231,7 +231,7 @@ export function initEcosystem() {
         root.style.setProperty('--eco-c', planet.style.getPropertyValue('--c').trim());
         root.dataset.role = key;
         const exp = document.getElementById('ecoExplore');
-        if (exp) exp.querySelector('.sx-explore-txt').textContent = `Explore ${r.short.toLowerCase()}`;
+        if (exp) exp.querySelector('.sx-explore-txt').textContent = 'Explore more';
         planets.forEach(p => { const on = p === planet; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', String(on)); });
 
         if (current === null || REDUCED) fill(r);

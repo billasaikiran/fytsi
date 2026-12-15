@@ -42,7 +42,7 @@ export default function Roles() {
                                             <li>Upcoming renewals</li>
                                         </ul>
                                         <button className="rl-cta" type="button" aria-controls="platform" aria-expanded="false">
-                                            Explore owner features{' '}
+                                            Explore more{' '}
                                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M5 12h14M13 6l6 6-6 6" />
                                             </svg>
@@ -68,7 +68,7 @@ export default function Roles() {
                                             <li>Progress tracking</li>
                                         </ul>
                                         <button className="rl-cta" type="button" aria-controls="platform" aria-expanded="false">
-                                            Explore trainer features{' '}
+                                            Explore more{' '}
                                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M5 12h14M13 6l6 6-6 6" />
                                             </svg>
@@ -87,14 +87,14 @@ export default function Roles() {
                                 <h3 className="rl-sr">Reception</h3>
                                 <div className="rl-more">
                                     <div>
-                                        <p>A Smoother Front Desk Starts Here.</p>
+                                        <p>Your Front Desk. Simplified.</p>
                                         <ul className="rl-chips">
                                             <li>Member registration</li>
                                             <li>QR check-in</li>
                                             <li>Payment records</li>
                                         </ul>
                                         <button className="rl-cta" type="button" aria-controls="platform" aria-expanded="false">
-                                            Explore reception features{' '}
+                                            Explore more{' '}
                                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M5 12h14M13 6l6 6-6 6" />
                                             </svg>
@@ -113,14 +113,14 @@ export default function Roles() {
                                 <h3 className="rl-sr">Member</h3>
                                 <div className="rl-more">
                                     <div>
-                                        <p>A Better Fitness Experience for Every Member.</p>
+                                        <p>Your Fitness Journey. In Your Hands.</p>
                                         <ul className="rl-chips">
                                             <li>Digital membership</li>
                                             <li>QR attendance</li>
                                             <li>Assigned workouts</li>
                                         </ul>
                                         <button className="rl-cta" type="button" aria-controls="platform" aria-expanded="false">
-                                            Explore member features{' '}
+                                            Explore more{' '}
                                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M5 12h14M13 6l6 6-6 6" />
                                             </svg>
@@ -188,12 +188,12 @@ export const ROLES = {
     },
     reception: {
         eco: { img: '/images/eco-reception.webp?w=', pos: '55% center', alt: "Receptionist helping a member check in with a QR code at the front desk",
-            quote: 'A Smoother Front Desk Starts Here.',
+            quote: 'Your Front Desk. Simplified.',
             desc: 'Make daily reception tasks easier. Register members, check membership details, record payments and manage QR-based attendance from a simple workflow.',
             sum: 'Registration, QR check-in and payment records in one workflow.',
             feats: [['userplus', 'Member registration', 'Registration'], ['qr', 'QR check-in', 'QR check-in'], ['calendar', 'Membership status', 'Membership'], ['receipt', 'Payment records', 'Payments']] },
         c: ['#F59E0B', '#FFC24D'], tag: 'Reception desk', label: 'Reception · Memberships & check-ins', short: 'Reception',
-        title: 'A Smoother Front Desk Starts Here.',
+        title: 'Your Front Desk. Simplified.',
         quote: 'Make daily reception tasks easier.',
         desc: 'Register members, check membership details, record payments and manage QR-based attendance from a simple workflow.',
         sum: 'Registration, QR check-in and payment records in one workflow.',
@@ -207,12 +207,12 @@ export const ROLES = {
     },
     member: {
         eco: { img: '/images/eco-member.webp?w=', pos: '60% center', alt: "Gym member smiling at her phone between sets",
-            quote: 'A Better Fitness Experience for Every Member.',
+            quote: 'Your Fitness Journey. In Your Hands.',
             desc: 'Give members a simple place to stay connected with their gym. Access membership details, check in with QR, view assigned workouts and follow fitness progress — based on the features enabled by their gym.',
             sum: 'Membership, QR check-in and workouts, based on their gym’s plan.',
             feats: [['calendar', 'Digital membership', 'Membership'], ['qr', 'QR attendance', 'QR check-in'], ['dumbbell', 'Assigned workouts', 'Workouts'], ['trend', 'Progress history', 'Progress']] },
         c: ['#84CC16', '#A3E635'], tag: 'Member experience', label: 'Member · Fitness journey & account', short: 'Member',
-        title: 'A Better Fitness Experience for Every Member.',
+        title: 'Your Fitness Journey. In Your Hands.',
         quote: 'Give members a simple place to stay connected with their gym.',
         desc: 'Access membership details, check in with QR, view assigned workouts and follow fitness progress — based on the features enabled by their gym.',
         sum: 'Membership, QR check-in and workouts, based on their gym’s plan.',

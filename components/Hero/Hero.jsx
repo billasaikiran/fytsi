@@ -41,20 +41,20 @@ export default function Hero() {
                 </div>
                 <div className="hx-overlay" aria-hidden="true" />
                 <div className="hx-inner">
-                    <p className="hx-eyebrow hx-in" style={{ "--d": ".1s" }}>THE COMPLETE GYM MANAGEMENT PLATFORM</p>
-                    <h1 className="hx-title" id="heroTitle">Make Your Gym Feel Premium.</h1>
-                    <p className="hx-tagline hx-in" style={{ "--d": ".9s" }}>Manage Smarter. Grow Faster.</p>
+                    <p className="hx-eyebrow hx-in" style={{ "--d": ".1s" }}>THE COMPLETE GYM MANAGEMENT ECOSYSTEM</p>
+                    <h1 className="hx-title" id="heroTitle">Run Your Entire Gym from Your Phone.</h1>
+                    <p className="hx-tagline hx-in" style={{ "--d": ".9s" }}>Smart Work. Premium Gym. Happy Members.</p>
                     <p className="hx-sub hx-in" style={{ "--d": "1.05s" }}>
-                        Bring your entire gym together with FYTSI. Manage memberships, track attendance, monitor payments, organise trainers and give members a better digital fitness experience — all from one connected platform.
+                        Bring your entire gym together with FYTSI. Owner, trainer, reception and members — one app, perfectly in sync.
                     </p>
                     <div className="hx-actions hx-in" style={{ "--d": "1.2s" }}>
                         <a className="hx-btn hx-btn-primary" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20a%20free%20demo." target="_blank" rel="noopener noreferrer">
                             BOOK YOUR FREE DEMO
                         </a>
                         {' '}
-                        <button className="hx-btn hx-btn-ghost" data-scroll-to="why" type="button">EXPLORE FEATURES</button>
+                        <button className="hx-btn hx-btn-ghost" data-scroll-to="why" type="button">EXPLORE FYTSI</button>
                     </div>
-                    <p className="hx-trust hx-in" style={{ "--d": "1.35s" }}>Free setup &amp; onboarding · QR-based check-in · Four connected roles</p>
+                    <p className="hx-trust hx-in" style={{ "--d": "1.35s" }}>No computer. Just your phone. · No equipment to buy. · No upfront investment.</p>
                 </div>
                 <div className="hx-bottom">
                 </div>
