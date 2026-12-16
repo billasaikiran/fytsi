@@ -53,6 +53,27 @@ export default function Footer() {
                                 </svg>
                                 {' '}contact@fytsi.com
                             </a>
+                            <div className="ft-social">
+                                <a href="https://www.instagram.com/fytsi_fityourself/" target="_blank" rel="noopener noreferrer" aria-label="FYTSI on Instagram">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                                        <circle cx="12" cy="12" r="4" />
+                                        <circle cx="17.5" cy="6.5" r="1" className="ft-dot" />
+                                    </svg>
+                                </a>
+                                <a href="https://www.youtube.com/@FYTSI_OFFICIAL" target="_blank" rel="noopener noreferrer" aria-label="FYTSI on YouTube">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8z" />
+                                        <path d="M10 9.2v5.6l4.8-2.8z" className="ft-dot" />
+                                    </svg>
+                                </a>
+                                <a href="mailto:contact@fytsi.com" aria-label="Email FYTSI at contact@fytsi.com">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                                        <path d="m4 7 8 6 8-6" />
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
                         <nav className="ft-col" aria-label="Platform">
                             <span className="ft-h">Platform</span>
@@ -107,6 +128,17 @@ export function start() {
 export function initFooter() {
     const y = document.getElementById('ftYear');
     if (y) y.textContent = new Date().getFullYear();
+    // Laptops often have no mail app set up, so a plain mailto: link does nothing there.
+    // On laptops, footer email links open a Gmail "new message" tab instead; phones keep mailto: (opens the mail app).
+    const ft = document.getElementById('contact');
+    const phone = matchMedia('(pointer: coarse)').matches;
+    if (ft && !phone) ft.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="mailto:"]');
+        if (!a) return;
+        e.preventDefault();
+        const to = a.getAttribute('href').slice(7).split('?')[0];
+        window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to), '_blank', 'noopener');
+    });
     const top = document.getElementById('toTop');
     if (top) top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }));
 }

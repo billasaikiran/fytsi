@@ -1314,3 +1314,61 @@
     .sc-flow-legend { font-size: 11px; }
 }
 
+
+/* =====================================================
+   PHONES ONLY (upright, up to 640px wide): plain, compact reading layout.
+   No motion, no decorative art; text in simple white boxes. Laptops and tablets are unchanged.
+   ===================================================== */
+@media (orientation: portrait) and (max-width: 640px) {
+    /* no animations or reveal effects anywhere on the page */
+    .lg-main *, .lg-main *::before, .lg-main *::after { animation: none !important; transition: none !important; }
+    .lg-js .lg-rv, .lg-js .lg-rv.is-in { opacity: 1; transform: none; }
+    .lg-js .lg-sec.lg-rv::before { transform: none; }
+    .lg-progress { display: none; }
+
+    /* hero: title, one line of text and the date only */
+    .lg-hx { padding: 92px 0 18px; background: #FFF4EB; }
+    .lg-blobs, .lg-art, .lg-promise { display: none; }
+    .lg-hero-grid { display: block; }
+    .lg-hx h1 { margin: 10px 0 8px; font-size: 32px; line-height: 1.1; }
+    .lg-hx h1 em { color: #E8590C; background: none; -webkit-text-fill-color: currentColor; }
+    .lg-hero-sub { margin: 0 0 12px !important; font-size: 15px !important; line-height: 1.5; }
+    .lg-meta { gap: 6px; margin: 0; }
+    .lg-meta span { padding: 5px 10px; font-size: 12px; }
+    .lg-meta svg { width: 13px; height: 13px; }
+
+    /* contents: one short row of links you can swipe sideways */
+    .lg { padding: 16px 0 40px; }
+    .lg-wrap { gap: 16px; }
+    .lg-toc > span { margin-bottom: 8px; font-size: 11px; }
+    .lg-toc nav { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 4px; }
+    .lg-toc nav::-webkit-scrollbar { display: none; }
+    .lg-toc a, .lg-toc a.is-on { flex: none; padding: 7px 12px; border: 1px solid rgba(23, 16, 25, .12); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; color: #3D3540; }
+
+    /* text: comfortable size, tighter spacing */
+    .lg-body { font-size: 15px; line-height: 1.6; }
+    .lg-body .lg-lead { font-size: 15.5px; line-height: 1.55; margin-bottom: 14px; }
+    .lg-body p, .lg-body ul { margin-bottom: 10px; }
+    .lg-body li { margin: 4px 0; }
+
+    /* each section is a plain white box */
+    .lg-sec, .lg-js .lg-sec.is-in:hover, .lg-sec:hover { margin: 0 0 12px; padding: 16px 16px 8px; border-radius: 14px; border: 1px solid rgba(23, 16, 25, .1); box-shadow: none; transform: none; }
+    .lg-sec::before { height: 3px; }
+    .lg-sec::after { display: none; }
+    .lg-sec-head { gap: 10px; margin-bottom: 8px; }
+    .lg-ic, .lg-sec:hover .lg-ic { width: 32px; height: 32px; border-radius: 9px; transform: none; }
+    .lg-ic svg { width: 17px; height: 17px; }
+    .lg-sec-head small { font-size: 10.5px; }
+    .lg-body h2, .lg-body .lg-sec-head h2 { font-size: 18px; line-height: 1.25; }
+    .lg-body .lg-sec h3 { margin-top: 10px; font-size: 13.5px; }
+    .lg-card, .lg-sec .lg-card { padding: 12px 14px; border-radius: 10px; }
+    .lg-cta { margin-top: 20px; padding: 16px; }
+
+    /* "The short version": plain box, smaller items */
+    .lg-glance { margin: 0 0 14px; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid rgba(23, 16, 25, .1); box-shadow: none; }
+    .lg-glance-t { margin-bottom: 10px; font-size: 11px; }
+    .lg-glance-grid { gap: 8px; }
+    .lg-glance-grid div { padding: 9px 12px 9px 14px; border-radius: 10px; }
+    .lg-glance-grid b { font-size: 14px; }
+    .lg-glance-grid span { font-size: 13px; }
+}

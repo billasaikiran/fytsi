@@ -635,6 +635,12 @@ export default function Page() {
                                     <strong>Security concerns:</strong>{' '}<a href="mailto:contact@fytsi.com?subject=Security%20issue">contact@fytsi.com</a> (subject “Security issue”)
                                     <br />
                                     <strong>Privacy requests:</strong>{' '}<a href="mailto:contact@fytsi.com?subject=Privacy%20request">contact@fytsi.com</a> (subject “Privacy request”)
+                                    <br />
+                                    <strong>Company:</strong>{' '}Ramagiri Essor Private Limited
+                                    <br />
+                                    <strong>Managing Director:</strong>{' '}Ramagiri Sathaiah
+                                    <br />
+                                    <strong>Registered office:</strong>{' '}H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208
                                 </p>
                                 <p>Please don’t share details of a security issue publicly until we’ve fixed it.</p>
                             </section>

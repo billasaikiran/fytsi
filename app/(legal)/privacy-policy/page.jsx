@@ -544,11 +544,11 @@ export default function Page() {
                                         <h2>Who we are</h2>
                                     </div>
                                 </header>
-                                <p>FYTSI (“FYTSI”, “we”, “us” or “our”) is a gym management platform operated by <strong>Ramagiri Essor Private Limited</strong>, a company incorporated in India, with its registered office at <mark className="lg-todo">[registered office address]</mark>.</p>
+                                <p>FYTSI (“FYTSI”, “we”, “us” or “our”) is a gym management platform operated by <strong>Ramagiri Essor Private Limited</strong>, a company incorporated in India, with its registered office at H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208.</p>
                                 <p className="lg-card">
                                     <strong>Privacy contact:</strong>{' '}<a href="mailto:contact@fytsi.com">contact@fytsi.com</a>
                                     <br />
-                                    <strong>Grievance / complaints contact:</strong>{' '}<mark className="lg-todo">[name or designation, email and postal address]</mark>
+                                    <strong>Grievance / complaints contact:</strong>{' '}Ramagiri Sathaiah, Managing Director, H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208
                                 </p>
                             </section>
                             <section className="lg-sec lg-rv" id="scope" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
@@ -824,15 +824,15 @@ export default function Page() {
                                 <p className="lg-card">
                                     <strong>Company:</strong>{' '}Ramagiri Essor Private Limited
                                     <br />
-                                    <strong>Registered office:</strong>{' '}<mark className="lg-todo">[insert address]</mark>
+                                    <strong>Registered office:</strong>{' '}H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208
                                     <br />
                                     <strong>Privacy email:</strong>{' '}<a href="mailto:contact@fytsi.com">contact@fytsi.com</a>
                                     <br />
-                                    <strong>Grievance officer / contact:</strong>{' '}<mark className="lg-todo">[insert name or designation]</mark>
+                                    <strong>Grievance officer / contact:</strong>{' '}Ramagiri Sathaiah, Managing Director
                                     <br />
                                     <strong>Grievance email:</strong>{' '}<mark className="lg-todo">[insert email]</mark>
                                     <br />
-                                    <strong>Postal contact:</strong>{' '}<mark className="lg-todo">[insert address]</mark>
+                                    <strong>Postal contact:</strong>{' '}H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208
                                     <br />
                                     <strong>Response process and timelines:</strong>{' '}<mark className="lg-todo">[legal review]</mark>
                                 </p>

@@ -535,7 +535,7 @@ export default function Page() {
                                         <h2>About these terms</h2>
                                     </div>
                                 </header>
-                                <p>These Terms govern access to and use of the FYTSI website, applications and related services (the “Service”). FYTSI is operated by <strong>Ramagiri Essor Private Limited</strong>, registered at <mark className="lg-todo">[insert address]</mark> (“FYTSI”, “we”, “us” or “our”).</p>
+                                <p>These Terms govern access to and use of the FYTSI website, applications and related services (the “Service”). FYTSI is operated by <strong>Ramagiri Essor Private Limited</strong>, registered at H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208 (“FYTSI”, “we”, “us” or “our”).</p>
                             </section>
                             <section className="lg-sec lg-rv" id="accept" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
                                 <header className="lg-sec-head">
@@ -825,7 +825,9 @@ export default function Page() {
                                 <p className="lg-card">
                                     <strong>Legal entity:</strong>{' '}Ramagiri Essor Private Limited
                                     <br />
-                                    <strong>Registered office:</strong>{' '}<mark className="lg-todo">[insert address]</mark>
+                                    <strong>Managing Director:</strong>{' '}Ramagiri Sathaiah
+                                    <br />
+                                    <strong>Registered office:</strong>{' '}H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208
                                     <br />
                                     <strong>Email:</strong>{' '}<a href="mailto:contact@fytsi.com">contact@fytsi.com</a>
                                     <br />

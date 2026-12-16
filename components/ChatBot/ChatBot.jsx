@@ -53,12 +53,31 @@ export default function ChatBot() {
     const [open, setOpen] = useState(false);
     const [turns, setTurns] = useState([]);   // { text, entry, near }: what the visitor asked and the reply
     const [text, setText] = useState('');
+    const [pop, setPop] = useState(false);   // the welcome popup beside the chat button
     const panel = useRef(null);
     const launcher = useRef(null);
     const log = useRef(null);
     const last = useRef(null);
 
     const close = () => setOpen(false);
+    const hidePop = () => { setPop(false); try { sessionStorage.setItem('cbPop', '1'); } catch {} };
+    const openChat = () => { hidePop(); setOpen(true); };
+
+    // 2.5 seconds after the page is visible (after the intro, if it plays), say hello once per visit
+    useEffect(() => {
+        try { if (sessionStorage.getItem('cbPop')) return; } catch {}
+        const root = document.documentElement;
+        let t;
+        const wait = () => { t = setTimeout(() => setPop(true), 2500); };
+        if (!root.classList.contains('fy-intro')) { wait(); return () => clearTimeout(t); }
+        const watch = new MutationObserver(() => {
+            if (root.classList.contains('fy-intro')) return;
+            watch.disconnect();
+            wait();
+        });
+        watch.observe(root, { attributes: true, attributeFilter: ['class'] });
+        return () => { watch.disconnect(); clearTimeout(t); };
+    }, []);
 
     // while open, the other floating items are hidden and the demo popup waits
     useEffect(() => {
@@ -98,16 +117,25 @@ export default function ChatBot() {
 
     return (
         <>
-            <button ref={launcher} className="cb-btn" type="button" aria-label="Open the FYTSI chatbot" aria-expanded={open} aria-controls="chatBot" onClick={() => setOpen(true)}>
+            <button ref={launcher} className="cb-btn" type="button" aria-label="Open the FYTSI chatbot" aria-expanded={open} aria-controls="chatBot" onClick={openChat}>
                 <Robot />
             </button>
+            {pop && !open && (
+                <div className="cb-pop">
+                    <button className="cb-pop-text" type="button" onClick={openChat}><b>Hi there! 👋</b>Have a question? Ask our chatbot.</button>
+                    <button className="cb-pop-x" type="button" aria-label="Hide message" onClick={hidePop}>
+                        <svg className="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                    </button>
+                </div>
+            )}
             <div ref={panel} className="cb" id="chatBot" role="dialog" aria-labelledby="cbTitle" tabIndex={-1} hidden={!open}>
                 <div className="cb-head">
                     <span className="cb-face"><Robot /></span>
                     <div className="cb-name">
-                        <h2 id="cbTitle">FYTSI Assistant</h2>
+                        <h2 id="cbTitle">FYTSI Chatbot</h2>
                         <p>Quick answers for gym owners</p>
                     </div>
+                    <a className="cb-head-wa" href={TEAM_LINK.href} {...wa} aria-label="Chat with our team on WhatsApp" title="WhatsApp"><WhatsApp /></a>
                     <button className="cb-x" type="button" aria-label="Close chat" onClick={close}>
                         <svg className="cb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
                     </button>
@@ -120,7 +148,7 @@ export default function ChatBot() {
                                 {MENU.map(e => (
                                     <button type="button" key={e.id} style={{ '--c': e.color }} onClick={() => ask(e)}><span><Icon name={e.icon} /></span>{e.q}</button>
                                 ))}
-                                <a href={TEAM_LINK.href} {...wa} style={{ '--c': '#15803D' }}><span><WhatsApp /></span>Talk to our team</a>
+                                <a href={TEAM_LINK.href} {...wa} style={{ '--c': '#C2410C' }}><span><WhatsApp /></span>Talk to our team</a>
                             </div>
                         </>
                     )}
