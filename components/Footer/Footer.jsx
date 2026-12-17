@@ -91,7 +91,7 @@ export default function Footer() {
                         </nav>
                         <div className="ft-col">
                             <span className="ft-h">Support</span>
-                            <a href="mailto:contact@fytsi.com">Contact</a>
+                            <a href="/contact">Contact</a>
                             <a href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Book a Demo</a>
                             <a href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">Help</a>
                             <a href="tel:+917794064866">+91 77940 64866</a>
@@ -104,6 +104,10 @@ export default function Footer() {
                             <a href="/privacy-policy">Privacy Policy</a>
                             {' '}
                             <a href="/terms">Terms &amp; Conditions</a>
+                            {' '}
+                            <a href="/refunds">Refund &amp; Cancellation</a>
+                            {' '}
+                            <a href="/contact">Contact &amp; Grievance</a>
                         </nav>
                     </div>
                     <div className="ft-bottom">

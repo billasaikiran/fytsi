@@ -352,299 +352,39 @@ export default function Page() {
                     </a>
                 </div>
             </header>
-            <main id="top" className="lg-main">
+            <main id="top" className="lg-main lg-main-plain">
                 <a className="lg-close" href="/" data-lg-close="" aria-label="Close this page and go back" title="Close">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M6 6l12 12M18 6 6 18" />
                     </svg>
                 </a>
-                <div className="lg-progress" aria-hidden="true">
-                    <i />
-                </div>
-                {/* =====================================================
-                   SECURITY  (same layout as Terms and Privacy, prefix lg-)
-                   Zigzag rows: each protection = animated visual + its explanation, joined by a scroll spine.
-                   Cipher/OTP visuals: security block in script.js; reveal, spine, tilt: sx block.
-                   ===================================================== */}
-                <section className="lg-hero lg-hx">
-                    <div className="lg-blobs" aria-hidden="true">
-                        <i />
-                        <i />
-                        <i />
-                    </div>
-                    <div className="wrap lg-hero-grid">
-                        <div className="lg-hero-copy">
-                            <span className="sc-eyebrow"><i aria-hidden="true" />Security</span>
-                            <h1>Security at <em>FYTSI</em></h1>
-                            <p className="lg-hero-sub">Your Gym’s Data Deserves the Highest Level of Care. Security, privacy and controlled access are built in. We review our practices as FYTSI grows.</p>
-                            <div className="lg-meta">
-                                <span>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
-                                        <path d="M3.5 10h17M8 3v4M16 3v4" />
-                                    </svg>
-                                    Last updated 15 December 2026
-                                </span>
-                                <span>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9" />
-                                        <path d="M12 7v5l3.5 2" />
-                                    </svg>
-                                    About 3 min read
-                                </span>
-                            </div>
-                            <ul className="lg-promise" aria-label="Security at a glance">
-                                <li style={{ "--c1": "#FF2D78", "--c2": "#FF6A00" }}>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="m5 12.5 4.5 4.5L19 7.5" />
-                                    </svg>
-                                    Role-based access
-                                </li>
-                                <li style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M18 6 6 18M6 6l12 12" />
-                                    </svg>
-                                    Never sold
-                                </li>
-                                <li style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9" />
-                                        <path d="M12 7v5l3.5 2" />
-                                    </svg>
-                                    Your data stays yours
-                                </li>
-                                <li style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M12 3v18M5 21h14" />
-                                    </svg>
-                                    Privacy by design
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="lg-art" aria-hidden="true">
-                            <span className="lg-ring r1" />
-                            <span className="lg-ring r2">
-                                <i />
-                                <i />
-                            </span>
-                            <div className="lg-doc">
-                                <div className="lg-doc-top">
-                                    <i />
-                                    <i />
-                                    <i />
-                                    <b>Your gym’s data</b>
-                                </div>
-                                <div className="lg-row">
-                                    <span>Owner of the data</span>
-                                    <em className="lg-tg on">Your gym</em>
-                                </div>
-                                <div className="lg-row">
-                                    <span>Access by role</span>
-                                    <em className="lg-tg on">On</em>
-                                </div>
-                                <div className="lg-row">
-                                    <span>Sold to others</span>
-                                    <em className="lg-tg off">Never</em>
-                                </div>
-                                <div className="lg-row">
-                                    <span>Ad trackers</span>
-                                    <em className="lg-tg off">None</em>
-                                </div>
-                                <div className="lg-scan" />
-                            </div>
-                            <span className="lg-fl f1"><i style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }} />Role-based access</span>
-                            {' '}
-                            <span className="lg-fl f2"><i style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }} />Privacy by design</span>
-                            {' '}
-                            <span className="lg-fl f3"><i style={{ "--c1": "#FF2D78", "--c2": "#FF6A00" }} />Never sold</span>
-                        </div>
-                    </div>
-                </section>
-                <section className="lg">
-                    <div className="wrap lg-wrap">
-                        <aside className="lg-toc" aria-label="On this page">
-                            <span>On this page</span>
-                            <nav>
-                                <a href="#encryption">Encryption</a>
-                                {' '}
-                                <a href="#access">Role-based access</a>
-                                {' '}
-                                <a href="#sign-in">Account protection</a>
-                                {' '}
-                                <a href="#backups">Backups and recovery</a>
-                                {' '}
-                                <a href="#your-data">Data ownership</a>
-                                {' '}
-                                <a href="#monitoring">Monitoring</a>
-                                {' '}
-                                <a href="#privacy">Privacy by design</a>
-                                {' '}
-                                <a href="#report">Security contact</a>
-                            </nav>
-                        </aside>
+                <section className="lg lg-plain">
+                    <div className="wrap lg-plain-wrap">
+                        <nav className="lg-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Security</span></nav>
+                        <div className="lg-paper">
+                        <h1 className="lg-plain-title">Security at FYTSI</h1>
+                        <p className="lg-plain-date">Last updated: 17 December 2026</p>
                         <article className="lg-body">
-                            <p className="lg-lead">
-                                Member details, fee records and attendance history are the heart of your gym. This page explains, in plain words, how FYTSI protects them.
-                            </p>
-                            <div className="lg-glance lg-rv" aria-label="The short version">
-                                <span className="lg-glance-t">The short version</span>
-                                <div className="lg-glance-grid">
-                                    <div style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
-                                        <b>Right access only</b>
-                                        <span>Each role sees only what its work needs.</span>
-                                    </div>
-                                    <div style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
-                                        <b>Never sold</b>
-                                        <span>No advertisers, no data brokers.</span>
-                                    </div>
-                                    <div style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
-                                        <b>Your data stays yours</b>
-                                        <span>Your gym owns its member records.</span>
-                                    </div>
-                                    <div style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
-                                        <b>Only what’s needed</b>
-                                        <span>We collect only what FYTSI needs.</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <section className="lg-sec lg-rv" id="encryption" style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>01</small>
-                                        <h2>Encryption in transit and at rest</h2>
-                                    </div>
-                                </header>
-                                <p>Connections to FYTSI are protected using <mark className="lg-todo">[TLS version / configuration]</mark>. Data stored by FYTSI and its providers is protected using <mark className="lg-todo">[encryption-at-rest details]</mark>.</p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="access" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>02</small>
-                                        <h2>Role-based access</h2>
-                                    </div>
-                                </header>
-                                <p>FYTSI uses role-based permissions to help ensure users can access only the information and features appropriate to their role.</p>
+                            <section className="lg-pt" id="protection">
+                                <h2>1. Security at Fytsi</h2>
+                                <p>We protect gym and member data with:</p>
                                 <ul>
-                                    <li><strong>Owners:</strong> the full picture — revenue, fee records and every report.</li>
-                                    <li><strong>Trainers and reception:</strong> members and attendance for their daily work.</li>
-                                    <li><strong>Members:</strong> only their own profile, visits and workout plan.</li>
+                                    <li>encryption of all data sent between your device and our servers, and of all stored data and backups;</li>
+                                    <li>a separate, isolated space for every gym’s data, so no gym can see another gym’s information;</li>
+                                    <li>two-step login for gym owners and administrators <mark className="lg-todo">[verify before publishing]</mark>;</li>
+                                    <li>logging of every login, export and change to sensitive data, with alerts for unusual activity <mark className="lg-todo">[verify before publishing]</mark>;</li>
+                                    <li>encrypted backups that we test regularly <mark className="lg-todo">[verify before publishing]</mark>;</li>
+                                    <li>independent security testing <mark className="lg-todo">[verify before publishing]</mark>.</li>
                                 </ul>
+                                <p>Card and UPI payments are handled by <mark className="lg-todo">[PAYMENT GATEWAY - to be confirmed when live]</mark>. We never see or store your card number, CVV or UPI PIN. No system is completely secure. If a security incident affects your information, we will tell you promptly and explain what we are doing about it, as the law requires.</p>
+                                <p>Found a security issue? Email <a href="mailto:contact@fytsi.com">contact@fytsi.com</a>. We reply within 2 working days. We will not take legal action against anyone who reports an issue in good faith, without accessing member data or disrupting the service.</p>
                             </section>
-                            <section className="lg-sec lg-rv" id="sign-in" style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>03</small>
-                                        <h2>Authentication and account protection</h2>
-                                    </div>
-                                </header>
-                                <p>FYTSI uses <mark className="lg-todo">[authentication methods]</mark> to help protect accounts. Each person signs in to their own account, and the gym owner can remove someone’s access when they leave. <mark className="lg-todo">[session expiry, account recovery and abuse protections]</mark></p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="backups" style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>04</small>
-                                        <h2>Backups and recovery</h2>
-                                    </div>
-                                </header>
-                                <p>We maintain backups according to <mark className="lg-todo">[backup schedule]</mark> and periodically test recovery procedures. Your gym’s records are stored on our servers, not on any one phone.</p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="your-data" style={{ "--c1": "#F59E0B", "--c2": "#EF4444" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>05</small>
-                                        <h2>Data ownership and customer control</h2>
-                                    </div>
-                                </header>
-                                <p>Gyms retain their rights in the business and member information they submit to FYTSI. Access, export, retention and deletion are governed by the service agreement and <a href="/privacy-policy">Privacy Policy</a>.</p>
-                                <p>We never sell your data and never share it with advertisers. To ask for an export, write to <a href="mailto:contact@fytsi.com">contact@fytsi.com</a>.</p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="monitoring" style={{ "--c1": "#6366F1", "--c2": "#A855F7" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>06</small>
-                                        <h2>Monitoring and incident response</h2>
-                                    </div>
-                                </header>
-                                <p><mark className="lg-todo">[describe only implemented logging, alerting, dependency updates, vulnerability testing, incident response, breach assessment and notification procedures]</mark></p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="privacy" style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>07</small>
-                                        <h2>Privacy by design</h2>
-                                    </div>
-                                </header>
-                                <p>We aim to collect and use only the information needed to provide and improve FYTSI. Access to information is limited according to role and business need. Read more in our <a href="/privacy-policy">Privacy Policy</a>.</p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="report" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>08</small>
-                                        <h2>Security contact</h2>
-                                    </div>
-                                </header>
-                                <p className="lg-card">
-                                    <strong>Security concerns:</strong>{' '}<a href="mailto:contact@fytsi.com?subject=Security%20issue">contact@fytsi.com</a> (subject “Security issue”)
-                                    <br />
-                                    <strong>Privacy requests:</strong>{' '}<a href="mailto:contact@fytsi.com?subject=Privacy%20request">contact@fytsi.com</a> (subject “Privacy request”)
-                                    <br />
-                                    <strong>Company:</strong>{' '}Ramagiri Essor Private Limited
-                                    <br />
-                                    <strong>Managing Director:</strong>{' '}Ramagiri Sathaiah
-                                    <br />
-                                    <strong>Registered office:</strong>{' '}H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208
-                                </p>
-                                <p>Please don’t share details of a security issue publicly until we’ve fixed it.</p>
+                            <section className="lg-pt" id="report">
+                                <h2>2. Security contact</h2>
+                                <p><strong>Email:</strong>{' '}<a href="mailto:contact@fytsi.com">contact@fytsi.com</a></p>
                             </section>
                         </article>
+                        </div>
                     </div>
                 </section>
             </main>

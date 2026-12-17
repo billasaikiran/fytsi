@@ -75,16 +75,16 @@ export function start() {
    The current 4 are free sample clips from Pexels (free licence) until your app videos are ready. */
 export const APP_VIDEOS = [
     {
-        role: 'Owner', color: '#FF6A00',
-        title: '01 Owner Dashboard',
-        desc: 'See revenue, memberships and reports.',
-        src: '', youtube: 'nqmzykfr4OY'
+        role: 'Overview', color: '#FF6A00',
+        title: '01 Meet FYTSI',
+        desc: 'Run your entire gym from your phone.',
+        src: '', youtube: 'LpJKhqiA-JA'
     },
     {
-        role: 'Reception', color: '#00B8F0',
-        title: '02 Reception',
-        desc: 'Register members and manage QR check-ins.',
-        src: '', youtube: '8rHk1YobTKc'
+        role: 'Pricing', color: '#00B8F0',
+        title: '02 Just ₹999/Month',
+        desc: 'Complete gym management at an affordable price.',
+        src: '', youtube: 'D-fWXYiNwh4'
     },
     {
         role: 'Trainer', color: '#7C4DFF',

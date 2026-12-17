@@ -1372,3 +1372,124 @@
     .lg-glance-grid b { font-size: 14px; }
     .lg-glance-grid span { font-size: 13px; }
 }
+
+/* =====================================================
+   PLAIN DOCUMENT LOOK (Terms, Privacy, Security)
+   Breadcrumb, title, date, then numbered sections as plain text.
+   ===================================================== */
+.lg-main.lg-main-plain { background: #F7F5F2; } /* same colour as the Our Story section, without its grid boxes */
+.lg.lg-plain { padding: 120px 0 88px; }
+.lg-plain-wrap { max-width: 920px; margin: 0 auto; }
+.lg-paper { max-width: 920px; margin: 0 auto; padding: 64px 64px 56px; background: #fff; border: 1px solid #E6E6EA; border-radius: 16px; }
+.lg-plain .lg-body { color: #5B5B66; }
+.lg-plain .lg-body h2, .lg-plain .lg-body h3, .lg-plain .lg-body strong, .lg-plain .lg-body .lg-lead { color: #17171C; }
+.lg-crumb { display: flex; justify-content: flex-start; align-items: center; max-width: none; height: auto; padding: 0; gap: 8px; margin: 0 0 40px; background: none; position: static; font-size: 16px; color: #6B6170; }
+.lg-crumb a { color: #6B6170; text-decoration: none; }
+.lg-crumb a:hover { color: #C2410C; text-decoration: underline; }
+.lg-crumb span:last-child { color: #171019; font-weight: 600; }
+.lg-plain-title { margin: 0 0 8px; font-family: var(--ff-head); font-weight: 800; font-size: clamp(32px, 4.4vw, 44px); line-height: 1.15; letter-spacing: -.02em; color: #171019; }
+.lg-plain-date { margin: 0 0 32px; padding-bottom: 24px; border-bottom: 1px solid rgba(23, 16, 25, .1); font-size: 14.5px; color: #6B6170; }
+.lg-plain .lg-body { font-size: 16px; line-height: 1.75; }
+.lg-plain .lg-body .lg-lead { font-size: 17px; }
+.lg-plain .lg-body .lg-pt { margin: 0 0 8px; padding: 0; min-height: 0; background: none; border: 0; }
+.lg-plain .lg-body h2 { margin: 36px 0 10px; font-size: 22px; font-weight: 800; scroll-margin-top: 100px; }
+.lg-plain .lg-body h3 { margin: 18px 0 6px; font-size: 16.5px; }
+.lg-plain .lg-body li::marker { color: #6B6170; }
+
+@media (max-width: 767px) {
+    .lg.lg-plain { padding: 100px 0 56px; }
+    .lg-crumb { margin-bottom: 20px; font-size: 14px; }
+    .lg-paper { padding: 28px 20px 24px; border-radius: 12px; }
+    .lg-plain-date { margin-bottom: 24px; padding-bottom: 18px; }
+    .lg-plain .lg-body { font-size: 15px; line-height: 1.65; }
+    .lg-plain .lg-body .lg-lead { font-size: 15.5px; }
+    .lg-plain .lg-body h2 { margin-top: 28px; font-size: 19px; }
+}
+
+/* Plain legal pages: fonts like the reference (regular body text, bold headings) */
+.lg-plain, .lg-plain .lg-body, .lg-plain .lg-body p, .lg-plain .lg-body li, .lg-crumb { font-family: 'Inter', sans-serif; font-weight: 400; }
+.lg-plain .lg-plain-title { font-size: clamp(30px, 3.6vw, 38px); font-weight: 700; letter-spacing: -.02em; }
+.lg-plain .lg-body { font-size: 16px; line-height: 1.85; }
+.lg-plain .lg-body .lg-lead { font-size: 16px; line-height: 1.85; }
+.lg-plain .lg-body h2 { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+.lg-plain .lg-body h3 { font-weight: 700; }
+.lg-plain .lg-body strong { font-weight: 600; }
+.lg-crumb { font-size: 15px; }
+@media (max-width: 767px) {
+    .lg-plain .lg-plain-title { font-size: 28px; }
+    .lg-plain .lg-body, .lg-plain .lg-body .lg-lead { font-size: 15px; line-height: 1.75; }
+    .lg-plain .lg-body h2 { font-size: 20px; }
+    .lg-crumb { font-size: 14px; }
+}
+
+/* Plain legal pages: text colours like the reference (grey body, near-black headings) */
+.lg-plain .lg-body, .lg-plain .lg-body p, .lg-plain .lg-body li, .lg-plain .lg-body .lg-lead { color: #6B7280; }
+.lg-plain .lg-plain-title, .lg-plain .lg-body h2, .lg-plain .lg-body h3, .lg-plain .lg-body strong { color: #111827; }
+.lg-plain .lg-plain-date, .lg-crumb, .lg-crumb a { color: #6B7280; }
+.lg-crumb span:last-child { color: #111827; }
+.lg-plain .lg-body li::marker { color: #6B7280; }
+
+/* Plain legal pages: font sizes in the reference's proportions (title ≈ 2× body, heading ≈ 1.4× body) */
+.lg-plain .lg-plain-title { font-size: 32px; line-height: 1.2; }
+.lg-plain .lg-plain-date, .lg-crumb { font-size: 16px; }
+.lg-plain .lg-body, .lg-plain .lg-body .lg-lead { font-size: 16px; line-height: 1.65; }
+.lg-plain .lg-body p { margin-bottom: 16px; }
+.lg-plain .lg-body h2 { font-size: 22px; line-height: 1.3; margin: 32px 0 14px; }
+.lg-plain .lg-body h3 { font-size: 16px; }
+@media (max-width: 767px) {
+    .lg-plain .lg-plain-title { font-size: 26px; }
+    .lg-plain .lg-plain-date, .lg-crumb { font-size: 14px; }
+    .lg-plain .lg-body, .lg-plain .lg-body .lg-lead { font-size: 15px; line-height: 1.6; }
+    .lg-plain .lg-body h2 { font-size: 19px; margin-top: 26px; }
+}
+
+/* Plain legal pages: a little smaller, matched to the reference side by side (laptop only) */
+@media (min-width: 768px) {
+    .lg-plain .lg-plain-title { font-size: 30px; }
+    .lg-plain .lg-plain-date, .lg-crumb { font-size: 15px; }
+    .lg-plain .lg-body, .lg-plain .lg-body .lg-lead { font-size: 15px; line-height: 1.6; }
+    .lg-plain .lg-body h2 { font-size: 21px; }
+    .lg-plain .lg-body h3 { font-size: 15px; }
+}
+
+/* Plain legal pages: colours sampled from the reference screenshot; thinner text rendering like the reference */
+.lg-plain { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.lg-plain .lg-body, .lg-plain .lg-body p, .lg-plain .lg-body li, .lg-plain .lg-body .lg-lead, .lg-plain .lg-plain-date { color: #727680; }
+.lg-plain .lg-plain-title, .lg-plain .lg-body h2, .lg-plain .lg-body h3 { color: #18191B; }
+
+/* Plain legal pages: tables, part headings and sub-headings for the new legal text */
+.lg-plain .lg-body h2.lg-part { margin: 40px 0 12px; padding-top: 28px; border-top: 1px solid #E6E6EA; font-size: 24px; }
+.lg-plain .lg-body h2.lg-part:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.lg-plain .lg-body h3.lg-h { margin: 30px 0 12px; font-size: 21px; font-weight: 700; line-height: 1.3; color: #18191B; }
+.lg-plain .lg-body h4 { margin: 20px 0 6px; font-size: 16px; font-weight: 700; color: #18191B; }
+.lg-plain .lg-body h3 { margin: 22px 0 8px; }
+.lg-table { margin: 4px 0 18px; overflow-x: auto; border: 1px solid #E6E6EA; border-radius: 10px; }
+.lg-table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.lg-table th, .lg-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #E6E6EA; }
+.lg-table th { background: #F7F7F8; font-weight: 600; color: #18191B; white-space: nowrap; }
+.lg-table tr:last-child td { border-bottom: 0; }
+.lg-table td:first-child { font-weight: 600; color: #18191B; }
+@media (max-width: 767px) {
+    .lg-table table { font-size: 13px; min-width: 520px; }
+    .lg-plain .lg-body h2.lg-part { font-size: 20px; }
+    .lg-plain .lg-body h3.lg-h { font-size: 18px; }
+}
+
+/* Contact page forms (complaint, account deletion) */
+.lg-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; margin: 8px 0 24px; padding: 20px; border: 1px solid #E6E6EA; border-radius: 12px; background: #FAFAFB; }
+.lg-form label { display: grid; gap: 6px; margin: 0; }
+.lg-form label > span { font-size: 14px; font-weight: 600; color: #18191B; }
+.lg-form input, .lg-form select, .lg-form textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #D9D9DE; border-radius: 8px; background: #fff; font: inherit; font-size: 15px; color: #18191B; }
+.lg-form textarea { resize: vertical; }
+.lg-form input:focus, .lg-form select:focus, .lg-form textarea:focus { outline: 2px solid #FF6A00; outline-offset: 0; border-color: transparent; }
+.lg-form .lg-form-wide, .lg-form .lg-form-err, .lg-form .lg-form-btn { grid-column: 1 / -1; }
+.lg-form .lg-form-check { display: flex; align-items: flex-start; gap: 10px; }
+.lg-form .lg-form-check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+.lg-form .lg-form-check span { font-weight: 400; color: #727680; }
+.lg-plain .lg-body .lg-form-err { margin: 0; min-height: 0; font-size: 14px; color: #C2410C; }
+.lg-form-btn { justify-self: start; padding: 12px 22px; border: 0; border-radius: 999px; background: linear-gradient(120deg, #FF6A00, #FF2D78); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.lg-form-btn:hover { filter: brightness(1.05); }
+@media (max-width: 767px) {
+    .lg-form { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .lg-form-btn { justify-self: stretch; }
+}

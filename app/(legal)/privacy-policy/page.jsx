@@ -352,492 +352,225 @@ export default function Page() {
                     </a>
                 </div>
             </header>
-            <main id="top" className="lg-main">
+            <main id="top" className="lg-main lg-main-plain">
                 <a className="lg-close" href="/" data-lg-close="" aria-label="Close this page and go back" title="Close">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M6 6l12 12M18 6 6 18" />
                     </svg>
                 </a>
-                <div className="lg-progress" aria-hidden="true">
-                    <i />
-                </div>
-                <section className="lg-hero lg-hx">
-                    <div className="lg-blobs" aria-hidden="true">
-                        <i />
-                        <i />
-                        <i />
-                    </div>
-                    <div className="wrap lg-hero-grid">
-                        <div className="lg-hero-copy">
-                            <span className="sc-eyebrow"><i aria-hidden="true" />Legal</span>
-                            <h1>Privacy <em>Policy</em></h1>
-                            <p className="lg-hero-sub">What we collect, why we collect it, and the rights you have over it, in plain words.</p>
-                            <div className="lg-meta">
-                                <span>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
-                                        <path d="M3.5 10h17M8 3v4M16 3v4" />
-                                    </svg>
-                                    Last updated 15 December 2026
-                                </span>
-                                <span>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9" />
-                                        <path d="M12 7v5l3.5 2" />
-                                    </svg>
-                                    About 9 min read
-                                </span>
-                            </div>
-                            <ul className="lg-promise" aria-label="Our privacy promises">
-                                <li style={{ "--c1": "#FF2D78", "--c2": "#FF6A00" }}>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M18 6 6 18M6 6l12 12" />
-                                    </svg>
-                                    Never sold
-                                </li>
-                                <li style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="9" />
-                                        <path d="m5.6 5.6 12.8 12.8" />
-                                    </svg>
-                                    No ad trackers
-                                </li>
-                                <li style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <rect x="5" y="10.5" width="14" height="10" rx="2.5" />
-                                        <path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" />
-                                    </svg>
-                                    Encrypted
-                                </li>
-                                <li style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="m5 12.5 4.5 4.5L19 7.5" />
-                                    </svg>
-                                    DPDP Act 2023
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="lg-art" aria-hidden="true">
-                            <span className="lg-ring r1" />
-                            <span className="lg-ring r2">
-                                <i />
-                                <i />
-                            </span>
-                            <div className="lg-doc">
-                                <div className="lg-doc-top">
-                                    <i />
-                                    <i />
-                                    <i />
-                                    <b>Your privacy settings</b>
-                                </div>
-                                <div className="lg-row">
-                                    <span>Sell my data</span>
-                                    <em className="lg-tg off">Never</em>
-                                </div>
-                                <div className="lg-row">
-                                    <span>Ad trackers</span>
-                                    <em className="lg-tg off">None</em>
-                                </div>
-                                <div className="lg-row">
-                                    <span>Encryption</span>
-                                    <em className="lg-tg on">Always</em>
-                                </div>
-                                <div className="lg-row">
-                                    <span>Export my data</span>
-                                    <em className="lg-tg on">Anytime</em>
-                                </div>
-                                <div className="lg-scan" />
-                            </div>
-                            <div className="lg-shield">
-                                <svg viewBox="0 0 64 64">
-                                    <defs>
-                                        <linearGradient id="lgSh" x1="0" y1="0" x2="1" y2="1">
-                                            <stop offset="0" stopColor="#FF6A00" />
-                                            <stop offset=".55" stopColor="#FF2D78" />
-                                            <stop offset="1" stopColor="#8B5CF6" />
-                                        </linearGradient>
-                                    </defs>
-                                    <path d="M32 4 55 13v17c0 14-9.6 25.6-23 30-13.4-4.4-23-16-23-30V13z" fill="url(#lgSh)" />
-                                    <path d="M32 9.5 50 16.6v13.2c0 11.2-7.4 20.5-18 24.3" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="2" />
-                                    <path className="lg-chk" pathLength="1" d="m21.5 32 7.5 7.5 13.5-14.5" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                            </div>
-                            <span className="lg-fl f1"><i style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }} />TLS encrypted</span>
-                            {' '}
-                            <span className="lg-fl f2"><i style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }} />DPDP compliant</span>
-                            {' '}
-                            <span className="lg-fl f3"><i style={{ "--c1": "#FF2D78", "--c2": "#FF6A00" }} />0 trackers</span>
-                        </div>
-                    </div>
-                </section>
-                <section className="lg">
-                    <div className="wrap lg-wrap">
-                        <aside className="lg-toc" aria-label="On this page">
-                            <span>On this page</span>
-                            <nav>
-                                <a href="#who">Who we are</a>
-                                {' '}
-                                <a href="#scope">Scope</a>
-                                {' '}
-                                <a href="#collect">Information we collect</a>
-                                {' '}
-                                <a href="#use">How we use it</a>
-                                {' '}
-                                <a href="#gyms">Gyms and their members</a>
-                                {' '}
-                                <a href="#legal">Legal grounds</a>
-                                {' '}
-                                <a href="#share">Sharing and providers</a>
-                                {' '}
-                                <a href="#hosting">Transfers and hosting</a>
-                                {' '}
-                                <a href="#retention">Retention and deletion</a>
-                                {' '}
-                                <a href="#security">Security</a>
-                                {' '}
-                                <a href="#rights">Your rights</a>
-                                {' '}
-                                <a href="#children">Children and minors</a>
-                                {' '}
-                                <a href="#cookies">Cookies and analytics</a>
-                                {' '}
-                                <a href="#changes">Changes</a>
-                                {' '}
-                                <a href="#contact">Contact and grievances</a>
-                            </nav>
-                        </aside>
+                <section className="lg lg-plain">
+                    <div className="wrap lg-plain-wrap">
+                        <nav className="lg-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Privacy Policy</span></nav>
+                        <div className="lg-paper">
+                        <h1 className="lg-plain-title">Privacy Policy</h1>
+                        <p className="lg-plain-date">Effective date: 17 December 2026 · Version 1.0</p>
                         <article className="lg-body">
-                            <p className="lg-lead">
-                                This policy explains what personal data Fytsi collects, why we collect it, and the choices and rights you have. We have written it to be read, not skimmed past.
-                            </p>
-                            <div className="lg-glance lg-rv" aria-label="The short version">
-                                <span className="lg-glance-t">The short version</span>
-                                <div className="lg-glance-grid">
-                                    <div style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
-                                        <b>Only what's needed</b>
-                                        <span>We collect just enough to run your gym.</span>
-                                    </div>
-                                    <div style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
-                                        <b>Never sold</b>
-                                        <span>No advertisers, no data brokers. Ever.</span>
-                                    </div>
-                                    <div style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
-                                        <b>Gyms stay in control</b>
-                                        <span>Your gym decides what member data is kept.</span>
-                                    </div>
-                                    <div style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
-                                        <b>Your rights, built in</b>
-                                        <span>Access, correct or erase your data.</span>
-                                    </div>
+                            <section className="lg-pt" id="who">
+                                <h2>1. Who we are</h2>
+                                <p>Fytsi (“Fytsi”, “we”, “us”) is operated by <strong>RAMAGIRI ESSOR PRIVATE LIMITED</strong>, CIN U62090TS2026PTC224383, with its registered office at 27-209/5 Hamali Wada, Mancherial Bazar, Mancherial, Telangana 504208, India. Fytsi is gym-management software for memberships, attendance, training and payments through fytsi.com, the web dashboard and the Fytsi Android app.</p>
+                                <p>This policy follows the Information Technology Act, 2000, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, and the Digital Personal Data Protection Act, 2023 and its Rules as they come into force.</p>
+                            </section>
+                            <section className="lg-pt" id="members">
+                                <h2>2. Gym members, please read this first</h2>
+                                <p>Your gym decides what member information it collects and why. For that information your gym is responsible (it is the “Data Fiduciary”), and Fytsi processes it on your gym’s behalf. Fytsi is itself responsible for information it uses for its own purposes: running your login, keeping the platform secure, preventing fraud, billing gyms, providing support and meeting legal duties. You can send any privacy request either to your gym or to us through Settings → Privacy Centre in the app. We will send it to the right party and tell you who is handling it.</p>
+                            </section>
+                            <section className="lg-pt" id="collect">
+                                <h2>3. Information we collect</h2>
+                                <div className="lg-table">
+                                    <table>
+                                        <thead>
+                                            <tr><th>Category</th><th>Examples</th><th>Required?</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Account</td><td>Name, mobile number, email, password (stored only in encrypted hashed form), role (gym owner, trainer, receptionist or member), your gym</td><td>Required</td></tr>
+                                            <tr><td>Membership</td><td>Plan, start and expiry dates, attendance and QR check-ins, class bookings, assigned trainer</td><td>Required for gym services</td></tr>
+                                            <tr><td>Fitness</td><td>Workout plans, exercise logs, goals, body measurements</td><td>Optional</td></tr>
+                                            <tr><td>Health notes</td><td>Injuries, medical conditions or restrictions that you or your trainer choose to record</td><td>Optional, only with your explicit consent</td></tr>
+                                            <tr><td>Photos</td><td>Profile photo, progress photos</td><td>Optional</td></tr>
+                                            <tr><td>Payments</td><td>Plan, invoice, amount, payment status, payment gateway reference</td><td>Required for paid plans</td></tr>
+                                            <tr><td>Messages</td><td>Messages with your gym or trainer, announcements, support tickets</td><td>When you use these features</td></tr>
+                                            <tr><td>Device and usage</td><td>IP address, device model, app version, crash reports, security logs, notification token</td><td>Required for security and notifications</td></tr>
+                                        </tbody>
+                                    </table>
                                 </div>
-                            </div>
-                            <section className="lg-sec lg-rv" id="who" style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>01</small>
-                                        <h2>Who we are</h2>
-                                    </div>
-                                </header>
-                                <p>FYTSI (“FYTSI”, “we”, “us” or “our”) is a gym management platform operated by <strong>Ramagiri Essor Private Limited</strong>, a company incorporated in India, with its registered office at H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208.</p>
-                                <p className="lg-card">
-                                    <strong>Privacy contact:</strong>{' '}<a href="mailto:contact@fytsi.com">contact@fytsi.com</a>
+                                <h3>Information we do not collect</h3>
+                                <p>We never store your card number, CVV or UPI PIN. We do not collect your precise location, contacts, call logs, SMS, microphone recordings, Aadhaar number or biometric data such as fingerprints or face scans. If you use your phone’s fingerprint or face unlock to open the app, that check happens only on your phone and we never receive it.</p>
+                            </section>
+                            <section className="lg-pt" id="use">
+                                <h2>4. Why we use your information</h2>
+                                <ul>
+                                    <li>To create your account and connect you to your gym.</li>
+                                    <li>To provide memberships, attendance, workouts, class bookings and messages.</li>
+                                    <li>To bill gyms for Fytsi subscriptions and, where your gym uses it, to record membership payments.</li>
+                                    <li>To answer support requests, complaints and privacy requests.</li>
+                                    <li>To keep the service secure, detect misuse and meet our legal duties, including tax and cybersecurity rules.</li>
+                                    <li>To improve Fytsi using minimal, de-identified usage statistics.</li>
+                                    <li>To send service messages such as renewal reminders, class changes and security alerts. We send promotional messages only if you opt in.</li>
+                                </ul>
+                            </section>
+                            <section className="lg-pt" id="consent">
+                                <h2>5. Consent and your choices</h2>
+                                <p>Where we rely on your consent, we ask for it separately for each purpose, in clear language, and never with pre-ticked boxes. You can withdraw any consent in Settings → Privacy Centre → Manage consents, as easily as you gave it. Withdrawing consent does not affect what was already done lawfully, but it may switch off the feature that needs that information. Your access to your gym’s core services never depends on agreeing to marketing or analytics.</p>
+                            </section>
+                            <section className="lg-pt" id="health">
+                                <h2>6. Health information</h2>
+                                <p>Health notes are sensitive. They are optional and collected only after you give separate consent. Only you and the people at your gym you allow, such as your trainer, can see them. We never use them for advertising, and we never send them to analytics tools or artificial intelligence providers. Fytsi does not give medical advice.</p>
+                            </section>
+                            <section className="lg-pt" id="sharing">
+                                <h2>7. Who we share information with</h2>
+                                <p>We share only what each party needs:</p>
+                                <ul>
+                                    <li>Your gym and its authorised staff and trainers.</li>
+                                    <li>Our service providers, under written confidentiality and security terms (the full list is in the <a href="#details">“Data collection details”</a> section below).</li>
+                                    <li>Government authorities, when the law requires it.</li>
+                                </ul>
+                                <p>We do not sell personal data. We never share one gym’s member data with another gym.</p>
+                            </section>
+                            <section className="lg-pt" id="storage">
+                                <h2>8. Where your data is stored</h2>
+                                <p>Our main database is hosted in Mumbai, India. Some service providers, such as Google Firebase for app notifications, may process limited data outside India. We transfer data outside India only where Indian law permits it.</p>
+                            </section>
+                            <section className="lg-pt" id="retention">
+                                <h2>9. How long we keep your information</h2>
+                                <div className="lg-table">
+                                    <table>
+                                        <thead>
+                                            <tr><th>Information</th><th>How long we keep it</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Account and profile</td><td>While your account is active, then 90 days, then deleted or anonymised</td></tr>
+                                            <tr><td>Membership and attendance</td><td>As long as your gym needs it for your membership, then deleted on your gym’s instruction</td></tr>
+                                            <tr><td>Health notes and progress photos</td><td>Until you delete them, withdraw consent or close your account</td></tr>
+                                            <tr><td>Invoices and payment records</td><td>As long as tax and company law require</td></tr>
+                                            <tr><td>Security and access logs</td><td>At least one year</td></tr>
+                                            <tr><td>Backups</td><td><mark className="lg-todo">[30–90 days - to be confirmed]</mark></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+                            <section className="lg-pt" id="rights">
+                                <h2>10. Your rights</h2>
+                                <p>You can ask us to:</p>
+                                <ul>
+                                    <li>give you a summary of your personal data and who it has been shared with;</li>
+                                    <li>correct, complete or update it;</li>
+                                    <li>delete it;</li>
+                                    <li>withdraw your consent;</li>
+                                    <li>let a person you nominate exercise your rights if you die or are unable to act;</li>
+                                    <li>address a complaint.</li>
+                                </ul>
+                                <p>To make a request, use Settings → Privacy Centre in the app, the account deletion form at <a href="/contact#delete-account">fytsi.com/contact#delete-account</a>, or email <a href="mailto:contact@fytsi.com">contact@fytsi.com</a>. We acknowledge every request within 24 hours and respond within 30 days. If the law requires us to keep some information, we will tell you what we are keeping and why.</p>
+                            </section>
+                            <section className="lg-pt" id="children">
+                                <h2>11. Children</h2>
+                                <p>Fytsi is for people aged 18 and over. People under 18 may use Fytsi only if their gym offers a youth programme on Fytsi and a parent or guardian gives verifiable consent. We do not track, profile or show targeted advertising to children.</p>
+                            </section>
+                            <section className="lg-pt" id="cookies">
+                                <h2>12. Cookies</h2>
+                                <p>Our website uses necessary cookies for login and security. Analytics cookies load only if you accept them. You can change your choice at any time using the Cookie Settings link at the bottom of every page. The full list is in the <a href="#details">“Data collection details”</a> section below.</p>
+                            </section>
+                            <section className="lg-pt" id="changes">
+                                <h2>13. Changes to this policy</h2>
+                                <p>We will post any changes on this page with a new effective date. Before a material change takes effect, we will tell you in the app.</p>
+                            </section>
+                            <section className="lg-pt" id="contact">
+                                <h2>14. Contact us and grievances</h2>
+                                <p>
+                                    <strong>Grievance Officer:</strong>{' '}<mark className="lg-todo">To be formally designated by RAMAGIRI ESSOR PRIVATE LIMITED.</mark>
                                     <br />
-                                    <strong>Grievance / complaints contact:</strong>{' '}Ramagiri Sathaiah, Managing Director, H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208
+                                    <strong>Registered office:</strong>{' '}27-209/5 Hamali Wada, Mancherial Bazar, Mancherial, Telangana 504208, India.
+                                    <br />
+                                    <strong>Email:</strong>{' '}<a href="mailto:contact@fytsi.com">contact@fytsi.com</a> · <strong>Phone:</strong>{' '}<a href="tel:+917794064866">+91 77940 64866</a> · <strong>Availability:</strong>{' '}<mark className="lg-todo">To be confirmed.</mark>
                                 </p>
+                                <p>If you are not satisfied with our response, you may approach the Data Protection Board of India once it begins accepting complaints.</p>
                             </section>
-                            <section className="lg-sec lg-rv" id="scope" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>02</small>
-                                        <h2>Scope of this policy</h2>
-                                    </div>
-                                </header>
-                                <p>This policy explains how we collect, use, disclose, store and protect personal information when people visit our website, submit an enquiry, use FYTSI applications or interact with our support services.</p>
-                                <p>It covers three groups: FYTSI, the gyms that subscribe to FYTSI (our customers), and the members, trainers and staff of those gyms. When a gym decides why and how its member information is used, the gym is responsible for that information and FYTSI processes it on the gym’s instructions.</p>
+                            <section className="lg-pt" id="details">
+                                <h2>Data collection details</h2>
+                                <p>This section lists exactly what Fytsi collects, why, who can see it and how long it is kept.</p>
+                                <h3>What we collect, by feature</h3>
+                                <div className="lg-table">
+                                    <table>
+                                        <thead>
+                                            <tr><th>Feature</th><th>Information</th><th>Required?</th><th>Who can see it</th><th>Kept for</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Sign-up and login</td><td>Name, mobile number, email, password (hashed), role, gym</td><td>Yes</td><td>You and your gym’s admin</td><td>Account life + 90 days</td></tr>
+                                            <tr><td>QR attendance</td><td>Member ID, gym, branch, date and time</td><td>Yes</td><td>You and gym staff</td><td>As your gym instructs</td></tr>
+                                            <tr><td>Membership</td><td>Plan, start and expiry dates, status, trainer</td><td>Yes</td><td>You and gym staff</td><td>As your gym instructs</td></tr>
+                                            <tr><td>Workouts</td><td>Plans, sets, repetitions, goals</td><td>No</td><td>You and your assigned trainer</td><td>Until you delete it</td></tr>
+                                            <tr><td>Body measurements</td><td>Weight, height, body-fat percentage, measurements</td><td>No</td><td>You and your assigned trainer</td><td>Until you delete it</td></tr>
+                                            <tr><td>Health notes</td><td>Injuries, conditions, restrictions</td><td>No, separate consent</td><td>You, your assigned trainer, and your gym’s admin if you allow</td><td>Until you delete it or withdraw consent</td></tr>
+                                            <tr><td>Photos</td><td>Profile and progress photos</td><td>No</td><td>As you choose in visibility settings</td><td>Until you delete it</td></tr>
+                                            <tr><td>Payments</td><td>Plan, amount, GST, status, gateway reference, invoice number</td><td>Yes, for paid plans</td><td>You and the gym owner</td><td>As tax law requires</td></tr>
+                                            <tr><td>Messages</td><td>Message text, sender, recipients, time</td><td>When used</td><td>People in the conversation</td><td>Account life</td></tr>
+                                            <tr><td>Consent records</td><td>What you agreed to, which version, when, and any withdrawal</td><td>Yes</td><td>You and Fytsi’s compliance team</td><td>As long as needed to prove consent</td></tr>
+                                            <tr><td>Security logs</td><td>User ID, IP address, device, action, time</td><td>Yes</td><td>Fytsi’s security team only</td><td>1 year</td></tr>
+                                            <tr><td>Notification token</td><td>Device notification ID</td><td>Yes, if notifications are on</td><td>System only</td><td>Until you log out or uninstall</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <h3>Cookies</h3>
+                                <div className="lg-table">
+                                    <table>
+                                        <thead>
+                                            <tr><th>Type</th><th>Purpose</th><th>Used</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Necessary</td><td>Keeping you logged in, protecting forms, balancing traffic</td><td>Always</td></tr>
+                                            <tr><td>Preferences</td><td>Remembering your language and light or dark theme</td><td>Always (no personal data)</td></tr>
+                                            <tr><td>Analytics</td><td>Understanding which pages and features are used, without identifying you</td><td>Only if you accept</td></tr>
+                                            <tr><td>Marketing</td><td>Not used</td><td>Never</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <h3>Android app permissions</h3>
+                                <div className="lg-table">
+                                    <table>
+                                        <thead>
+                                            <tr><th>Permission</th><th>Why we ask</th><th>When we ask</th><th>If you say no</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Camera</td><td>Scanning your gym’s QR code; taking a profile or progress photo</td><td>Only when you tap Scan or Take photo</td><td>Reception can check you in</td></tr>
+                                            <tr><td>Photos</td><td>Choosing a profile or progress photo</td><td>Only when you tap Choose photo</td><td>No photo is added</td></tr>
+                                            <tr><td>Notifications</td><td>Renewal, class and security alerts</td><td>After your first login</td><td>You still see messages inside the app</td></tr>
+                                            <tr><td>Fingerprint or face unlock</td><td>Optional quick unlock using your phone’s own security</td><td>Only if you turn it on in Settings</td><td>You log in with your password</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>Fytsi never asks for your location, contacts, microphone, SMS or phone calls.</p>
+                                <h3>Our service providers</h3>
+                                <div className="lg-table">
+                                    <table>
+                                        <thead>
+                                            <tr><th>Provider</th><th>What they do</th><th>Where</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Hostinger (VPS)</td><td>Hosting our servers and database</td><td>Mumbai, India</td></tr>
+                                            <tr><td>Google Firebase Cloud Messaging</td><td>Sending app notifications</td><td>Google data centres, may be outside India</td></tr>
+                                            <tr><td><mark className="lg-todo">[PAYMENT GATEWAY - to be confirmed when live]</mark></td><td>Processing payments</td><td>India</td></tr>
+                                            <tr><td><mark className="lg-todo">[SMS PROVIDER - to be confirmed]</mark></td><td>Sending SMS and one-time passwords</td><td><mark className="lg-todo">[REGION - to be confirmed]</mark></td></tr>
+                                            <tr><td>Hostinger Email (fytsi.com domain)</td><td>Sending emails</td><td>India</td></tr>
+                                            <tr><td><mark className="lg-todo">[ANALYTICS PROVIDER - to be confirmed]</mark></td><td>De-identified usage statistics, only with your consent</td><td><mark className="lg-todo">[REGION - to be confirmed]</mark></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </section>
-                            <section className="lg-sec lg-rv" id="collect" style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>03</small>
-                                        <h2>Information we collect</h2>
-                                    </div>
-                                </header>
+                            <section className="lg-pt" id="security">
+                                <h2>Security at Fytsi</h2>
+                                <p>We protect gym and member data with:</p>
                                 <ul>
-                                    <li><strong>Account and contact information:</strong> name, email, phone number, login identifiers and role.</li>
-                                    <li><strong>Gym and business information:</strong> gym name, address, subscription, staff and configuration information.</li>
-                                    <li><strong>Member information entered by a gym:</strong> profile details, membership status, attendance, payment records, workout or progress information and communications. <mark className="lg-todo">[confirm exactly which fields are supported]</mark></li>
-                                    <li><strong>Transaction information:</strong> subscription, invoice and payment status. Card and bank details are handled by our payment provider. <mark className="lg-todo">[confirm whether FYTSI stores any payment credentials]</mark></li>
-                                    <li><strong>Technical and usage information:</strong> IP address, device and browser information, log events, app version, diagnostics and usage analytics, only to the extent actually collected. <mark className="lg-todo">[confirm what is collected]</mark></li>
-                                    <li><strong>Enquiry information:</strong> details submitted through demo forms, contact forms, email or WhatsApp.</li>
-                                    <li><strong>Cookies and similar technologies:</strong> see section 13 below.</li>
+                                    <li>encryption of all data sent between your device and our servers, and of all stored data and backups;</li>
+                                    <li>a separate, isolated space for every gym’s data, so no gym can see another gym’s information;</li>
+                                    <li>two-step login for gym owners and administrators <mark className="lg-todo">[verify before publishing]</mark>;</li>
+                                    <li>logging of every login, export and change to sensitive data, with alerts for unusual activity <mark className="lg-todo">[verify before publishing]</mark>;</li>
+                                    <li>encrypted backups that we test regularly <mark className="lg-todo">[verify before publishing]</mark>;</li>
+                                    <li>independent security testing <mark className="lg-todo">[verify before publishing]</mark>.</li>
                                 </ul>
-                                <p>We do not collect sensitive or optional information unless there is a defined business need, a lawful basis and appropriate safeguards. <mark className="lg-todo">[confirm whether precise location, biometrics, health/fitness data or information about minors is collected]</mark></p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="use" style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>04</small>
-                                        <h2>How we use information</h2>
-                                    </div>
-                                </header>
-                                <ul>
-                                    <li>To create and administer accounts.</li>
-                                    <li>To provide gym management features.</li>
-                                    <li>To process subscriptions.</li>
-                                    <li>To maintain attendance, membership and payment records.</li>
-                                    <li>To provide customer support.</li>
-                                    <li>To secure and troubleshoot the service.</li>
-                                    <li>To respond to enquiries.</li>
-                                    <li>To comply with legal obligations.</li>
-                                    <li>To send product or marketing communications, where permitted.</li>
-                                </ul>
-                                <p>We do not use personal information for advertising, and we never sell it.</p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="gyms" style={{ "--c1": "#F59E0B", "--c2": "#EF4444" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>05</small>
-                                        <h2>Gyms and their members</h2>
-                                    </div>
-                                </header>
-                                <p>Gyms may upload or manage information about their members, trainers and staff. The gym is responsible for making sure it has the necessary authority, notices and permissions to provide that information to FYTSI. Under the Digital Personal Data Protection Act, 2023, the gym is the <strong>Data Fiduciary</strong> for that information and FYTSI acts as its <strong>Data Processor</strong>.</p>
-                                <p>If you are a gym member, please send requests about your gym-managed records to your gym first. FYTSI will assist the gym with applicable requests. <mark className="lg-todo">[confirm the contractual data-processing arrangement]</mark></p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="legal" style={{ "--c1": "#6366F1", "--c2": "#A855F7" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>06</small>
-                                        <h2>Legal grounds and choices</h2>
-                                    </div>
-                                </header>
-                                <p>We process personal information on the basis of consent or another legitimate use permitted by applicable law, including India’s Digital Personal Data Protection Act, 2023 and its rules.</p>
-                                <p>Where we rely on consent, you can withdraw it at any time. Withdrawing consent does not affect processing already lawfully carried out. <mark className="lg-todo">[legal review: legal basis for each processing activity, and commencement status of the DPDP Act and rules]</mark></p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="share" style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>07</small>
-                                        <h2>Sharing and service providers</h2>
-                                    </div>
-                                </header>
-                                <p>We share personal information only with the following recipients:</p>
-                                <ul>
-                                    <li>Hosting / cloud provider: <mark className="lg-todo">[insert]</mark></li>
-                                    <li>Authentication provider: <mark className="lg-todo">[insert]</mark></li>
-                                    <li>Email / SMS / OTP provider: <mark className="lg-todo">[insert]</mark></li>
-                                    <li>Payment gateway: <mark className="lg-todo">[insert]</mark></li>
-                                    <li>Analytics / monitoring provider: <mark className="lg-todo">[insert]</mark></li>
-                                    <li>Customer support tools: <mark className="lg-todo">[insert]</mark></li>
-                                    <li>Professional advisers, and authorities where legally required.</li>
-                                </ul>
-                                <p>Each provider uses the information only to provide its service to us. <mark className="lg-todo">[state what each provider does and whether it may process information outside India]</mark> We never sell personal data and never share it with advertisers.</p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="hosting" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>08</small>
-                                        <h2>International transfers and hosting</h2>
-                                    </div>
-                                </header>
-                                <p className="lg-card">
-                                    <strong>Hosting provider:</strong>{' '}<mark className="lg-todo">[insert]</mark>
-                                    <br />
-                                    <strong>Hosting region / server location(s):</strong>{' '}<mark className="lg-todo">[insert]</mark>
-                                    <br />
-                                    <strong>Backup region(s):</strong>{' '}<mark className="lg-todo">[insert]</mark>
-                                    <br />
-                                    <strong>Cross-border transfers:</strong>{' '}<mark className="lg-todo">[describe actual transfers and safeguards]</mark>
-                                </p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="retention" style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>09</small>
-                                        <h2>Retention and deletion</h2>
-                                    </div>
-                                </header>
-                                <p>We keep personal information only for as long as it is needed:</p>
-                                <ul>
-                                    <li>Account records: <mark className="lg-todo">[retention period]</mark></li>
-                                    <li>Gym and member records: <mark className="lg-todo">[retention period]</mark></li>
-                                    <li>Support tickets: <mark className="lg-todo">[retention period]</mark></li>
-                                    <li>Enquiry leads: <mark className="lg-todo">[retention period]</mark></li>
-                                    <li>Transaction and tax records: <mark className="lg-todo">[retention period]</mark></li>
-                                    <li>Security logs: <mark className="lg-todo">[retention period]</mark></li>
-                                    <li>Backups: <mark className="lg-todo">[retention period]</mark></li>
-                                </ul>
-                                <p>When a gym’s subscription ends, we delete or anonymise its data within <mark className="lg-todo">[number of days]</mark>, unless a legal hold or the law requires us to keep certain records longer, for example for tax purposes.</p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="security" style={{ "--c1": "#10B981", "--c2": "#0EA5E9" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>10</small>
-                                        <h2>Security</h2>
-                                    </div>
-                                </header>
-                                <p>We protect personal information with safeguards appropriate to the information we hold: <mark className="lg-todo">[list only verified safeguards — encryption, access controls, backups, monitoring, incident response, testing]</mark>. Read more on our <a href="/security">Security page</a>.</p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="rights" style={{ "--c1": "#F59E0B", "--c2": "#EF4444" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>11</small>
-                                        <h2>Your rights and requests</h2>
-                                    </div>
-                                </header>
-                                <p>Under the Digital Personal Data Protection Act, 2023 you have the right to:</p>
-                                <ul>
-                                    <li>get a summary of the personal data we hold about you and how it is used;</li>
-                                    <li>have inaccurate or incomplete data corrected, completed or updated;</li>
-                                    <li>have your data erased when it is no longer needed;</li>
-                                    <li>withdraw consent you have given, at any time;</li>
-                                    <li>have your grievances addressed; and</li>
-                                    <li>nominate another person to exercise these rights on your behalf.</li>
-                                </ul>
-                                <p>To make a request, email <a href="mailto:contact@fytsi.com">contact@fytsi.com</a>. We will verify your identity before acting on it, and some lawful exceptions may apply. Requests about records managed by your gym should go to your gym first; requests about your FYTSI account come to us. <mark className="lg-todo">[expected response process and timelines]</mark></p>
-                                <p>If you are not satisfied with our response, you may complain to the Data Protection Board of India.</p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="children" style={{ "--c1": "#6366F1", "--c2": "#A855F7" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>12</small>
-                                        <h2>Children and minors</h2>
-                                    </div>
-                                </header>
-                                <p>FYTSI is used by gyms and is not sold directly to children. If a gym adds a member under 18, the gym must first obtain verifiable consent from the member’s parent or guardian. <mark className="lg-todo">[confirm whether gyms may enter information about minors, and the applicable age rules and safeguards]</mark></p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="cookies" style={{ "--c1": "#FF6A00", "--c2": "#FF2D78" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>13</small>
-                                        <h2>Cookies and analytics</h2>
-                                    </div>
-                                </header>
-                                <p>Our website does not use tracking or advertising cookies. It stores one small value in your browser’s local storage to remember whether you have already seen or filled in the demo form. Our pages also load fonts from Google Fonts, scripts from Cloudflare’s cdnjs and images from Pexels; like any website request, these providers receive your IP address.</p>
-                                <p><mark className="lg-todo">[list each cookie / SDK, its purpose, provider and duration, and how visitors can manage optional cookies]</mark></p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="changes" style={{ "--c1": "#8B5CF6", "--c2": "#EC4899" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>14</small>
-                                        <h2>Changes to this policy</h2>
-                                    </div>
-                                </header>
-                                <p>We may update this policy to reflect changes to FYTSI, our processing practices or legal requirements. We will update the effective date and provide any notice required by applicable law.</p>
-                            </section>
-                            <section className="lg-sec lg-rv" id="contact" style={{ "--c1": "#06B6D4", "--c2": "#3B82F6" }}>
-                                <header className="lg-sec-head">
-                                    <span className="lg-ic" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                            <path d="M14 3v5h5M9 13h6M9 17h4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <small>15</small>
-                                        <h2>Contact and grievance redressal</h2>
-                                    </div>
-                                </header>
-                                <p className="lg-card">
-                                    <strong>Company:</strong>{' '}Ramagiri Essor Private Limited
-                                    <br />
-                                    <strong>Registered office:</strong>{' '}H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208
-                                    <br />
-                                    <strong>Privacy email:</strong>{' '}<a href="mailto:contact@fytsi.com">contact@fytsi.com</a>
-                                    <br />
-                                    <strong>Grievance officer / contact:</strong>{' '}Ramagiri Sathaiah, Managing Director
-                                    <br />
-                                    <strong>Grievance email:</strong>{' '}<mark className="lg-todo">[insert email]</mark>
-                                    <br />
-                                    <strong>Postal contact:</strong>{' '}H.No: 27-209/5, Hamali Wada, Mancherial Bazar, Mancherial, Telangana, India – 504208
-                                    <br />
-                                    <strong>Response process and timelines:</strong>{' '}<mark className="lg-todo">[legal review]</mark>
-                                </p>
+                                <p>Card and UPI payments are handled by <mark className="lg-todo">[PAYMENT GATEWAY - to be confirmed when live]</mark>. We never see or store your card number, CVV or UPI PIN. No system is completely secure. If a security incident affects your information, we will tell you promptly and explain what we are doing about it, as the law requires.</p>
+                                <p>Found a security issue? Email <a href="mailto:contact@fytsi.com">contact@fytsi.com</a>. We reply within 2 working days. We will not take legal action against anyone who reports an issue in good faith, without accessing member data or disrupting the service.</p>
                             </section>
                         </article>
+                        </div>
                     </div>
                 </section>
             </main>
