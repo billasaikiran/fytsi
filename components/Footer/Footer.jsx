@@ -86,7 +86,6 @@ export default function Footer() {
                             <span className="ft-h">Explore</span>
                             <a href="#why">Features</a>
                             <a href="#pricing">Pricing</a>
-                            <a className="ft-how" href="#fxCta">How It Works</a>
                             <a href="#story">Our Story</a>
                         </nav>
                         <div className="ft-col">

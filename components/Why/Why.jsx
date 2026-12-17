@@ -529,44 +529,6 @@ export default function Why() {
                             <path d="m6 9 6 6 6-6" />
                         </svg>
                     </button>
-                    <div className="fx-cta" id="fxCta">
-                        <span className="fx-invite">You’re invited</span>
-                        <h3>Getting Started with FYTSI <em>Is Simple.</em></h3>
-                        <ol className="fx-steps">
-                            <li>
-                                <i>1</i>
-                                <b>
-                                    <a className="fx-step-go" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Discover FYTSI</a>
-                                </b>
-                                <span>Book a free demo. See the platform. Pick your package.</span>
-                            </li>
-                            <li>
-                                <i>2</i>
-                                <b>Set up your gym</b>
-                                <span>Add your gym profile, plans, staff roles and members.</span>
-                            </li>
-                            <li>
-                                <i>3</i>
-                                <b>Connect your team</b>
-                                <span>Invite reception, trainers and members. Run your gym from one platform.</span>
-                            </li>
-                        </ol>
-                        <div className="fx-steps-btns">
-                            <a className="btn-primary" href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                                LET'S SET UP YOUR GYM{' '}
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M5 12h14M13 6l6 6-6 6" />
-                                </svg>
-                            </a>
-                            {' '}
-                            <button className="fx-steps-link" data-scroll-to="pricing" type="button">
-                                See plans &amp; pricing{' '}
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M12 5v14M6 13l6 6 6-6" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
                 </div>
             </section>
         </>
@@ -646,7 +608,6 @@ export function initWhySection() {
     gsap.registerPlugin(ScrollTrigger);
 
     gsap.from('.fx-head > *', { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.fx-head', start: 'top 88%', once: true } });
-    gsap.from('#fxCta', { y: 50, opacity: 0, scale: 0.95, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '#fxCta', start: 'top 94%', once: true } });
     gsap.utils.toArray('#why .why-orb').forEach((orb, i) => {
         gsap.to(orb, { y: (i % 2 ? -1 : 1) * 120, ease: 'none', scrollTrigger: { trigger: '#why', start: 'top bottom', end: 'bottom top', scrub: 1 } });
     });

@@ -598,3 +598,6 @@
     .fx-more { width: 46px; height: 46px; margin-top: 16px; }
     #why .fx-cta { display: none; }
 }
+
+/* No moving dots on the step lines */
+.fx-steps li::before { display: none !important; }
