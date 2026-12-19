@@ -364,7 +364,7 @@
     .ap-visual { flex: none; padding: 0; }
 }
 @media (orientation: portrait) and (max-width: 640px) {
-    .ap-phone { width: 236px; height: clamp(290px, calc(100svh - 375px), 430px); aspect-ratio: auto; padding: 7px; border-radius: 34px; }
+    .ap-phone { width: 236px; height: clamp(380px, calc(100svh - 375px), 430px); aspect-ratio: auto; padding: 7px; border-radius: 34px; }
     .ap-screen { padding: 32px 11px 11px; gap: 8px; border-radius: 28px; }
     .ap-notch { top: 8px; height: 15px; }
     .ap-app-head { font-size: 13px; }
@@ -381,13 +381,18 @@
     .ap-float.f2 { top: 21%; right: 0; }
     .ap-float.f1, .ap-float.f3, .ap-float.f4 { display: none; }
 }
-/* shorter phones: fewer activity rows, so none is cut in half */
-@media (orientation: portrait) and (max-width: 640px) and (max-device-height: 941px) { .ap-feed-item:nth-child(3) { display: none; } }
-@media (orientation: portrait) and (max-width: 640px) and (max-device-height: 891px) { .ap-feed-item:nth-child(2) { display: none; } }
+/* Activity rows fill the free space in the phone picture. A row that does not fit wraps into
+   a second column, which is clipped, so no row is ever cut in half. */
+.ap-feed-phone { display: none; }
+@media (orientation: portrait) and (max-width: 640px) {
+    .ap-phone { container-type: size; }
+    .ap-feed { flex-wrap: wrap; align-content: flex-start; }
+    .ap-feed-item { display: flex; align-items: center; flex: 1 0 auto; width: 100%; max-height: 42px; }
+    @container (max-height: 315px) { .ap-feed { display: none; } }
+}
 @media (orientation: portrait) and (max-width: 640px) and (max-device-height: 846px) {
     .ap { padding: 14px 0; }
     .ap-grid { gap: 12px; }
-    .ap-feed { display: none; }
     .ap-screen { gap: 7px; }
     .ap-spark { height: 20px; }
 }
@@ -455,3 +460,5 @@
 #download .ap-chip svg { stroke: #E0600A; }
 #download .ap-rings span { border-color: rgba(34, 26, 16, .1); }
 #download .ap-phone, #download .ap-float { color: #fff; }
+/* phones: room for the picture's gentle up-and-down movement, so it never touches the store buttons */
+@media (orientation: portrait) and (max-width: 640px) { .ap .ap-grid { gap: 26px; } }

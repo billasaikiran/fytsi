@@ -121,7 +121,7 @@ export function initVideoGallery() {
     // Playlist cards
     list.innerHTML = APP_VIDEOS.map((v, i) => {
         const thumb = v.youtube
-            ? `<img src="https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg" alt="" loading="lazy">`
+            ? `<img src="https://i.ytimg.com/vi/${v.youtube}/hq720.jpg" alt="" loading="lazy">`
             : `<video src="${v.src}#t=1.5" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>`;
         return `<li style="--i:${i}">
             <button class="vg-item" type="button" data-i="${i}" style="--c:${v.color}">
@@ -129,6 +129,7 @@ export function initVideoGallery() {
                 <span class="vg-meta">
                     <span class="vg-item-role">${String(i + 1).padStart(2, '0')} · ${v.role}</span>
                     <span class="vg-item-title">${v.title}</span>
+                    <span class="vg-item-desc">${v.desc}</span>
                 </span>
             </button>
         </li>`;
@@ -200,7 +201,7 @@ export function initVideoGallery() {
             // is added (and plays here on the page) when Play is pressed.
             yt.innerHTML = autoplay
                 ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0&modestbranding=1&playsinline=1&autoplay=1" title="${v.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-                : `<img class="vg-cover" src="https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg" alt="${v.title}" decoding="async">`;
+                : `<img class="vg-cover" src="https://i.ytimg.com/vi/${v.youtube}/maxresdefault.jpg" alt="${v.title}" decoding="async">`;
             root.classList.toggle('has-started', autoplay);
         } else {
             yt.hidden = true;

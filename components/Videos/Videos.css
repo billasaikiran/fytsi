@@ -267,3 +267,67 @@
     .vg-item:hover { transform: none; }
     .vg-item-title { font-size: 15.5px; }
 }
+
+/* ==========================================================================
+   Video section v2 (2026-12-19): charcoal black, YouTube-style layout.
+   Big player on the left, title and description box below it,
+   large thumbnails without card boxes on the right.
+   ========================================================================== */
+.vg { background: #131313; }
+.vg::before { display: none; }
+.vg::after { background: rgba(255, 255, 255, .08); }
+
+/* player: flat, YouTube-shaped play button in Fytsi orange */
+.vg-player { border: 0; border-radius: 14px; box-shadow: none; }
+.vg-play { background: rgba(0, 0, 0, .18); }
+.vg-play-btn { width: 92px; height: 64px; border-radius: 18px; box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .9); }
+.vg-play-btn::after { display: none; }
+.vg-now { background: rgba(0, 0, 0, .7); border: 0; border-radius: 8px; }
+
+/* title, then a grey description box */
+.vg-now-title { font-weight: 700; color: #F1F1F1; }
+.vg-desc { color: #D6D6D6; }
+
+/* playlist: no boxes, the chosen video gets a soft grey background */
+.vg-item { border: 0; border-radius: 12px; background: transparent; }
+.vg-item:hover { background: rgba(255, 255, 255, .06); transform: none; }
+.vg-item.is-active { background: rgba(255, 255, 255, .11); }
+.vg-thumb { background: #222; }
+.vg-thumb-play { background: transparent; opacity: 0; transition: opacity .2s; }
+.vg-item:hover .vg-thumb-play, .vg-item.is-active .vg-thumb-play { opacity: 1; background: rgba(0, 0, 0, .3); }
+.vg-item-title { color: #F1F1F1; }
+.vg-item-desc { display: none; }
+
+/* laptops and sideways tablets */
+@media (min-width: 768px) and (orientation: landscape) {
+    .vg { padding-top: 48px; padding-bottom: 56px; }
+    .vg-wrap { max-width: 1560px; padding: 0 clamp(20px, 2.6vw, 44px); }
+    .vg-grid { grid-template-columns: minmax(0, 1fr) clamp(270px, 30vw, 450px); gap: clamp(16px, 1.8vw, 28px); }
+    .vg-info { margin-top: 16px; }
+    .vg-now-title { margin-top: 10px; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.3; }
+    .vg-desc { margin-top: 12px; padding: 14px 16px; border-radius: 12px; background: rgba(255, 255, 255, .08); }
+    .vg-list { gap: 6px; }
+    .vg-item { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; padding: 8px; }
+    .vg-thumb { border-radius: 10px; }
+    .vg-meta { gap: 6px; padding-top: 2px; }
+    .vg-item-title { font-size: clamp(13.5px, 1.15vw, 16.5px); line-height: 1.35; }
+}
+@media (min-width: 1200px) and (orientation: landscape) {
+    .vg-item-desc { display: block; font-size: 13px; line-height: 1.45; color: #AAA; }
+}
+
+/* upright tablets and phones: the player runs edge to edge, like the YouTube app */
+@media (orientation: portrait) and (max-width: 1024px) {
+    .vg-player { margin: 0 -20px; border-radius: 0; }
+    .vg-play-btn { width: 72px; height: 50px; border-radius: 14px; }
+}
+@media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
+    .vg-player { margin: 0 -30px; }
+    .vg-item { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+}
+/* narrower windows: a taller player (the app videos are upright, so they show bigger) */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: landscape) {
+    .vg-player { aspect-ratio: 4 / 3; }
+}
+/* once a video starts, the label would cover YouTube's own title and buttons */
+.vg.has-started .vg-now { opacity: 0; }

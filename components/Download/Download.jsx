@@ -131,6 +131,9 @@ export default function Download() {
                                     <span className="ap-feed-item" style={{ "--c": "#E11D48" }}>Workout plan assigned</span>
                                     {' '}
                                     <span className="ap-feed-item" style={{ "--c": "#F59E0B" }}>Payment recorded</span>
+                                    {/* phones only: on larger screens these are the cards floating around the phone */}
+                                    <span className="ap-feed-item ap-feed-phone" style={{ "--c": "#FF6A00" }}>Collections recorded</span>
+                                    <span className="ap-feed-item ap-feed-phone" style={{ "--c": "#84CC16" }}>12-day training streak</span>
                                 </div>
                                 {/* part of the app picture: animation only, not a link */}
                                 <span className="ap-install" aria-hidden="true">
