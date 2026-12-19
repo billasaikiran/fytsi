@@ -6,7 +6,7 @@
    ========================================================================== */
 import { useEffect } from 'react';
 import { safely } from '@/lib/base';
-import { REDUCED } from '@/lib/base';
+import { FYTSI_APP, REDUCED } from '@/lib/base';
 
 export default function Extras() {
     useEffect(start, []);
@@ -234,12 +234,13 @@ function setupExtras() {
     })();
 }
 
-/* Sticky "Get the app" bar on phones: shows after scrolling, hides near #download */
+/* Sticky "Get the app" bar on phones: shows after scrolling, hides near #download.
+   Only once FYTSI_APP.android (lib/base.js) has the Google Play link. */
 export function initDownloadBar() {
     const bar = document.getElementById('getBar');
     const closeBtn = document.getElementById('getBarClose');
     const dl = document.getElementById('download');
-    if (!bar) return;
+    if (!bar || !FYTSI_APP.android) return;   // the app is not on Google Play yet: no install bar
     let dismissed = false, nearDownload = false;
     const update = () => {
         const show = !dismissed && !nearDownload && window.scrollY > 600;

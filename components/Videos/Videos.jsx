@@ -82,7 +82,7 @@ export const APP_VIDEOS = [
     },
     {
         role: 'Pricing', color: '#00B8F0',
-        title: '02 Just ₹999/Month',
+        title: '02 Plans from ₹1,499/Month',
         desc: 'Complete gym management at an affordable price.',
         src: '', youtube: 'D-fWXYiNwh4'
     },
