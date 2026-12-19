@@ -8,7 +8,8 @@ import { useEffect } from 'react';
 import { safely } from '@/lib/base';
 import { FINE_POINTER, REDUCED, liveWhenVisible, makeRail, onceVisible, tiltCards, winScroll } from '@/lib/base';
 
-export default function Why() {
+/* bento: all cards at once in a one-screen grid (the Features page); without it, the moving row */
+export default function Why({ bento = false }) {
     useEffect(start, []);
     return (
         <>
@@ -17,7 +18,7 @@ export default function Why() {
                Each card: .fx-card > .fx-tilt > .fx-face (illustration + text)
                Colours come from --c1 / --c2 / --c3 on each card
                ===================================================== */}
-            <section className="why" id="why" aria-labelledby="whyTitle">
+            <section className={bento ? 'why fx-page' : 'why'} id="why" aria-labelledby="whyTitle">
                 <div className="why-orb w1" aria-hidden="true" />
                 <div className="why-orb w2" aria-hidden="true" />
                 <div className="why-orb w3" aria-hidden="true" />
@@ -29,8 +30,8 @@ export default function Why() {
                             Run daily operations. Manage your people. Know your numbers.
                         </p>
                     </div>
-                    <div className="rail fx-rail" id="fxRail" tabIndex="0" aria-label="FYTSI features (scroll sideways)">
-                        <div className="rail-track fx-grid" id="fxGrid">
+                    <div className={bento ? 'fx-bento-box' : 'rail fx-rail'} id="fxRail" tabIndex={bento ? undefined : 0} aria-label={bento ? 'FYTSI features' : 'FYTSI features (scroll sideways)'}>
+                        <div className={bento ? 'fx-bento' : 'rail-track fx-grid'} id="fxGrid">
                             {/* 1 · Revenue */}
                             <article className="fx-card" style={{ "--c1": "#FF7A1A", "--c2": "#FFB067", "--c3": "#E8590C" }}>
                                 <div className="fx-tilt">
@@ -516,6 +517,7 @@ export default function Why() {
                         </div>
                     </div>
                     {/* /.rail */}
+                    {!bento && <>
                     <div className="fx-all-row">
                         <button className="fx-all" id="fxAll" type="button" aria-controls="fxRail" aria-expanded="false">
                             <span>View all features</span>
@@ -529,6 +531,7 @@ export default function Why() {
                             <path d="m6 9 6 6 6-6" />
                         </svg>
                     </button>
+                    </>}
                 </div>
             </section>
         </>
@@ -555,6 +558,7 @@ function setupWhy() {
 export function initWhySection() {
     const grid = document.getElementById('fxGrid');
     if (!grid) return;
+    if (grid.classList.contains('fx-bento')) { startCards(grid); return; }   // Features page: fixed grid, no moving row
 
     // Cards are visible right away and the row moves on its own;
     // visitors can drag it, swipe it, use the scrollbar or the arrow buttons.
@@ -600,6 +604,11 @@ export function initWhySection() {
         showPage();
     }, 2000);
 
+    startCards(grid);
+}
+
+/* card illustrations, tilt and the heading's entrance (used by both layouts) */
+function startCards(grid) {
     const cards = [...grid.querySelectorAll('.fx-card')];
     cards.forEach((c, i) => { c.style.animationDelay = (i % 8) * 0.06 + 's'; });
     liveWhenVisible(cards);                                  // SVG loops only while visible

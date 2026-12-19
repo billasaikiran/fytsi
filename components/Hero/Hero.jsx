@@ -52,7 +52,7 @@ export default function Hero() {
                             BOOK YOUR FREE DEMO
                         </a>
                         {' '}
-                        <button className="hx-btn hx-btn-ghost" data-scroll-to="why" type="button">EXPLORE FYTSI</button>
+                        <button className="hx-btn hx-btn-ghost" data-scroll-to="ecosystem" type="button">EXPLORE FYTSI</button>
                     </div>
                     <p className="hx-trust hx-in" style={{ "--d": "1.35s" }}>No computer. Just your phone. · No equipment to buy. · No upfront investment.</p>
                 </div>

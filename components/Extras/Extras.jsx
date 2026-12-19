@@ -28,7 +28,7 @@ export default function Extras() {
                     <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 29.02l6.8-1.784A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.436a10.6 10.6 0 0 1-5.408-1.48l-.388-.23-4.034 1.058 1.076-3.934-.252-.402a10.58 10.58 0 0 1-1.63-5.648c0-5.868 4.772-10.64 10.636-10.64 5.868 0 10.64 4.772 10.64 10.64 0 5.864-4.772 10.636-10.64 10.636zm5.834-7.968c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.826 1.04-1.012 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.56.16-.186.212-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.132-.292-.212-.612-.372z" />
                 </svg>
             </a>
-            {/* Lead popup: saves details to Google Sheets (see LEAD_SHEET_URL in script.js) */}
+            {/* Lead popup: submitting opens WhatsApp with the details filled in (nothing is stored) */}
             {/* Mobile lead card: slides up from the bottom; tapping opens the demo form (script.js initLeadPopup) */}
             <div className="lc" id="leadCard" hidden role="dialog" aria-label="Free demo">
                 <button className="lc-main" type="button" data-lc-open="">
@@ -81,14 +81,14 @@ export default function Extras() {
                             </label>
                             <p className="ld-err" id="leadErr" aria-live="polite" />
                             <button className="ld-send" type="submit">SCHEDULE MY FREE DEMO</button>
-                            <p className="ld-note">By submitting, you agree that the FYTSI team may contact you about your demo request. Read our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+                            <p className="ld-note">Submitting opens WhatsApp with these details filled in; nothing is stored on this website. By sending it, you agree that the FYTSI team may contact you by phone call, WhatsApp or SMS, only about your demo request. Read our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
                         </form>
                     </div>
                     <div className="ld-done" hidden>
                         <div className="ld-tick" aria-hidden="true">✓</div>
-                        <h3>Thank you!</h3>
-                        <p>Our team will contact you to arrange your free demo.</p>
-                        <a className="ld-wa" id="leadWa" href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">Chat now on WhatsApp</a>
+                        <h3>Almost done!</h3>
+                        <p>WhatsApp has opened with your details. Press <b>Send</b> there to book your free demo.</p>
+                        <a className="ld-wa" id="leadWa" href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>
                         {' '}
                         <button className="ld-close-txt" type="button" data-ld-close="">Close</button>
                     </div>
@@ -208,21 +208,14 @@ function setupExtras() {
                 return;
             }
             err.textContent = '';
-            const btn = form.querySelector('.ld-send');
-            btn.disabled = true; btn.textContent = 'Sending…';
-    
-            const payload = new URLSearchParams({ ...d, phone: '+91 ' + d.phone, source, page: location.href });
-            const send = LEAD_SHEET_URL
-                ? fetch(LEAD_SHEET_URL, { method: 'POST', mode: 'no-cors', body: payload }).catch(() => {})
-                : Promise.resolve(console.warn('FYTSI lead popup: LEAD_SHEET_URL is empty, lead not saved.', d));
-    
-            send.then(() => {
-                store.set('done');
-                document.getElementById('leadWa').href = 'https://wa.me/917794064866?text=' + encodeURIComponent(
-                    `Hi FYTSI! I'd like to book a free demo.\nName: ${d.name}\nGym: ${d.gym}\nArea: ${d.area}\nPhone: +91 ${d.phone}`);
-                wrap.hidden = true; done.hidden = false;
-                btn.disabled = false; btn.textContent = 'Book my free demo';
-            });
+            // Demo requests are handled in WhatsApp: open a chat with every detail written in (nothing is stored by the website).
+            // window.open runs straight inside the submit, so pop-up blockers allow it.
+            const wa = 'https://wa.me/917794064866?text=' + encodeURIComponent(
+                `Hi FYTSI! I'd like to book a free demo.\nName: ${d.name}\nGym: ${d.gym}\nArea: ${d.area}\nPhone: +91 ${d.phone}`);
+            document.getElementById('leadWa').href = wa;
+            window.open(wa, '_blank', 'noopener');
+            store.set('done');
+            wrap.hidden = true; done.hidden = false;
         });
     })();
 
@@ -259,5 +252,3 @@ export function initDownloadBar() {
     }
     if (closeBtn) closeBtn.addEventListener('click', () => { dismissed = true; update(); });
 }
-
-export const LEAD_SHEET_URL = '';

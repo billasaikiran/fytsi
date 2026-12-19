@@ -1493,3 +1493,19 @@
     .lg-form { grid-template-columns: minmax(0, 1fr); padding: 16px; }
     .lg-form-btn { justify-self: stretch; }
 }
+
+/* =====================================================
+   Legal pages: plain black page, white paper card for easy reading,
+   and a "Back" button at the top right (black, white border, white text).
+   ===================================================== */
+html:has(.lg-main-plain), body:has(.lg-main-plain) { background: #000; }
+.lg-main.lg-main-plain { position: relative; isolation: isolate; background: #000; color: #F4EEE8; }
+.lg-main-plain .lg-crumb, .lg-main-plain .lg-crumb a { color: rgba(244, 238, 232, .62); }
+.lg-main-plain .lg-crumb a:hover { color: #FF9A4D; }
+.lg-main-plain .lg-crumb span:last-child { color: #fff; }
+.lg-main-plain .lg-paper { border-color: rgba(255, 255, 255, .08); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
+
+.lg-close { top: 92px; width: auto; height: 42px; padding: 0 22px; font-size: 14.5px; font-weight: 700; color: #fff; background: #000; border: 1.5px solid #fff; box-shadow: none; transition: color .2s, background .2s; }
+.lg-close:hover { transform: none; color: #000; background: #fff; box-shadow: none; }
+@media (max-width: 640px) { .lg-close { top: 82px; height: 36px; padding: 0 16px; font-size: 13.5px; } }
+@media (max-width: 640px) { .lg-main-plain .lg-crumb { padding-right: 84px; } }   /* long page names wrap instead of running under "Back" */

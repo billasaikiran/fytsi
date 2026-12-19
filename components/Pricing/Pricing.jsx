@@ -4,7 +4,7 @@
    Markup (JSX) is at the top; the section's script is below it.
    Styles: ./Pricing.css (loaded for every page from the root layouts, in section order).
    ========================================================================== */
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import { safely } from '@/lib/base';
 import { countUp, onceVisible } from '@/lib/base';
 
@@ -16,7 +16,7 @@ export default function Pricing() {
                6b. PRICING  (prefix pr-)
                Plans and features come from PLANS and FEATURES at the bottom of this file
                (source: FYTSI-Pricing.html). If prices change, also update the FAQ below,
-               the FAQ schema in app/(home)/layout.jsx and the other price mentions.
+               the FAQ schema in app/(pages)/pricing/page.jsx, the price in app/(home)/layout.jsx and the other price mentions.
                ===================================================== */}
             <section className="pr" id="pricing" aria-labelledby="prTitle">
                 <div className="pr-glow g1" aria-hidden="true" />
@@ -60,20 +60,26 @@ export default function Pricing() {
                         ))}
                         {/* Full feature comparison (opened by the "Compare all features" button) */}
                         <div className="pr-compare" id="prCompare">
-                            <h3>Compare what’s included in every plan</h3>
+                            <div className="pr-compare-head">
+                                <h3>Compare all features</h3>
+                                <span>{COMPARE.length} features</span>
+                            </div>
                             <div className="pr-table-wrap">
                                 <table className="pr-table">
                                     <thead>
-                                        <tr><th scope="col">Feature</th>{PLANS.map(p => <th scope="col" key={p.id}>{p.name}</th>)}</tr>
+                                        <tr><th scope="col">Feature</th>{PLANS.map(p => <th scope="col" key={p.id} className={p.featured ? 'is-featured' : undefined}>{p.name}</th>)}</tr>
                                     </thead>
                                     <tbody>
                                         {COMPARE.map(f => (
-                                            <tr key={f.name}>
+                                            <Fragment key={f.name}>
+                                            {f.cat && <tr className="pr-cat"><th scope="rowgroup" colSpan={PLANS.length + 1}>{f.cat}</th></tr>}
+                                            <tr>
                                                 <th scope="row">{f.name}</th>
                                                 {PLANS.map(p => (
-                                                    <td key={p.id}>{f[p.id] ? <span className="pr-yes" aria-label="Included">✓</span> : <span className="pr-no" aria-label="Not included">—</span>}</td>
+                                                    <td key={p.id} className={p.featured ? 'is-featured' : undefined}>{f[p.id] ? <span className="pr-yes" aria-label="Included">✓</span> : <span className="pr-no" aria-label="Not included">—</span>}</td>
                                                 ))}
                                             </tr>
+                                            </Fragment>
                                         ))}
                                     </tbody>
                                 </table>
@@ -250,6 +256,26 @@ function setupPricing() {
         small.addEventListener('change', () => set(!faq.hidden));
         set(false);
     })();
+
+    /* "Compare all features" and "Have questions?" sit side by side in one row under the plans;
+       the table or the questions open below that row, one at a time */
+    (function () {
+        const box = document.getElementById('prCompare');
+        const faq = document.getElementById('prFaq');
+        const cmpBtn = document.querySelector('.pr-ask--compare');
+        const faqBtn = document.querySelector('.pr-ask[aria-controls="prFaq"]');
+        if (!box || !faq || !cmpBtn || !faqBtn) return;
+        const row = document.createElement('div');
+        row.className = 'pr-ask-row';
+        box.before(row);
+        row.append(cmpBtn, faqBtn);
+        box.after(faq);                                    // questions open in the same place as the table
+        const other = { prCompare: faqBtn, prFaq: cmpBtn };
+        [cmpBtn, faqBtn].forEach(b => b.addEventListener('click', () => {
+            const o = other[b.getAttribute('aria-controls')];
+            if (b.getAttribute('aria-expanded') === 'true' && o.getAttribute('aria-expanded') === 'true') o.click();
+        }));
+    })();
 }
 
 export function initPricing() {
@@ -281,27 +307,28 @@ const inr = n => n.toLocaleString('en-IN');
 export const PLANS = [
     { id: 'basic', name: 'Basic', ribbon: 'Limited-time offer', tagline: 'Essential gym management. For gyms going digital.', month: 1499, monthWas: 1999, year: 14990, yearWas: 19990,
         points: ['Owner access', 'Reception access', 'Basic member access', 'Member profiles', 'Membership management', 'Attendance management'] },
-    { id: 'pro', name: 'Pro', ribbon: 'Recommended', featured: true, tagline: 'Advanced gym management. For growing gyms that need more control.', month: 1999, monthWas: 2999, year: 19990, yearWas: 29990,
+    { id: 'pro', name: 'Pro', ribbon: 'Most popular', featured: true, tagline: 'Advanced gym management. For growing gyms that need more control.', month: 1999, monthWas: 2999, year: 19990, yearWas: 29990,
         points: ['Advanced gym management', 'Trainer management', 'Workout and nutrition management', 'QR attendance', 'Payments and reports', 'Member engagement tools'] },
-    { id: 'premium', name: 'Premium', ribbon: 'Limited-time offer', tagline: 'Advanced tools and business intelligence. For gyms that want AI and deeper insights.', month: 2999, monthWas: 3499, year: 29990, yearWas: 34990,
+    { id: 'premium', name: 'Premium', ribbon: 'Limited-time offer', tagline: 'Advanced tools and business intelligence. For gyms that want AI and deeper insights.', month: 3999, monthWas: 4499, year: 39990, yearWas: 44990,
         points: ['Everything in Pro', 'Premium AI capabilities', 'Advanced business insights', 'Member engagement and promotions', 'Advanced reporting capabilities', 'Premium features as enabled'] },
 ];
 
 /* card: one of the four points on each laptop and tablet plan card (summary replaces the name there);
    every row is in the comparison table, opened by "Compare all features" */
-/* COMPARE: the rows of the "Compare all features" table (owner's V2.0 PDF list) */
+/* COMPARE: the rows of the "Compare all features" table (owner's V2.0 PDF list).
+   cat = starts a new category heading row; rows below it belong to that category until the next cat. */
 export const COMPARE = [
-    { name: 'Owner access', basic: 1, pro: 1, premium: 1 },
+    { cat: 'Access & roles', name: 'Owner access', basic: 1, pro: 1, premium: 1 },
     { name: 'Reception access', basic: 1, pro: 1, premium: 1 },
     { name: 'Basic member access', basic: 1, pro: 1, premium: 1 },
-    { name: 'Member management', basic: 1, pro: 1, premium: 1 },
+    { cat: 'Members & attendance', name: 'Member management', basic: 1, pro: 1, premium: 1 },
     { name: 'Membership management', basic: 1, pro: 1, premium: 1 },
     { name: 'Attendance', basic: 1, pro: 1, premium: 1 },
-    { name: 'Trainer management', basic: 0, pro: 1, premium: 1 },
+    { name: 'QR attendance', basic: 0, pro: 1, premium: 1 },
+    { cat: 'Training & nutrition', name: 'Trainer management', basic: 0, pro: 1, premium: 1 },
     { name: 'Workout management', basic: 0, pro: 1, premium: 1 },
     { name: 'Nutrition management', basic: 0, pro: 1, premium: 1 },
-    { name: 'QR attendance', basic: 0, pro: 1, premium: 1 },
-    { name: 'Advanced reports', basic: 0, pro: 1, premium: 1 },
+    { cat: 'Reports & growth', name: 'Advanced reports', basic: 0, pro: 1, premium: 1 },
     { name: 'AI business insights', basic: 0, pro: 0, premium: 1 },
     { name: 'Marketing campaigns', basic: 0, pro: 0, premium: 1 },
 ];

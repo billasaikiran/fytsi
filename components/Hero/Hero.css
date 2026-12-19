@@ -331,3 +331,20 @@
     .hx-btn { flex: 1 1 0; width: auto; min-height: 58px; padding: 0 18px; font-size: 16px; white-space: nowrap; }
     .hx-trust { font-size: 14.5px; }
 }
+
+/* =====================================================
+   Floating navbar over the photo (2026-12-18)
+   Laptops: the photos now start at the very top of the page, so the
+   floating pill navbar sits on the photo (no dark strip above it).
+   A soft dark fade at the top keeps the navbar easy to read.
+   ===================================================== */
+@media (min-width: 1021px) and (orientation: landscape), (min-width: 1025px) {
+    .hx-photos, .hx-photos + .hx-overlay { top: 0; height: calc(100% - var(--hx-strip)); }
+    .hx-photos + .hx-overlay {
+        background:
+            linear-gradient(180deg, rgba(8, 8, 10, .55) 0%, rgba(8, 8, 10, 0) 18%),
+            linear-gradient(90deg, rgba(8, 8, 10, .78) 0%, rgba(8, 8, 10, .5) 38%, rgba(8, 8, 10, 0) 65%),
+            linear-gradient(0deg, rgba(8, 8, 10, .75) 0%, rgba(8, 8, 10, 0) 30%);
+    }
+    .hx { padding-top: 96px; }
+}

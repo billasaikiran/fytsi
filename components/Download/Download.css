@@ -427,3 +427,31 @@
     .ap-float small { font-size: 10px; }
     .ap-float b { font-size: 13px; }
 }
+
+/* ==========================================================================
+   Light background: warm paper, soft orange from the corners, faint gym-equipment
+   outlines. Only the background changes; text that sat on the dark background turns
+   dark so it stays readable. The phone mock-up stays dark.
+   To go back to the dark section: delete from here to the end of the file.
+   ========================================================================== */
+#download {
+    background:
+        radial-gradient(600px 420px at 0% 0%, rgba(255, 138, 61, .16), transparent 70%),
+        radial-gradient(600px 420px at 100% 100%, rgba(255, 106, 0, .12), transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg stroke='rgb(176,96,40)' stroke-opacity='0.09' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E %3Cg transform='translate(36 52) rotate(-18)'%3E%3Cpath d='M14 20h52'/%3E%3Crect x='0' y='6' width='10' height='28' rx='3'/%3E%3Crect x='-8' y='11' width='8' height='18' rx='2'/%3E%3Crect x='70' y='6' width='10' height='28' rx='3'/%3E%3Crect x='80' y='11' width='8' height='18' rx='2'/%3E%3C/g%3E %3Cg transform='translate(250 70)'%3E%3Ccircle r='30'/%3E%3Ccircle r='19'/%3E%3Ccircle r='5'/%3E%3C/g%3E %3Cg transform='translate(84 226) rotate(8)'%3E%3Cpath d='M-14 -20a14 13 0 0 1 28 0'/%3E%3Cpath d='M-17 -14h34'/%3E%3Cpath d='M-22 -8c-12 18 -6 40 22 40s34-22 22-40z'/%3E%3C/g%3E %3Cg transform='translate(232 262) rotate(-28)'%3E%3Cpath d='M-70 0h140'/%3E%3Crect x='-62' y='-18' width='9' height='36' rx='2'/%3E%3Crect x='-52' y='-13' width='7' height='26' rx='2'/%3E%3Crect x='53' y='-18' width='9' height='36' rx='2'/%3E%3Crect x='45' y='-13' width='7' height='26' rx='2'/%3E%3C/g%3E %3Cg transform='translate(170 160)'%3E%3Cpath d='M-6 0h12M0 -6v12'/%3E%3C/g%3E %3Cg transform='translate(320 190)'%3E%3Cpath d='M-5 0h10M0 -5v10'/%3E%3C/g%3E %3C/g%3E%3C/svg%3E") 0 0 / 360px 360px,
+        #F7F3EE;
+    color: var(--ink, #221A10);
+}
+#download .ap-bg i { opacity: .5; }
+#download .ap-label { color: #C2500A; background: rgba(255, 106, 0, .08); }
+#download .ap-sub { color: var(--ink-soft, #6E6355); }
+#download .ap-points li { color: var(--ink, #221A10); }
+#download .ap-points li::before { color: #C2500A; }
+#download .ap-store:not(.play) { color: #fff; background: #1B1612; border-color: #1B1612; }
+#download .ap-store.play { box-shadow: 0 18px 36px -18px rgba(34, 26, 16, .45); border-color: rgba(34, 26, 16, .1); }
+#download .ap-qr { border: 1px solid rgba(34, 26, 16, .1); background: #fff; }
+#download .ap-contact { border-top-color: rgba(34, 26, 16, .1); }
+#download .ap-chip { color: var(--ink, #221A10); background: #fff; border-color: rgba(34, 26, 16, .1); }
+#download .ap-chip svg { stroke: #E0600A; }
+#download .ap-rings span { border-color: rgba(34, 26, 16, .1); }
+#download .ap-phone, #download .ap-float { color: #fff; }

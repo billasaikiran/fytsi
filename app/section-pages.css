@@ -1,0 +1,7 @@
+/* Features and Pricing pages: the section is first on the page, so leave room for the fixed header.
+   #top is in the selector so this beats the sections' own #why / #pricing padding rules. */
+#top.page-main > section:first-child { padding-top: 140px; }
+@media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
+    #top.page-main > section:first-child { padding-top: 110px; }
+}
+

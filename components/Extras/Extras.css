@@ -89,7 +89,7 @@
     body.has-bar .go-top { bottom: 162px; }
 }
 
-/* ===== Lead popup (Google Sheets) ===== */
+/* ===== Lead popup (opens WhatsApp) ===== */
 .ld { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; }
 
 .ld[hidden] { display: none; }

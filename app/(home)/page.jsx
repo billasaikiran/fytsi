@@ -7,10 +7,8 @@ import Ecosystem from '@/components/Ecosystem/Ecosystem';
 import Roles from '@/components/Roles/Roles';
 import RoleDetails from '@/components/RoleDetails/RoleDetails';
 import Videos from '@/components/Videos/Videos';
-import Why from '@/components/Why/Why';
 import Transformation from '@/components/Transformation/Transformation';
 import Shop from '@/components/Shop/Shop';
-import Pricing from '@/components/Pricing/Pricing';
 import Download from '@/components/Download/Download';
 import FounderStory, { StoryPopup } from '@/components/FounderStory/FounderStory';
 import Footer from '@/components/Footer/Footer';
@@ -29,10 +27,8 @@ export default function Home() {
                 <Roles />
                 <RoleDetails />
                 <Videos />
-                <Why />
                 <Transformation />
                 <Shop />
-                <Pricing />
                 <Download />
                 <FounderStory />
             </main>

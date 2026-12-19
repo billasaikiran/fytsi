@@ -319,6 +319,16 @@ export function initRolesAndPlatform() {
     }
 
     window.fytsiOpenRole = key => open(key);
+    /* #role-owner, #role-trainer, #role-reception, #role-member (Platform menu links, also from other pages)
+       open that role's details page straight away; the address then goes back to #roles so the same link works again */
+    const openFromHash = () => {
+        const m = location.hash.match(/^#role-(owner|trainer|reception|member)$/);
+        if (!m) return;
+        history.replaceState(null, '', location.pathname + location.search + '#roles');
+        open(m[1]);
+    };
+    setTimeout(openFromHash, 0);   // after the rest of this setup has run (coming from another page)
+    window.addEventListener('hashchange', openFromHash);
     window.fytsiPlatformSwitch = key => {
         if (!root.classList.contains('is-open') || key === current || !ROLES[key]) return;
         current = key; render(key); reveal(cardOf(key));

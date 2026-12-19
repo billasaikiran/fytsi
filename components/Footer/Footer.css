@@ -254,3 +254,84 @@ footer .brand-lock { width: 170px; }
     .ft-col a { font-size: 15px; }
     body.has-bar .ft { padding-bottom: 78px; }
 }
+
+/* ==========================================================================
+   Call-to-action band v2: dark card that matches the site (was a bright orange block).
+   Big outlined "FIT YOURSELF" behind, logo in a glowing ring, orange text and buttons.
+   ========================================================================== */
+.ft-cta { justify-content: flex-start; gap: 22px; padding: 30px 34px; border-radius: 24px; background: linear-gradient(120deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); animation: none; border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 40px 80px -50px #000; }
+.ft-cta::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #FF6A00, #E11D48, transparent); }
+.ft-cta::after { content: 'FIT YOURSELF'; right: -10px; top: 50%; width: auto; height: auto; border: 0; border-radius: 0; transform: translateY(-50%); font-family: var(--ff-head); font-weight: 900; font-size: 120px; line-height: 1; letter-spacing: -.02em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 138, 61, .1); }
+.ft-cta-mark { position: relative; flex: none; width: 64px; height: 64px; padding: 3px; border-radius: 50%; background: conic-gradient(#FF6A00, #FFB020, #E11D48, #FF6A00); box-shadow: 0 0 30px rgba(255, 106, 0, .45); }
+.ft-cta-mark svg { width: 100%; height: 100%; border-radius: 50%; background: #120E0C; }
+.ft-cta-txt { position: relative; z-index: 1; flex: 1; min-width: 220px; }
+.ft-cta-kicker { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #FF9A4D; }
+.ft-cta h2 em { font-style: normal; background: var(--grad-fire); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.ft-cta p { color: rgba(255, 255, 255, .6); }
+.ft-btn { color: #fff; background: var(--grad-fire); box-shadow: 0 14px 30px -14px rgba(255, 106, 0, .9); }
+.ft-btn.ghost { color: #fff; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .25); box-shadow: none; }
+.ft-btn.ghost:hover { border-color: #FF6A00; }
+@media (max-width: 640px) {
+    .ft-cta { padding: 22px 18px; gap: 14px; }
+    .ft-cta::after { font-size: 64px; top: 24px; transform: none; }
+    .ft-cta-mark { width: 48px; height: 48px; }
+    .ft-cta-btns { width: 100%; }
+    .ft-cta-btns .ft-btn { flex: 1; text-align: center; }
+}
+
+/* FYTSI logo now lives only in the call-to-action box (the one under it was removed),
+   so the box is shown on every screen size. */
+#contact .ft-cta { display: flex; }
+.ft-cta-logo { position: relative; z-index: 1; flex: none; padding-right: 24px; margin-right: 2px; border-right: 1px solid rgba(255, 255, 255, .12); }
+.ft-cta-logo .brand-mark { width: 56px; height: 56px; }
+footer .ft-cta-logo .brand-lock { width: 150px; }
+@media (max-width: 1024px) {
+    #contact .ft-cta { flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+    .ft-cta-logo { padding: 0 0 14px; margin: 0; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+    .ft-cta-txt { min-width: 0; }
+    .ft { padding-top: 34px; }
+}
+@media (max-width: 640px) {
+    .ft-cta-logo .brand-mark { width: 44px; height: 44px; }
+    footer .ft-cta-logo .brand-lock { width: 124px; }
+    .ft-cta h2 { font-size: 20px; }
+}
+@media (max-width: 640px) { #contact .ft-cta { margin-bottom: 26px; } }
+
+/* Brand column, tidied: one sentence about FYTSI, the company line, then the icons (mail, Instagram, YouTube) */
+.ft-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.ft-brand p.ft-about { margin: 0; max-width: 320px; font-size: 14px; line-height: 1.65; color: rgba(255, 255, 255, .68); }
+.ft-brand p.ft-about strong { color: #fff; font-weight: 800; letter-spacing: .02em; }
+.ft-brand .ft-company { margin: 0; }
+.ft-brand .ft-social { margin: 2px 0 0; }
+@media (max-width: 1024px) {
+    #contact .ft-brand { flex-direction: column; align-items: flex-start; text-align: left; gap: 14px; }
+    #contact .ft-brand p.ft-about { flex: none; max-width: 520px; text-align: left; }
+}
+#contact .ft-brand .ft-social { flex: none; justify-content: flex-start; align-items: center; margin: 2px 0 0; }
+@media (max-width: 640px) { #contact .ft-brand { gap: 12px; } }
+
+/* ===== Tighter footer: less empty space between blocks and links ===== */
+#contact.ft { padding-top: 36px !important; padding-bottom: 18px !important; }
+#contact .ft-cta { margin-bottom: 30px; }
+#contact .ft-top { gap: 24px 32px; padding-bottom: 20px; }
+#contact .ft-brand { gap: 12px; }
+#contact .ft-h { margin-bottom: 10px; }
+#contact .ft-col { gap: 6px; }
+#contact .ft-col a { padding: 2px 0; line-height: 1.45; }
+#contact .ft-bottom { margin-top: 0; padding-top: 14px; }
+@media (max-width: 640px) {
+    #contact.ft { padding-top: 26px !important; padding-bottom: 14px !important; }
+    #contact .ft-cta { margin-bottom: 22px; }
+    #contact .ft-top { gap: 18px 16px; padding-bottom: 16px; }
+    #contact .ft-brand { gap: 10px; }
+    #contact .ft-h { margin-bottom: 6px; }
+    #contact .ft-col { gap: 2px; }
+    #contact .ft-col a { padding: 3px 0; font-size: 14px; }
+    #contact .ft-bottom { padding-top: 12px; gap: 4px; }
+}
+#contact .ft-top { padding-top: 0; }
+#contact .ft-col { gap: 4px; }
+#contact .ft-col a { padding: 1px 0; }
+@media (max-width: 640px) { #contact .ft-col { gap: 0; } #contact .ft-col a { padding: 2px 0; line-height: 1.35; } }
+.ft-brand .ft-company .ft-cin { display: block; margin-top: 2px; font-size: 11.5px; letter-spacing: .02em; color: rgba(255, 255, 255, .5); }

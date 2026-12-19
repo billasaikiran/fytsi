@@ -31,7 +31,7 @@ const plansWith = name => {
     return has.length === PLANS.length ? 'Included in every plan.' : `Available in ${and(has.map(p => p.name))}.`;
 };
 
-const PRICING = { text: 'See the plans', href: '#pricing' };
+const PRICING = { text: 'See the plans', href: '/pricing' };
 const SECURITY = { text: 'Read about security', href: '/security' };
 const PRIVACY = { text: 'Read the privacy policy', href: '/privacy-policy' };
 const TERMS = { text: 'Read the terms', href: '/terms' };
@@ -43,7 +43,7 @@ const planAnswer = (p, i) => ({
     id: p.id, topic: 'plans', q: `What does ${p.name} include?`, k: [p.id, `plan ${p.id}`, `price ${p.id}`, `feature ${p.id}`, `price plan ${p.id}`],
     a: [`${p.name} is ${rupees(p.month)}/month or ${rupees(p.year)}/year, per gym.`,
         `It includes: ${p.points.join(', ')}.`],
-    link: { text: 'Compare the plans', href: '#pricing' },
+    link: { text: 'Compare the plans', href: '/pricing' },
 });
 
 const appAnswer = FYTSI_APP.android || FYTSI_APP.ios
@@ -57,7 +57,7 @@ export const ANSWERS = [
         link: PRICING },
     { id: 'plans', topic: 'plans', q: 'What is in each plan?', icon: 'list', color: '#7C3AED', k: ['plan', 'plan feature', 'plan difference', 'difference', 'basic pro', 'pro premium', 'basic premium', 'basic pro premium', 'basic pro difference', 'pro premium difference', 'basic premium difference'],
         a: PLANS.map(p => ({ b: p.name, t: `${p.points.join(', ')}.` })),
-        link: { text: 'Compare the plans', href: '#pricing' } },
+        link: { text: 'Compare the plans', href: '/pricing' } },
     { id: 'setup', topic: 'start', q: 'Is setup included?', icon: 'building', color: '#047857', k: ['setup', 'setup price', 'setup free', 'training', 'setup support'],
         a: ['Yes. Setup and onboarding are included in the plan, and our team guides you through it.'], link: DEMO },
     { id: 'hardware', topic: 'checkin', q: 'Do I need special hardware?', k: ['hardware', 'hardware qr', 'hardware attendance', 'hardware phone', 'qr phone', 'attendance phone'],
@@ -93,13 +93,13 @@ export const ANSWERS = [
     { id: 'start', topic: 'start', q: 'How do I get started?', k: ['start', 'start fytsi', 'start app', 'start plan', 'buy', 'buy plan', 'buy fytsi', 'buy app'],
         a: ['Book a free demo, choose the plan that fits your gym, and our team will guide you through the setup.'], link: DEMO },
     { id: 'what', topic: 'start', q: 'What is FYTSI?', icon: 'building', color: '#C2410C', k: ['fytsi', 'fytsi app', 'about', 'about fytsi', 'about app'],
-        a: ['FYTSI is a connected gym management platform. Owners, trainers, reception teams and members each get their own access to manage memberships, attendance, payments and workouts.'], link: { text: 'See the features', href: '#why' } },
+        a: ['FYTSI is a connected gym management platform. Owners, trainers, reception teams and members each get their own access to manage memberships, attendance, payments and workouts.'], link: { text: 'See the features', href: '/features' } },
     { id: 'features', topic: 'start', q: 'What features do you have?', k: ['feature', 'feature fytsi', 'feature app'],
         a: [{ b: 'Every day', t: 'Member profiles, attendance, fee and dues tracking, reminders and announcements.' },
             { b: 'Coaching', t: 'Trainers, workout plans, diet plans and progress tracking.' },
             { b: 'Business', t: 'Revenue, expenses, reports and leads.' },
             { b: 'AI', t: 'Performance reports, an AI coach and business insights.' }, 'What you get depends on your plan.'],
-        link: { text: 'Compare the plans', href: '#pricing' } },
+        link: { text: 'Compare the plans', href: '/pricing' } },
     { id: 'app', topic: 'start', q: 'Is the app available now?', k: ['app', 'download', 'download app', 'app phone', 'app iphone', 'iphone', 'android', 'app android', 'android iphone', 'app android iphone', 'download android', 'download iphone', 'member download app'], ...appAnswer },
     { id: 'internet', topic: 'checkin', q: 'Does it need internet?', k: ['internet', 'internet app', 'internet qr', 'offline', 'offline app', 'offline qr', 'offline attendance', 'internet attendance'],
         a: ['Yes, QR check-in needs an internet connection. If your gym’s internet is weak, please talk to our team first.'], link: TEAM_LINK },

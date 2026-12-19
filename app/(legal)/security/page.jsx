@@ -1,5 +1,6 @@
 /* security page. Title and SEO tags below are moved into <head> automatically. */
 import LegalScripts from '@/components/LegalScripts';
+import Header from '@/components/Header/Header';
 
 export default function Page() {
     return (
@@ -291,73 +292,9 @@ export default function Page() {
                     </symbol>
                 </defs>
             </svg>
-            {/* Rainbow scroll progress bar (width set by script.js) */}
-            <div className="scroll-progress" id="scrollProgress" />
-            {/* =====================================================
-               HEADER (fixed). Desktop links + mobile hamburger menu
-               ===================================================== */}
-            <header id="mainHeader" className="header">
-                <nav aria-label="Main">
-                    <a className="brand" href="/" aria-label="Fytsi home">
-                        <svg className="brand-mark" aria-hidden="true">
-                            <use href="#fy-logo" />
-                        </svg>
-                        {' '}
-                        <span className="brand-lock">
-                            <svg aria-hidden="true" viewBox="0 0 900 235">
-                                <use href="#fy-word" width="900" height="235" />
-                            </svg>
-                        </span>
-                    </a>
-                    <div className="nav-links" id="navLinks">
-                        <a href="/#roles">Platform</a>
-                        {' '}
-                        <a href="/#why">Features</a>
-                        {' '}
-                        <a href="/#pricing">Pricing</a>
-                        {' '}
-                        <a href="/#story">Our Story</a>
-                        {' '}
-                        <a href="/#contact">Contact</a>
-                    </div>
-                    <div className="nav-right">
-                        <a className="nav-demo" href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">
-                            <svg className="nav-phone" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                            </svg>
-                            {' '}
-                            <span>BOOK A FREE DEMO</span>
-                        </a>
-                        {' '}
-                        <button className="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu" type="button">
-                            <span />
-                            <span />
-                            <span />
-                        </button>
-                    </div>
-                </nav>
-                <div className="mobile-menu" id="mobileMenu">
-                    <a href="/#roles">Platform</a>
-                    {' '}
-                    <a href="/#why">Features</a>
-                    {' '}
-                    <a href="/#pricing">Pricing</a>
-                    {' '}
-                    <a href="/#story">Our Story</a>
-                    {' '}
-                    <a href="/#contact">Contact</a>
-                    {' '}
-                    <a href="https://wa.me/917794064866?text=Hi%20Fytsi!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer" className="mobile-highlight">
-                        BOOK A FREE DEMO →
-                    </a>
-                </div>
-            </header>
+            <Header page="legal" />
             <main id="top" className="lg-main lg-main-plain">
-                <a className="lg-close" href="/" data-lg-close="" aria-label="Close this page and go back" title="Close">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M6 6l12 12M18 6 6 18" />
-                    </svg>
-                </a>
+                <a className="lg-close" href="/" data-lg-close="" aria-label="Back to the previous page">Back</a>
                 <section className="lg lg-plain">
                     <div className="wrap lg-plain-wrap">
                         <nav className="lg-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Security</span></nav>
@@ -394,7 +331,7 @@ export default function Page() {
                     <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 29.02l6.8-1.784A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.436a10.6 10.6 0 0 1-5.408-1.48l-.388-.23-4.034 1.058 1.076-3.934-.252-.402a10.58 10.58 0 0 1-1.63-5.648c0-5.868 4.772-10.64 10.636-10.64 5.868 0 10.64 4.772 10.64 10.64 0 5.864-4.772 10.636-10.64 10.636zm5.834-7.968c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.826 1.04-1.012 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.56.16-.186.212-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.132-.292-.212-.612-.372z" />
                 </svg>
             </a>
-            {/* Lead popup: saves details to Google Sheets (see LEAD_SHEET_URL in script.js) */}
+            {/* Lead popup: submitting opens WhatsApp with the details filled in (nothing is stored) */}
             <div className="ld" id="leadPop" hidden>
                 <div className="ld-back" data-ld-close="" />
                 <div className="ld-box" role="dialog" aria-modal="true" aria-labelledby="ldTitle">
@@ -428,14 +365,14 @@ export default function Page() {
                             </label>
                             <p className="ld-err" id="leadErr" aria-live="polite" />
                             <button className="ld-send" type="submit">SCHEDULE MY FREE DEMO</button>
-                            <p className="ld-note">By submitting, you agree that the FYTSI team may contact you about your demo request. Read our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+                            <p className="ld-note">Submitting opens WhatsApp with these details filled in; nothing is stored on this website. By sending it, you agree that the FYTSI team may contact you by phone call, WhatsApp or SMS, only about your demo request. Read our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
                         </form>
                     </div>
                     <div className="ld-done" hidden>
                         <div className="ld-tick" aria-hidden="true">✓</div>
-                        <h3>Thank you!</h3>
-                        <p>Our team will contact you to arrange your free demo.</p>
-                        <a className="ld-wa" id="leadWa" href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">Chat now on WhatsApp</a>
+                        <h3>Almost done!</h3>
+                        <p>WhatsApp has opened with your details. Press <b>Send</b> there to book your free demo.</p>
+                        <a className="ld-wa" id="leadWa" href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>
                         {' '}
                         <button className="ld-close-txt" type="button" data-ld-close="">Close</button>
                     </div>

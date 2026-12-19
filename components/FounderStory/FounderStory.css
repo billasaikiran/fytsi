@@ -21,38 +21,13 @@
 
 .fs::after { content: ''; position: absolute; z-index: -1; width: 760px; height: 760px; right: -220px; top: -260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 106, 0, .16), transparent); }
 
-.fs-wrap { max-width: 1240px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
-
 @media (max-width: 960px), (orientation: portrait) and (max-width: 1024px) {
     .fs { padding: 90px 0 70px; }
-    .fs-wrap { grid-template-columns: 1fr; gap: 44px; }
 }
-
-.fs-label { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #C2410C; background: #FFF1E6; border: 1px solid #FED7AA; }
-
-.fs-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--fire); animation: hxPulse 2s infinite; }
 
 .fs-title { margin: 20px 0 18px; font-family: var(--ff-head); font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1.06; letter-spacing: -.035em; color: #141114; }
 
 .fs-title em { font-style: normal; background: var(--grad-fire); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-
-.fs-lead { max-width: 540px; font-size: 17px; line-height: 1.75; color: #57525A; }
-
-.fs-points { list-style: none; display: grid; gap: 10px; margin: 26px 0 30px; }
-
-.fs-points li { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px; border-radius: 16px; background: #fff; border: 1px solid rgba(20, 17, 20, .07); box-shadow: 0 14px 30px -24px rgba(20, 17, 20, .35); transition: transform .35s var(--ease-out-expo), border-color .35s, box-shadow .35s; }
-
-.fs-points li:hover { transform: translateX(6px); border-color: color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 18px 36px -22px rgba(20, 17, 20, .4); }
-
-.fs-points .fs-ico { flex: 0 0 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: var(--c); box-shadow: 0 8px 18px -8px var(--c); }
-
-.fs-points svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-.fs-points b { display: block; font-size: 15px; font-weight: 700; color: #141114; }
-
-.fs-points p { font-size: 13.5px; line-height: 1.45; color: #6B6570; }
-
-.fs-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .fs-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border: 0; border-radius: 999px; font: inherit; font-weight: 800; font-size: 14.5px; color: #fff; background: var(--grad-fire); box-shadow: 0 16px 32px -14px rgba(255, 106, 0, .9); cursor: pointer; transition: transform .3s var(--ease-spring); }
 
@@ -65,25 +40,6 @@
 .fs-btn:hover span { transform: translateX(4px); }
 
 /* photo + founder quote */
-.fs-visual { position: relative; margin: 0; height: min(600px, calc(100svh - 200px)); min-height: 480px; border-radius: 28px; overflow: hidden; background: #1a1618; box-shadow: 0 50px 90px -40px rgba(20, 17, 20, .55); }
-
-@media (max-width: 960px), (orientation: portrait) and (max-width: 1024px) {
-    .fs-visual { height: 520px; min-height: 0; }
-}
-
-.fs-visual img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 1.8s var(--ease-out-expo); }
-
-.fs-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 10, 12, .05) 30%, rgba(12, 10, 12, .9) 100%); }
-
-.fs-badge { position: absolute; left: 22px; top: 22px; z-index: 1; padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(12, 10, 12, .5); border: 1px solid rgba(255, 255, 255, .25); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-
-.fs-quote { position: absolute; left: 22px; right: 22px; bottom: 22px; z-index: 1; padding: 24px; border-radius: 20px; color: #fff; background: rgba(18, 15, 20, .62); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-
-.fs-quote > svg { width: 30px; height: 30px; fill: var(--fire); margin-bottom: 8px; }
-
-.fs-quote p { font-family: var(--ff-head); font-weight: 600; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.45; letter-spacing: -.01em; }
-
-.fs-quote p em { font-style: normal; color: #FFB37A; }
 
 .fs-sign { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .14); }
 
@@ -96,31 +52,6 @@
 .fs-sign small { font-size: 12.5px; color: rgba(255, 255, 255, .6); }
 
 /* entrance animation */
-.fs-copy > *, .fs-points li, .fs-quote, .fs-badge { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease-out-expo), transform .9s var(--ease-out-expo); }
-
-.fs-visual { clip-path: inset(12% 12% 12% 12% round 28px); transition: clip-path 1.3s var(--ease-out-expo); }
-
-.fs.is-in .fs-copy > *, .fs.is-in .fs-points li, .fs.is-in .fs-quote, .fs.is-in .fs-badge { opacity: 1; transform: none; }
-
-.fs.is-in .fs-visual { clip-path: inset(0 0 0 0 round 28px); }
-
-.fs.is-in .fs-visual img { transform: scale(1); }
-
-.fs.is-in .fs-copy > :nth-child(2) { transition-delay: .08s; }
-
-.fs.is-in .fs-copy > :nth-child(3) { transition-delay: .16s; }
-
-.fs.is-in .fs-points li:nth-child(1) { transition-delay: .3s; }
-
-.fs.is-in .fs-points li:nth-child(2) { transition-delay: .4s; }
-
-.fs.is-in .fs-points li:nth-child(3) { transition-delay: .5s; }
-
-.fs.is-in .fs-actions { transition-delay: .6s; }
-
-.fs.is-in .fs-badge { transition-delay: .7s; }
-
-.fs.is-in .fs-quote { transition-delay: .85s; }
 
 /* ---------- story popup ---------- */
 .story-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; }
@@ -170,9 +101,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .fs-copy > *, .fs-points li, .fs-quote, .fs-badge { opacity: 1; transform: none; transition: none; }
-    .fs-visual { clip-path: none; transition: none; }
-    .fs-visual img { transform: none; }
     .story-modal-backdrop, .story-modal-box { animation: none; }
 }
 
@@ -183,209 +111,82 @@
 }
 
 /* ---------- Founder story: extra motion ---------- */
-.fs-badge { display: inline-flex; align-items: center; gap: 8px; }
-
-.fs-badge svg { width: 15px; height: 15px; fill: none; stroke: #FFB37A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: spinSlow 12s linear infinite; }
 
 .fs-title em .rv > span { background-size: 200% 100%; animation: fsShine 6s ease-in-out infinite; }
 
-.fs.is-in .fs-visual img { animation: fsZoom 18s ease-in-out 1.8s infinite alternate; }
-
-.fs.is-in .fs-quote { animation: fsFloat 6s ease-in-out 2s infinite; }
-
-.fs.is-in .fs-points .fs-ico { animation: fsPop .7s var(--ease-spring) backwards; }
-
-.fs.is-in .fs-points li:nth-child(1) .fs-ico { animation-delay: .45s; }
-
-.fs.is-in .fs-points li:nth-child(2) .fs-ico { animation-delay: .55s; }
-
-.fs.is-in .fs-points li:nth-child(3) .fs-ico { animation-delay: .65s; }
-
 @media (prefers-reduced-motion: reduce) {
-    .fs-badge svg, .fs-title em .rv > span, .fs.is-in .fs-visual img, .fs.is-in .fs-quote, .fs.is-in .fs-points .fs-ico { animation: none !important; }
+    .fs-title em .rv > span { animation: none !important; }
 }
 
 .fs { padding-top: 52px; padding-bottom: 52px; }
 
 .fs-title { margin: 12px 0 10px; }
 
-@media (max-width: 960px), (orientation: portrait) and (max-width: 1024px) {
-    .fs-wrap { gap: 28px; }
-}
-
 @media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .fs { padding-top: 34px; padding-bottom: 34px; }
     .fs-title { margin: 10px 0 8px; }
-    .fs-wrap { gap: 22px; }
 }
 
 .fs { padding-top: 40px; padding-bottom: 40px; }
 
-.fs-points { margin: 18px 0 20px; }
-
-.fs-lead { line-height: 1.65; }
-
 @media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
     .fs { padding-top: 28px; padding-bottom: 28px; }
-    .fs-points { margin: 14px 0 16px; }
 }
 
 /* ---------- Story buttons: equal height & width; side by side (tablet/laptop), stacked (phone) ---------- */
-.fs-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 480px; }
 
 .fs-btn { justify-content: center; text-align: center; min-height: 54px; border: 1px solid transparent; white-space: nowrap; }
 
 @media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
-    .fs-actions { grid-template-columns: 1fr; max-width: none; gap: 10px; }
     .fs-btn { width: 100%; }
 }
 
 /* Story section on phones: short intro, point titles only, tighter list */
-.fs-lead .d-short { display: none; }
-
-@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
-    .fs-lead .d-full { display: none; }
-    .fs-lead .d-short { display: inline; }
-    .fs-lead { font-size: 15px; line-height: 1.55; }
-    .fs-points { gap: 8px; margin: 14px 0 16px; }
-    .fs-points li p { display: none; }
-    .fs-points li { align-items: center; padding-top: 10px; padding-bottom: 10px; }
-}
 
 /* Story photo on phones: shorter, with a compact quote card */
-@media (max-width: 600px), (orientation: portrait) and (max-width: 1024px) {
-    .fs-visual { height: 400px; border-radius: 22px; }
-    .fs-quote { left: 12px; right: 12px; bottom: 12px; padding: 16px; border-radius: 16px; }
-}
 
 /* logo mark has no box of its own: on orange surfaces give it a dark round backing so it stays visible */
 .fs-avatar svg { background: #160D0B; padding: 3px; }
-
 
 /* ---------- One screen on phones and upright tablets ----------
    The section is as tall as the visible screen under the 71px header. The text is
    compact and the photo stretches to fill whatever height is left. */
 @media (orientation: portrait) and (max-width: 1024px) {
     .fs { display: flex; flex-direction: column; min-height: calc(100svh - 71px); padding: 18px 0; }
-    .fs-wrap { flex: 1 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: 100%; }
-    .fs-copy { flex: none; }
-    .fs-label { padding: 6px 12px; font-size: 10.5px; }
     .fs-title { margin: 8px 0 6px; font-size: clamp(23px, 6.6vw, 28px); line-height: 1.1; }
-    .fs-lead { max-width: none; font-size: 13.5px; line-height: 1.45; }
 
     /* the three beliefs: slim rows of one card */
-    .fs-points { gap: 0; margin: 10px 0 12px; border: 1px solid rgba(20, 17, 20, .08); border-radius: 16px; background: #fff; overflow: hidden; }
-    .fs-points li { gap: 10px; padding: 6px 12px 6px 8px; border: 0; border-radius: 0; background: none; box-shadow: none; }
-    .fs-points li + li { border-top: 1px solid rgba(20, 17, 20, .08); }
-    .fs-points .fs-ico { flex-basis: 26px; height: 26px; border-radius: 8px; box-shadow: none; }
-    .fs-points svg { width: 14px; height: 14px; }
-    .fs-points b { font-size: 13px; }
 
     /* both buttons on one line */
-    .fs-actions { grid-template-columns: auto auto; gap: 8px; }
-    .fs-actions .fs-btn { min-height: 44px; padding: 8px 10px; font-size: 12.5px; }
-    .fs-actions .fs-btn span { display: none; }
-
-    .fs-visual { flex: 1 0 170px; height: auto; }
-    .fs-visual img { position: absolute; inset: 0; object-position: center 12%; }
-    .fs-badge { display: none; }
-    .fs-quote { left: 10px; right: 10px; bottom: 10px; padding: 10px 14px; border-radius: 14px; }
-    .fs-quote > svg { display: none; }
-    .fs-quote p { font-size: 13px; line-height: 1.4; }
-    .fs-quote .fs-sign { gap: 9px; margin-top: 8px; padding-top: 8px; }
-    .fs-quote .fs-avatar { width: 30px; height: 30px; }
-    .fs-quote .fs-sign b { font-size: 12.5px; }
-    .fs-quote .fs-sign small { display: block; font-size: 11px; }
 }
 /* phones: the photo on top, the quote in its own solid card below it (not over the people).
    The right padding keeps the text clear of the floating arrow / WhatsApp buttons */
 @media (orientation: portrait) and (max-width: 640px) {
     .fs { min-height: 0; }
-    .fs-visual { flex: none; display: flex; flex-direction: column; background: #17120F; }
-    .fs-visual::after { display: none; }
-    .fs-visual img { position: static; flex: none; height: 150px; }
-    .fs-quote { position: relative; inset: auto; flex: none; padding: 16px 66px 16px 18px; border: 0; border-top: 3px solid var(--fire); border-radius: 0; background: #17120F; -webkit-backdrop-filter: none; backdrop-filter: none; }
-    .fs.is-in .fs-quote { animation: none; }
-    .fs-quote p { font-size: 16.5px; line-height: 1.4; color: #fff; }
-    .fs-quote .fs-sign { margin-top: 12px; padding-top: 12px; }
-    .fs-quote .fs-avatar { flex: none; width: 36px; height: 36px; }
-    .fs-quote .fs-sign b { font-size: 14px; }
-    .fs-quote .fs-sign small { font-size: 12.5px; color: rgba(255, 255, 255, .78); }
-}
-@media (orientation: portrait) and (max-width: 640px) and (max-device-height: 914px) {
-    .fs-quote { padding-top: 11px; padding-bottom: 12px; }
-    .fs-quote p { font-size: 14.5px; line-height: 1.35; }
 }
 /* shorter phones: first the signature goes, then the quote, so the people stay visible */
-@media (orientation: portrait) and (max-width: 640px) and (max-device-height: 981px) {
-    .fs-quote .fs-sign { display: none; }
-}
-@media (orientation: portrait) and (max-width: 640px) and (max-device-height: 866px) {
-    .fs-quote { display: none; }
-}
 /* small phones: keep every belief on one line */
-@media (orientation: portrait) and (max-width: 380px) {
-    .fs-points b { font-size: 12px; }
-}
 /* upright tablets have room for larger text */
 @media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
     .fs { padding: 28px 0; }
-    .fs-wrap { gap: 22px; }
     .fs-title { margin: 14px 0 10px; font-size: 42px; }
-    .fs-lead { font-size: 17px; line-height: 1.55; }
-    .fs-points { margin: 18px 0; }
-    .fs-points li { gap: 14px; padding: 10px 16px 10px 12px; }
-    .fs-points .fs-ico { flex-basis: 34px; height: 34px; }
-    .fs-points svg { width: 17px; height: 17px; }
-    .fs-points b { font-size: 16px; }
-    .fs-actions { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .fs-actions .fs-btn { min-height: 52px; font-size: 15px; }
-    .fs-badge { display: inline-flex; }
-    .fs-quote { left: 18px; right: 18px; bottom: 18px; padding: 18px 22px; }
-    .fs-quote p { font-size: 18px; }
 }
 
 /* ---------- Phones and upright tablets: no photo card; intro and buttons, then the "What we believe" cards ---------- */
-.fs-sub, .fs-end { display: none; }
 
 @media (max-width: 640px), (orientation: portrait) and (max-width: 1024px) {
     #story { display: block; min-height: 0; padding: 26px 0; }
     #story::before, #story::after { display: none; }
-    #story .fs-visual { display: none; }
-    #story .fs-wrap { display: block; }
-    #story .fs-copy { display: flex; flex-direction: column; align-items: stretch; }
-    #story .fs-label { align-self: flex-start; padding: 6px 12px; font-size: 10px; }
     #story .fs-title { margin: 10px 0; font-size: clamp(26px, 7.6vw, 32px); line-height: 1.12; }
-    #story .fs-lead { font-size: 15px; line-height: 1.6; }
-    #story .fs-lead .d-full { display: none; }
-    #story .fs-lead .d-short, #story .fs-end { display: inline; }
-    #story .fs-actions { order: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-top: 18px; }
-    #story .fs-sub { order: 2; display: block; margin-top: 24px; padding-bottom: 10px; font-family: var(--ff-head); font-size: 14px; font-weight: 700; color: #6B6570; }
-    #story .fs-points { order: 3; gap: 8px; margin: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
     #story .fs-btn { width: auto; min-height: 48px; padding: 10px 8px; font-size: 13px; font-weight: 700; }
-    #story .fs-btn span { display: none; }
-    #story .fs-points li { align-items: center; gap: 12px; padding: 10px 12px 10px 10px; border: 1px solid rgba(20, 17, 20, .07); border-radius: 16px; background: #fff; box-shadow: 0 14px 30px -24px rgba(20, 17, 20, .35); }   /* white cards, as on laptops */
-    #story .fs-ico { flex: none; width: 38px; height: 38px; border-radius: 10px; }
-    #story .fs-ico svg { width: 18px; height: 18px; }
-    #story .fs-points b { margin-bottom: 2px; font-size: min(14.5px, 3.5vw); line-height: 1.3; }
-    #story .fs-points li p { display: block; font-size: 13.5px; line-height: 1.5; }
+    #story .fs-btn span { display: none; }   /* white cards, as on laptops */
 }
 
 /* ---------- Upright tablets: the same arrangement with larger text ---------- */
 @media (orientation: portrait) and (min-width: 641px) and (max-width: 1024px) {
     #story { padding: 38px 0 42px; }
-    #story .fs-label { font-size: 11.5px; }
     #story .fs-title { margin: 16px 0 14px; font-size: clamp(42px, 5.8vw, 52px); text-wrap: balance; }
-    #story .fs-lead { font-size: 18px; }
-    #story .fs-actions { max-width: none; gap: 14px; margin-top: 24px; }
     #story .fs-btn { min-height: 58px; font-size: 16.5px; }
-    #story .fs-sub { margin-top: 34px; padding-bottom: 14px; font-size: 18px; }
-    #story .fs-points { gap: 14px; }
-    #story .fs-points li { gap: 18px; padding: 18px 22px 18px 18px; border-radius: 20px; }
-    #story .fs-ico { width: 52px; height: 52px; border-radius: 15px; }
-    #story .fs-ico svg { width: 25px; height: 25px; }
-    #story .fs-points b { margin-bottom: 4px; font-size: 18.5px; }
-    #story .fs-points li p { font-size: 16px; }
 }
 
 /* Story window on upright tablets: taller photo, so no face is cut off */
@@ -398,12 +199,96 @@
 /* Laptop / desktop (landscape, wider than 960px): the whole Our Story section fits one screen below the 71px header */
 @media (min-width: 961px) and (orientation: landscape) {
     .fs { display: flex; align-items: center; min-height: calc(100svh - 71px); padding: 22px 0; }
-    .fs-wrap { width: 100%; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; }
     .fs-title { margin: 10px 0 8px; font-size: clamp(30px, min(3.1vw, 5.4svh), 46px); line-height: 1.05; }
-    .fs-lead { max-width: 600px; font-size: clamp(14px, 2svh, 16px); line-height: 1.55; }
-    .fs-points { gap: 8px; margin: 14px 0 16px; }
-    .fs-points li { padding: 8px 14px 8px 10px; }
-    .fs-points .fs-ico { flex-basis: 34px; height: 34px; }
     .fs-btn { padding: 12px 22px; }
-    .fs-visual { height: min(560px, calc(100svh - 71px - 44px)); min-height: 0; }
 }
+
+/* ==========================================================================
+   Founder card (prefix fx-): light card on the dark section.
+   Left: framed photo with the signature card on it. Right: quote (the highlight),
+   a beliefs strip and the actions.
+   ========================================================================== */
+#story.fx { display: block; min-height: 0; padding: 64px 0; text-align: left; }
+#story .fx-card { position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: center; gap: 56px; padding: 44px 48px 44px 44px; border-radius: 28px; color: #1A1411; background-color: #FBF8F4;
+    background-image: radial-gradient(circle at 100% 0%, rgba(255, 106, 0, .16), transparent 42%), linear-gradient(rgba(176, 96, 40, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(176, 96, 40, .07) 1px, transparent 1px);
+    background-size: auto, 28px 28px, 28px 28px; box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .8); }
+
+/* photo */
+.fx-photo { position: relative; margin: 0 0 26px; }
+.fx-frame { position: absolute; inset: 16px -16px -16px 16px; border-radius: 22px; border: 2px solid #FF6A00; background: repeating-linear-gradient(135deg, rgba(255, 106, 0, .14) 0 2px, transparent 2px 9px); }
+.fx-photo img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 22px; box-shadow: 0 20px 40px -20px rgba(26, 20, 17, .5); }
+.fx-tag { position: absolute; top: 14px; left: 14px; padding: 5px 11px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: rgba(26, 20, 17, .7); backdrop-filter: blur(6px); }
+.fx-sign { position: absolute; left: 14px; right: 14px; bottom: -26px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: #fff; box-shadow: 0 14px 30px -14px rgba(26, 20, 17, .45); }
+.fx-sign .fs-avatar { width: 34px; height: 34px; flex: none; }
+.fx-sign b { display: block; font-size: 13px; color: #1A1411; }
+.fx-sign small { font-size: 11.5px; color: #8A7B6E; }
+
+/* story */
+#story .fx-head { display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border-bottom: 1px dashed rgba(26, 20, 17, .15); }
+.fx-kicker { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #9A8B7E; }
+#story .fx-title { margin: 0; font-family: var(--ff-head); font-size: 16px; font-weight: 600; color: #6B5D52; }
+.fx-quote { position: relative; margin: 26px 0 0; padding: 0 0 0 64px; }
+.fx-mark { position: absolute; left: 0; top: -14px; font-family: Georgia, serif; font-size: 96px; line-height: 1; font-weight: 700; background: var(--grad-fire, linear-gradient(135deg, #FF6A00, #E11D48)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fx-quote p { margin: 0; font-family: var(--ff-head); font-size: clamp(21px, 2vw, 28px); font-weight: 800; line-height: 1.3; letter-spacing: -.015em; color: #1A1411; }
+.fx-quote em { font-style: normal; color: #E85D00; }
+
+/* beliefs strip */
+.fx-beliefs { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 16px; background: rgba(255, 255, 255, .75); border: 1px solid rgba(26, 20, 17, .08); }
+.fx-beliefs li { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+.fx-beliefs li + li { border-left: 1px solid rgba(26, 20, 17, .08); }
+.fx-beliefs svg { flex: none; width: 30px; height: 30px; padding: 6px; border-radius: 9px; fill: none; stroke: #6B5D52; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; background: #F4EEE8; }
+.fx-beliefs b { display: block; font-size: 13px; color: #3A2F28; }
+.fx-beliefs small { font-size: 11.5px; color: #8A7B6E; }
+
+/* actions */
+.fx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 24px; }
+.fx-btn { padding: 12px 20px; border-radius: 999px; border: 0; font: inherit; font-size: 14px; font-weight: 700; color: #fff; background: #1A1411; cursor: pointer; transition: background .3s, transform .3s; }
+.fx-btn:hover { background: #E85D00; transform: translateY(-1px); }
+.fx-link { font-size: 14px; font-weight: 600; color: #6B5D52; text-decoration: underline; text-underline-offset: 3px; }
+.fx-link:hover { color: #1A1411; }
+
+/* tablets */
+@media (max-width: 1100px), (orientation: portrait) and (max-width: 1024px) {
+    #story .fx-card { grid-template-columns: 230px minmax(0, 1fr); gap: 40px; padding: 34px; }
+    .fx-beliefs { grid-template-columns: 1fr; }
+    .fx-beliefs li + li { border-left: 0; border-top: 1px solid rgba(26, 20, 17, .08); }
+    .fx-beliefs li { padding: 10px 14px; }
+}
+/* phones */
+@media (max-width: 640px) {
+    #story.fx { padding: 44px 0; }
+    #story .fx-card { grid-template-columns: 1fr; gap: 30px; padding: 24px 20px 26px; border-radius: 22px; }
+    .fx-photo { width: min(250px, 78%); margin: 0 auto 26px; }
+    .fx-frame { inset: 12px -12px -12px 12px; }
+    .fx-quote { padding-left: 44px; }
+    .fx-mark { font-size: 70px; top: -8px; }
+    .fx-quote p { font-size: 19px; }
+    .fx-btn { flex: 1; text-align: center; }
+}
+#story.fx .fx-main, #story.fx .fx-head { text-align: left; align-items: flex-start; }
+.fx-beliefs small, .fx-sign small { display: block; line-height: 1.4; }
+.fx-beliefs b, .fx-sign b { line-height: 1.3; }
+.fx-btn { white-space: nowrap; }
+@media (max-width: 640px) { .fx-actions { flex-direction: column; align-items: stretch; text-align: center; } }
+
+/* Phones only: just the picture, the quote and a small "Read the full story" button */
+@media (max-width: 640px) {
+    #story.fx { padding: 40px 0; }
+    #story .fx-card { gap: 26px; padding: 20px 18px 22px; }
+    #story .fx-head, #story .fx-beliefs, #story .fx-link { display: none; }
+    #story .fx-quote { margin-top: 4px; }
+    #story .fx-actions { flex-direction: row; justify-content: flex-start; margin-top: 18px; }
+    #story .fx-btn { flex: none; padding: 9px 16px; font-size: 13px; }
+}
+
+/* Dark section behind the card: orange glows from the corners + faint gym-equipment outlines */
+#story.fx {
+    border-top: 0; box-shadow: inset 0 1px 0 rgba(255, 138, 61, .12);
+    background:
+        radial-gradient(60% 90% at 0% 0%, rgba(255, 106, 0, .28), rgba(255, 106, 0, .08) 45%, transparent 70%),
+        radial-gradient(60% 90% at 100% 100%, rgba(255, 80, 20, .24), rgba(255, 80, 20, .07) 45%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg stroke='rgb(255,140,60)' stroke-opacity='0.06' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E %3Cg transform='translate(36 52) rotate(-18)'%3E%3Cpath d='M14 20h52'/%3E%3Crect x='0' y='6' width='10' height='28' rx='3'/%3E%3Crect x='-8' y='11' width='8' height='18' rx='2'/%3E%3Crect x='70' y='6' width='10' height='28' rx='3'/%3E%3Crect x='80' y='11' width='8' height='18' rx='2'/%3E%3C/g%3E %3Cg transform='translate(250 70)'%3E%3Ccircle r='30'/%3E%3Ccircle r='19'/%3E%3Ccircle r='5'/%3E%3C/g%3E %3Cg transform='translate(84 226) rotate(8)'%3E%3Cpath d='M-14 -20a14 13 0 0 1 28 0'/%3E%3Cpath d='M-17 -14h34'/%3E%3Cpath d='M-22 -8c-12 18 -6 40 22 40s34-22 22-40z'/%3E%3C/g%3E %3Cg transform='translate(232 262) rotate(-28)'%3E%3Cpath d='M-70 0h140'/%3E%3Crect x='-62' y='-18' width='9' height='36' rx='2'/%3E%3Crect x='-52' y='-13' width='7' height='26' rx='2'/%3E%3Crect x='53' y='-18' width='9' height='36' rx='2'/%3E%3Crect x='45' y='-13' width='7' height='26' rx='2'/%3E%3C/g%3E %3Cg transform='translate(170 160)'%3E%3Cpath d='M-6 0h12M0 -6v12'/%3E%3C/g%3E %3Cg transform='translate(320 190)'%3E%3Cpath d='M-5 0h10M0 -5v10'/%3E%3C/g%3E %3C/g%3E%3C/svg%3E") 0 0 / 360px 360px,
+        #0B0908;
+}
+#story.fx::before, #story.fx > .wrap::before { display: none; }
+#story.fx::after { pointer-events: none; }

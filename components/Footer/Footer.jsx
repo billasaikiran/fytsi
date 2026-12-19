@@ -8,8 +8,10 @@ import { useEffect } from 'react';
 import { safely } from '@/lib/base';
 import { REDUCED } from '@/lib/base';
 
-export default function Footer() {
+/* page: '' on the home page; set on other pages so the section links go back to the home page */
+export default function Footer({ page = '' }) {
     useEffect(start, []);
+    const home = page ? '/' : '';
     return (
         <>
             {/* =====================================================
@@ -20,8 +22,13 @@ export default function Footer() {
                 <div className="wrap">
                     {/* call to action band */}
                     <div className="ft-cta">
-                        <div>
-                            <h2>FYTSI — Fit Yourself.</h2>
+                        <a className="brand ft-cta-logo" href={page ? '/' : '#top'} aria-label="FYTSI home">
+                            <svg className="brand-mark" aria-hidden="true"><use href="#fy-logo" /></svg>
+                            <span className="brand-lock"><svg aria-hidden="true" viewBox="0 0 900 235"><use href="#fy-word" width="900" height="235" /></svg></span>
+                        </a>
+                        <div className="ft-cta-txt">
+                            <span className="ft-cta-kicker">Ready when you are</span>
+                            <h2>Run your gym <em>the smart way.</em></h2>
                             <p>Free demo · Guided onboarding · No obligation</p>
                         </div>
                         <div className="ft-cta-btns">
@@ -34,25 +41,8 @@ export default function Footer() {
                     </div>
                     <div className="ft-top">
                         <div className="ft-brand">
-                            <a className="brand" href="#top" aria-label="FYTSI home">
-                                <svg className="brand-mark" aria-hidden="true">
-                                    <use href="#fy-logo" />
-                                </svg>
-                                {' '}
-                                <span className="brand-lock">
-                                    <svg aria-hidden="true" viewBox="0 0 900 235">
-                                        <use href="#fy-word" width="900" height="235" />
-                                    </svg>
-                                </span>
-                            </a>
-                            <p>Smart gym management. Owners, trainers, reception and members — connected.</p>
-                            <p className="ft-company">A product of <strong>Ramagiri Essor Private Limited</strong></p>
-                            <a className="ft-mail" href="mailto:contact@fytsi.com">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6" />
-                                </svg>
-                                {' '}contact@fytsi.com
-                            </a>
+                            <p className="ft-about"><strong>FYTSI</strong> is a gym management platform that connects owners, trainers, reception and members in one app.</p>
+                            <p className="ft-company">A product of <strong>Ramagiri Essor Private Limited</strong><span className="ft-cin">CIN U62090TS2026PTC224383</span></p>
                             <div className="ft-social">
                                 <a href="https://www.instagram.com/fytsi_fityourself/" target="_blank" rel="noopener noreferrer" aria-label="FYTSI on Instagram">
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -77,23 +67,23 @@ export default function Footer() {
                         </div>
                         <nav className="ft-col" aria-label="Platform">
                             <span className="ft-h">Platform</span>
-                            <a href="#roles">Owner</a>
-                            <a href="#roles">Trainer</a>
-                            <a href="#roles">Reception</a>
-                            <a href="#roles">Member</a>
+                            <a href={home + '#roles'}>Owner</a>
+                            <a href={home + '#roles'}>Trainer</a>
+                            <a href={home + '#roles'}>Reception</a>
+                            <a href={home + '#roles'}>Member</a>
                         </nav>
                         <nav className="ft-col" aria-label="Explore">
                             <span className="ft-h">Explore</span>
-                            <a href="#why">Features</a>
-                            <a href="#pricing">Pricing</a>
-                            <a href="#story">Our Story</a>
+                            <a href="/features">Features</a>
+                            <a href="/pricing">Pricing</a>
+                            <a href="/how-it-works">How It Works</a>
+                            <a href={home + '#story'}>Our Story</a>
                         </nav>
                         <div className="ft-col">
                             <span className="ft-h">Support</span>
                             <a href="/contact">Contact</a>
                             <a href="https://wa.me/917794064866?text=Hi%20FYTSI!%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20gym." target="_blank" rel="noopener noreferrer">Book a Demo</a>
                             <a href="https://wa.me/917794064866" target="_blank" rel="noopener noreferrer">Help</a>
-                            <a href="tel:+917794064866">+91 77940 64866</a>
                         </div>
                         <nav className="ft-col" aria-label="Legal">
                             <span className="ft-h">Legal</span>
@@ -110,9 +100,9 @@ export default function Footer() {
                         </nav>
                     </div>
                     <div className="ft-bottom">
-                        <span>© <span id="ftYear">2026</span> FYTSI. All rights reserved. A product of Ramagiri Essor Private Limited.</span>
+                        <span>© <span id="ftYear">2026</span> FYTSI. All rights reserved.</span>
                         {' '}
-                        <span>Built for gyms worldwide.</span>
+                        <span>Built for gyms in India.</span>
                     </div>
                 </div>
             </footer>

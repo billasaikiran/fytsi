@@ -156,6 +156,8 @@ export default function ChatBot() {
                         {turns.map(({ text: said, entry: { a, link } }, n) => {
                             // demo links have no data-wa-direct, so Extras.jsx opens the details form; the chat closes behind it
                             const props = link?.form || link?.href.startsWith('#') ? { onClick: close } : link?.href.startsWith('https://wa.me') ? wa : {};
+                            // a section that is not on this page (features, pricing …) opens on the home page
+                            const to = link?.href.startsWith('#') && link.href !== '#' && !document.getElementById(link.href.slice(1)) ? '/' + link.href : link?.href;
                             return (
                                 <div className="cb-turn" key={n} ref={n === turns.length - 1 ? last : null}>
                                     <p className="cb-me">{said}</p>
@@ -165,7 +167,7 @@ export default function ChatBot() {
                                             {a.map(t => (t.b
                                                 ? <p className={t.s ? 'cb-price' : undefined} key={t.b}><b>{t.b}</b> <span>{t.t}{t.s && <small>{t.s}</small>}</span></p>
                                                 : <p key={t}>{t}</p>))}
-                                            {link && <a className="cb-link" href={link.href} {...props}>{link.text}</a>}
+                                            {link && <a className="cb-link" href={to} {...props}>{link.text}</a>}
                                         </div>
                                     </div>
                                 </div>

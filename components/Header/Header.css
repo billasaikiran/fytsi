@@ -209,3 +209,140 @@ nav { padding: 14px 40px; }
     .nav-demo { width: 40px; height: 40px; min-width: 40px; flex: 0 0 40px; padding: 0; justify-content: center; gap: 0; aspect-ratio: 1; border-radius: 50%; }
     .nav-demo svg { width: 17px; height: 17px; flex: none; }
 }
+
+/* ==========================================================================
+   Dropdown cards for Platform and Features (laptops / sideways tablets).
+   Light frosted card under the dark header; each row = coloured icon tile,
+   title (+ badge) and one line of description.
+   ========================================================================== */
+.nav-links { align-items: center; }
+.nav-links > a { padding-top: 4px; }
+.nav-dd { position: relative; display: flex; align-items: center; }
+.nav-dd-btn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; margin: 0 -12px; border: 0; border-radius: 999px; background: none; color: rgba(255, 255, 255, .7); font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; transition: color .25s, background .25s; }
+.nav-dd-chev { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.nav-dd:hover .nav-dd-btn, .nav-dd.open .nav-dd-btn, .nav-dd.active .nav-dd-btn { color: #fff; }
+.nav-dd.open .nav-dd-btn { background: rgba(255, 255, 255, .1); }
+.nav-dd.open .nav-dd-chev { transform: rotate(180deg); }
+.nav-dd.active .nav-dd-btn { box-shadow: inset 0 -2px 0 #FF6A00; border-radius: 0; }
+
+.dd-card {
+    position: absolute; top: calc(100% + 16px); left: 50%; z-index: 60; width: 440px; padding: 22px 18px 16px;
+    border-radius: 26px; background: #F6F2EE; color: #17110D;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .6), 0 40px 80px -30px rgba(0, 0, 0, .75), 0 18px 36px -24px rgba(255, 106, 0, .35);
+    text-transform: none; letter-spacing: normal; font-size: 14px;
+    opacity: 0; visibility: hidden; transform: translate(-50%, 10px) scale(.98); transform-origin: top center;
+    transition: opacity .22s ease, transform .3s var(--ease-out-expo), visibility 0s linear .3s;
+}
+.dd-card::before { content: ''; position: absolute; left: 0; right: 0; top: -18px; height: 18px; }   /* hover bridge between the word and the card */
+.nav-dd.open .dd-card { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); transition: opacity .22s ease, transform .3s var(--ease-out-expo), visibility 0s; }
+#ddFeatures { width: 640px; }
+.dd-label { display: block; margin: 0 10px 10px; font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: #8A7F76; }
+.dd-list { display: grid; gap: 2px; }
+.dd-list.two { grid-template-columns: 1fr 1fr; column-gap: 6px; }
+
+.nav-links .dd-item, .nav-links .dd-ai { position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 10px; border-radius: 16px; color: #17110D; text-transform: none; letter-spacing: normal; font-size: 14px; transition: background .2s; }
+.nav-links .dd-item::after, .nav-links .dd-ai::after, .nav-links .dd-foot a::after { display: none; }
+.nav-links .dd-item:hover, .nav-links .dd-item:focus-visible { background: rgba(23, 17, 13, .06); outline: none; }
+.dd-ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: var(--c, #FF6A00); background: color-mix(in srgb, var(--c, #FF6A00) 12%, #fff); border: 1px solid color-mix(in srgb, var(--c, #FF6A00) 25%, transparent); box-shadow: 0 6px 14px -10px var(--c, #FF6A00); transition: transform .3s var(--ease-spring); }
+.dd-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dd-item:hover .dd-ic { transform: scale(1.08) rotate(-4deg); }
+.dd-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding-top: 1px; }
+.dd-txt b { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: #17110D; }
+.dd-txt small { font-size: 13px; line-height: 1.4; color: #6E645C; }
+.dd-badge { padding: 3px 7px; border-radius: 6px; font-size: 9.5px; font-style: normal; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: #17110D; }
+
+/* AI row at the bottom of Features */
+.nav-links .dd-ai { align-items: center; margin-top: 8px; padding: 12px 14px; color: #fff; background: linear-gradient(120deg, #1B120C, #2A1710 55%, #3A1A12); box-shadow: inset 0 0 0 1px rgba(255, 138, 61, .3); }
+.dd-ai .dd-ic { --c: #FFB020; background: rgba(255, 176, 32, .14); border-color: rgba(255, 176, 32, .35); }
+.dd-ai .dd-txt b { color: #fff; }
+.dd-ai .dd-txt small { color: rgba(255, 255, 255, .65); }
+.dd-ai .dd-badge { color: #1A0F08; background: linear-gradient(120deg, #FFD089, #FFB020); }
+.dd-ai > svg { flex: none; width: 18px; height: 18px; margin-left: auto; fill: none; stroke: #FFB067; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.nav-links .dd-ai:hover > svg { transform: translateX(4px); }
+
+.dd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 12px 10px 0; border-top: 1px solid rgba(23, 17, 13, .08); font-size: 13px; color: #8A7F76; }
+.nav-links .dd-foot a { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; text-transform: none; letter-spacing: normal; color: #fff; background: #17110D; transition: background .25s; }
+.nav-links .dd-foot a:hover { background: #FF6A00; }
+.dd-foot svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 1180px) {
+    #ddFeatures { width: 580px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dd-card, .nav-dd.open .dd-card { transition: none; }
+}
+
+/* ---------- Dropdown cards: compact, items in two rows, light card, smaller text ----------
+   Two rows: Platform 3 + 2, Features 4 + 4 (plus the AI row). */
+.dd-card { width: 560px; padding: 16px 14px 12px; border-radius: 20px; }
+#ddFeatures { width: 660px; }
+.dd-label { margin: 0 8px 10px; font-size: 10.5px; color: #C2500A; }
+.dd-list, .dd-list.two { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+#ddFeatures .dd-list.two { grid-template-columns: repeat(4, 1fr); }
+.nav-links .dd-item { flex-direction: column; gap: 8px; padding: 10px; border-radius: 14px; font-size: 13px; border: 1px solid transparent; }
+.nav-links .dd-item:hover, .nav-links .dd-item:focus-visible { background: #fff; border-color: rgba(23, 17, 13, .08); box-shadow: 0 14px 30px -20px rgba(23, 17, 13, .45); }
+.dd-ic { width: 34px; height: 34px; border-radius: 10px; }
+.dd-ic svg { width: 17px; height: 17px; }
+.dd-txt { gap: 3px; padding-top: 0; }
+.dd-txt b { font-size: 13.5px; }
+.dd-txt small { font-size: 12px; line-height: 1.45; }
+.dd-badge { padding: 2px 6px; font-size: 8.5px; color: #fff; background: var(--grad-fire); }
+.nav-links .dd-ai { margin-top: 8px; padding: 10px 14px; font-size: 13px; }
+.dd-foot { margin-top: 10px; padding: 10px 8px 0; font-size: 12px; }
+.nav-links .dd-foot a { padding: 7px 14px; font-size: 12px; background: var(--grad-fire); }
+.nav-links .dd-foot a:hover { background: #FF6A00; }
+@media (max-width: 1100px) { #ddFeatures { width: 600px; } }
+/* one short line each: name + 2-3 words */
+.dd-card { width: 440px; }
+#ddFeatures { width: 600px; }
+.dd-list, .dd-list.two { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#ddFeatures .dd-list.two { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dd-txt b, .dd-txt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ==========================================================================
+   Floating pill navbar (2026-12-18)
+   The bar floats a little below the top of the page as one rounded "pill":
+   dark frosted glass, thin border, soft shadow. Page content shows around it.
+   ========================================================================== */
+.header, .header.scrolled, .is-subpage .header {
+    top: 0; padding: 14px 20px 0; background: transparent; box-shadow: none;
+    border: 0; border-image: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none;
+}
+.header nav {
+    pointer-events: auto; max-width: 1240px; height: 68px; padding: 0 10px 0 22px; border-radius: 999px;
+    background: rgba(17, 19, 24, .72); border: 1px solid rgba(255, 255, 255, .09);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+    box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .06);
+    transition: background .3s, box-shadow .3s, border-color .3s;
+}
+.header.scrolled nav { background: rgba(14, 16, 20, .9); border-color: rgba(255, 255, 255, .12); box-shadow: 0 22px 46px -20px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .06); }
+
+/* links: calm sentence-case words, a soft pill on hover */
+.header .nav-links { gap: 6px; font-size: 14.5px; letter-spacing: 0; text-transform: none; font-weight: 500; }
+.header .nav-links > a, .header .nav-dd-btn { height: 40px; display: inline-flex; align-items: center; padding: 0 14px; margin: 0; border-radius: 999px; color: rgba(255, 255, 255, .74); letter-spacing: 0; text-transform: none; font-size: 14.5px; transition: color .2s, background .2s; }
+.header .nav-links > a::after { display: none; }
+.header .nav-links > a:hover, .header .nav-dd:hover .nav-dd-btn, .header .nav-dd.open .nav-dd-btn { color: #fff; background: rgba(255, 255, 255, .07); }
+.header .nav-links > a.active, .header .nav-dd.active .nav-dd-btn { color: #fff; background: rgba(255, 117, 24, .14); box-shadow: inset 0 0 0 1px rgba(255, 117, 24, .35); border-radius: 999px; }
+
+/* demo button: rounded pill inside the pill, sentence case */
+.header .nav-demo { height: 48px; padding: 0 20px 0 8px; gap: 10px; white-space: nowrap; flex: none; font-size: 14.5px; letter-spacing: 0; text-transform: none; }
+.header .nav-demo::after { display: none; }
+.header .nav-demo .nav-phone { box-sizing: content-box; width: 16px; height: 16px; padding: 8px; border-radius: 50%; background: rgba(0, 0, 0, .22); }
+
+/* phones and portrait tablets: same pill, smaller; menu drops down as a rounded card */
+@media (max-width: 560px), (orientation: portrait) and (max-width: 1024px) {
+    .header, .header.scrolled, .is-subpage .header { padding: 10px 12px 0; }
+    .header nav { height: 62px; padding: 0 8px 0 14px; }
+    .header .nav-demo { width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px; padding: 0; }
+    .header .nav-demo .nav-phone { padding: 0; background: none; }
+    .header .menu-toggle { width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, .06); }
+    .header .mobile-menu { pointer-events: auto; margin-top: 8px; border-radius: 22px; overflow: hidden; background: rgba(14, 16, 20, .97); border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .9); }
+    .header .mobile-menu a { text-transform: none; letter-spacing: 0; font-size: 15px; }
+    .header .mobile-menu a:first-child { border-top: 0; }
+}
+/* menu words never break onto two lines; tighter spacing on smaller laptops */
+.header .nav-links > a, .header .nav-dd-btn { white-space: nowrap; }
+@media (max-width: 1280px) {
+    .header .nav-links { gap: 2px; }
+    .header .nav-links > a, .header .nav-dd-btn { padding: 0 11px; font-size: 14px; }
+}
